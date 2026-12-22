@@ -1,0 +1,166 @@
+{
+  "version": 2,
+  "compact": "han",
+  "language": "mixed",
+  "reducedMotion": false,
+  "duration": 24,
+  "chapters": [
+    {
+      "id": "sea-01",
+      "title": "First light at the harbor",
+      "short": "Dawn",
+      "han": "曉",
+      "kanji": "暁",
+      "emoji": "🌅",
+      "start": 0
+    },
+    {
+      "id": "sea-02",
+      "title": "Collecting the tickets",
+      "short": "Tickets",
+      "han": "票",
+      "kanji": "切符",
+      "emoji": "🎫",
+      "start": 1.4
+    },
+    {
+      "id": "sea-03",
+      "title": "Waiting on the platform",
+      "short": "Wait",
+      "han": "候車",
+      "kanji": "待合",
+      "emoji": "🚉",
+      "start": 2.7
+    },
+    {
+      "id": "sea-04",
+      "title": "Through the pines",
+      "short": "Pines",
+      "han": "松",
+      "kanji": "松",
+      "emoji": "🌲",
+      "start": 4.3
+    },
+    {
+      "id": "sea-05",
+      "title": "A bridge above the bay",
+      "short": "Bridge",
+      "han": "橋",
+      "kanji": "橋",
+      "emoji": "🌉",
+      "start": 5.1
+    },
+    {
+      "id": "sea-06",
+      "title": "Rain on the windows",
+      "short": "Rain",
+      "han": "雨",
+      "kanji": "雨",
+      "emoji": "☔",
+      "start": 7.2
+    },
+    {
+      "id": "sea-07",
+      "title": "Crossing the headland",
+      "short": "Cape",
+      "han": "岬",
+      "kanji": "岬",
+      "emoji": "⛰️",
+      "start": 8
+    },
+    {
+      "id": "sea-08",
+      "title": "The last ferry",
+      "short": "Ferry",
+      "han": "渡輪",
+      "kanji": "船",
+      "emoji": "⛴️",
+      "start": 9.6
+    },
+    {
+      "id": "sea-09",
+      "title": "A bowl of noodles",
+      "short": "Lunch",
+      "han": "麵",
+      "kanji": "麺",
+      "emoji": "🍜",
+      "start": 11.4
+    },
+    {
+      "id": "sea-10",
+      "title": "The quiet station",
+      "short": "Stop",
+      "han": "站",
+      "kanji": "駅",
+      "emoji": "🚃",
+      "start": 13.4
+    },
+    {
+      "id": "sea-11",
+      "title": "A shrine in the hills",
+      "short": "Shrine",
+      "han": "神社",
+      "kanji": "社",
+      "emoji": "⛩️",
+      "start": 14.7
+    },
+    {
+      "id": "sea-12",
+      "title": "Walking the old town",
+      "short": "Walk",
+      "han": "街",
+      "kanji": "街",
+      "emoji": "🚶‍♀️",
+      "start": 16.2
+    },
+    {
+      "id": "sea-13",
+      "title": "Following the tide",
+      "short": "Tide",
+      "han": "潮",
+      "kanji": "潮",
+      "emoji": "🌊",
+      "start": 18.5
+    },
+    {
+      "id": "sea-14",
+      "title": "Postcards at dusk",
+      "short": "Mail",
+      "han": "信",
+      "kanji": "便り",
+      "emoji": "💌",
+      "start": 19.8
+    },
+    {
+      "id": "sea-15",
+      "title": "A lantern in the dark",
+      "short": "Lamp",
+      "han": "燈",
+      "kanji": "灯",
+      "emoji": "🏮",
+      "start": 21
+    },
+    {
+      "id": "sea-16",
+      "title": "The way home",
+      "short": "Home",
+      "han": "歸",
+      "kanji": "帰",
+      "emoji": "🌙",
+      "start": 22.4
+    }
+  ],
+  "type": "folio",
+  "position": "bottom",
+  "palette": "coast",
+  "size": 116,
+  "margin": 4,
+  "edge": 6,
+  "opacity": 100,
+  "shade": 78,
+  "font": "sans",
+  "layout": "time",
+  "marker": true,
+  "labels": "auto",
+  "aspect": "16:9"
+}

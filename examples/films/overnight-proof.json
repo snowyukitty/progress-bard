@@ -1,0 +1,79 @@
+{
+  "version": 2,
+  "language": "en",
+  "compact": "auto",
+  "reducedMotion": false,
+  "duration": 46.0,
+  "chapters": [
+    {
+      "id": "loaf-01",
+      "start": 0.0,
+      "title": "Feeding the starter",
+      "short": "Starter",
+      "emoji": "🫙"
+    },
+    {
+      "id": "loaf-02",
+      "start": 4.5,
+      "title": "Mix and rest",
+      "short": "Mix",
+      "emoji": "🥣"
+    },
+    {
+      "id": "loaf-03",
+      "start": 9.0,
+      "title": "Stretch and fold",
+      "short": "Fold",
+      "emoji": "🤲"
+    },
+    {
+      "id": "loaf-04",
+      "start": 14.0,
+      "title": "Bulk rise",
+      "short": "Rise",
+      "emoji": "⏳"
+    },
+    {
+      "id": "loaf-05",
+      "start": 21.0,
+      "title": "Shaping the loaf",
+      "short": "Shape",
+      "emoji": "🫓"
+    },
+    {
+      "id": "loaf-06",
+      "start": 25.0,
+      "title": "Cold proof overnight",
+      "short": "Proof",
+      "emoji": "❄️"
+    },
+    {
+      "id": "loaf-07",
+      "start": 29.5,
+      "title": "Scoring the crust",
+      "short": "Score",
+      "emoji": "🔪"
+    },
+    {
+      "id": "loaf-08",
+      "start": 32.5,
+      "title": "Into the oven",
+      "short": "Bake",
+      "emoji": "🔥"
+    },
+    {
+      "id": "loaf-09",
+      "start": 37.5,
+      "title": "The crust sings",
+      "short": "Crackle",
+      "emoji": "👂"
+    },
+    {
+      "id": "loaf-10",
+      "start": 41.0,
+      "title": "Morning",
+      "short": "Morning",
+      "emoji": "🌅"
+    }
+  ]
+}

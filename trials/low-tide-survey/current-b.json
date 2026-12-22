@@ -1,0 +1,339 @@
+{
+  "version": 2,
+  "name": "Low Tide Survey — B: Transect Margin Rule",
+  "note": "Almost-invisible v2 overlay: frameless edge scrim, motionless editorial typography with tiny epistemic margin signs, and a calibrated 13-interval transect tape hairline that mirrors cleanly between bottom and top.",
+  "edge": "@place",
+  "band": 136,
+  "controls": {
+    "marks": {
+      "type": "choice",
+      "label": "Label detail",
+      "value": "short",
+      "options": ["short", "title", "emoji"],
+      "help": "Compact short data, full locked title, or colour emoji paired with short data"
+    },
+    "place": {
+      "type": "choice",
+      "label": "Edge",
+      "value": "bottom",
+      "options": ["bottom", "top"],
+      "help": "Anchors the margin rule along the bottom or top edge"
+    },
+    "scrim": {
+      "type": "number",
+      "label": "Edge shadow",
+      "value": 0.56,
+      "min": 0.3,
+      "max": 0.85,
+      "step": 0.05,
+      "help": "Density of the frameless edge scrim behind the typography"
+    },
+    "motion": {
+      "type": "number",
+      "label": "Cut pulse",
+      "value": 0.6,
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "help": "Subtle boundary-tick pulse at chapter starts (0 keeps only playhead motion)"
+    },
+    "ink": {
+      "type": "color",
+      "label": "Tape accent",
+      "value": "#E8C95A",
+      "help": "Active transect hairline color (defaults to the film's yellow measuring tape)"
+    }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 136,
+      "color": "#0E1A1E",
+      "opacity": "scrim*0.24"
+    },
+    {
+      "draw": "box",
+      "x": 0,
+      "y": "24*(place==0)",
+      "w": 1000,
+      "h": 112,
+      "color": "#0E1A1E",
+      "opacity": "scrim*0.36"
+    },
+    {
+      "draw": "box",
+      "x": 0,
+      "y": "40*(place==0)",
+      "w": 1000,
+      "h": 96,
+      "color": "#0E1A1E",
+      "opacity": "scrim*0.52"
+    },
+    {
+      "draw": "box",
+      "each": "chapter",
+      "let": {
+        "yr": "104-72*place"
+      },
+      "x": "36+928*left",
+      "y": "yr-2",
+      "w": "max(4,928*(right-left)-4)",
+      "h": 4,
+      "color": "#EAE4D6",
+      "opacity": "0.22+0.24*(p>=right)"
+    },
+    {
+      "draw": "box",
+      "let": {
+        "yr": "104-72*place",
+        "fw": "max(2,(928*(right-left)-4)*q)"
+      },
+      "when": "(k!=7)*(k!=12)*(q>0.005)",
+      "x": "36+928*left",
+      "y": "yr-2.5",
+      "w": "fw",
+      "h": 5,
+      "color": "@ink",
+      "opacity": 0.96
+    },
+    {
+      "draw": "box",
+      "let": {
+        "yr": "104-72*place",
+        "fw": "max(2,(928*(right-left)-4)*q)"
+      },
+      "when": "(k==7)*(q>0.005)",
+      "x": "36+928*left",
+      "y": "yr-2.5",
+      "w": "fw",
+      "h": 5,
+      "color": "#E56552",
+      "opacity": 0.98
+    },
+    {
+      "draw": "box",
+      "let": {
+        "yr": "104-72*place",
+        "fw": "max(2,(928*(right-left)-4)*q)"
+      },
+      "when": "(k==12)*(q>0.005)",
+      "x": "36+928*left",
+      "y": "yr-2.5",
+      "w": "fw",
+      "h": 5,
+      "color": "#6CC2C8",
+      "opacity": 0.96
+    },
+    {
+      "draw": "line",
+      "each": "chapter",
+      "let": {
+        "yr": "104-72*place",
+        "tx": "36+928*left",
+        "maj": "(i==0)+(i==5)+(i==10)",
+        "ht": "5+4*maj",
+        "pls": "(1-quiet)*motion*active*6*(1-ease(clip(elapsed/0.18)))"
+      },
+      "points": [["tx", "yr-ht-pls"], ["tx", "yr+ht+pls"]],
+      "weight": "2.5+1.5*active",
+      "color": "#F4EFE4",
+      "opacity": "0.34+0.62*active"
+    },
+    {
+      "draw": "line",
+      "each": 2,
+      "let": {
+        "yr": "104-72*place",
+        "lx": "36+928*left",
+        "rx": "36+928*right-4",
+        "by": "yr-7+i*14"
+      },
+      "when": "k==11",
+      "points": [["lx", "by"], ["rx", "by"]],
+      "weight": 2.2,
+      "color": "#E56552",
+      "opacity": 0.78
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yr": "104-72*place",
+        "px": "36+928*p"
+      },
+      "points": [["px", "yr-9"], ["px", "yr+9"]],
+      "weight": 3,
+      "color": "#FFFFFF",
+      "opacity": 0.96
+    },
+    {
+      "draw": "curve",
+      "samples": 24,
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "(marks<2)*((k==0)+(k==5))",
+      "x": "48+8.5*cos(s*tau)",
+      "y": "yt+8.5*sin(s*tau)",
+      "weight": 3,
+      "color": "#F0C66B",
+      "opacity": 0.96
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "(marks<2)*(k==7)",
+      "points": [[40.5, "yt-7.5"], [55.5, "yt+7.5"]],
+      "weight": 3.5,
+      "color": "#E56552",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "(marks<2)*(k==7)",
+      "points": [[40.5, "yt+7.5"], [55.5, "yt-7.5"]],
+      "weight": 3.5,
+      "color": "#E56552",
+      "opacity": 0.98
+    },
+    {
+      "draw": "box",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "(marks<2)*(k==11)",
+      "x": 39,
+      "y": "yt-9",
+      "w": 18,
+      "h": 18,
+      "radius": 4,
+      "color": "#7CE0C3",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "(marks<2)*(k==11)",
+      "points": [[43, "yt"], [47, "yt+4.5"], [53.5, "yt-4.5"]],
+      "weight": 3,
+      "color": "#102024",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "(marks<2)*(k!=0)*(k!=5)*(k!=7)*(k!=11)*(k!=12)",
+      "points": [[48, "yt-8"], [48, "yt+8"]],
+      "weight": 3.5,
+      "color": "@ink",
+      "opacity": 0.95
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "(marks<2)*(k==12)",
+      "points": [[41, "yt+4"], [48, "yt-5"], [55, "yt+4"]],
+      "weight": 3.2,
+      "color": "#6CC2C8",
+      "opacity": 0.95
+    },
+    {
+      "draw": "text",
+      "field": "emoji",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "marks==2",
+      "x": 50,
+      "y": "yt",
+      "size": 34,
+      "align": "center",
+      "color": "#FFFFFF",
+      "opacity": 0.96
+    },
+    {
+      "draw": "text",
+      "field": "short",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "marks==0",
+      "x": 74,
+      "y": "yt",
+      "size": 38,
+      "maxWidth": 790,
+      "align": "left",
+      "color": "#F7F3EA",
+      "opacity": 0.96
+    },
+    {
+      "draw": "text",
+      "field": "title",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "marks==1",
+      "x": 74,
+      "y": "yt",
+      "size": 32,
+      "maxWidth": 805,
+      "align": "left",
+      "color": "#F7F3EA",
+      "opacity": 0.96
+    },
+    {
+      "draw": "text",
+      "field": "short",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "when": "marks==2",
+      "x": 78,
+      "y": "yt",
+      "size": 38,
+      "maxWidth": 785,
+      "align": "left",
+      "color": "#F7F3EA",
+      "opacity": 0.96
+    },
+    {
+      "draw": "text",
+      "field": "number",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "x": 924,
+      "y": "yt",
+      "size": 26,
+      "align": "right",
+      "color": "#DDD8CB",
+      "opacity": 0.8
+    },
+    {
+      "draw": "text",
+      "literal": "/13",
+      "let": {
+        "yt": "54+28*place"
+      },
+      "x": 926,
+      "y": "yt+1",
+      "size": 21,
+      "align": "left",
+      "color": "#A9B5B4",
+      "opacity": 0.65
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1, "duration": 120, "aspect": "16:9", "type": "blocks", "position": "top", "layout": "time", "palette": "coast",
+  "chapters": [
+    {"start":0, "title":"為什麼要做這個實驗", "short":"開場"},
+    {"start":2, "title":"實驗器材"},
+    {"start":32, "title":"第一次測量"},
+    {"start":100, "title":"重做對照組"},
+    {"start":115, "title":"結論與下一步", "short":"結論"}
+  ]
+}

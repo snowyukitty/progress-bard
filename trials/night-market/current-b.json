@@ -1,0 +1,111 @@
+{
+  "version": 2,
+  "name": "B - The stroke on the pavement",
+  "note": "Night Market. A chapter name rests below the feet. One slash carries the remaining chapter time until the lanterns go out.",
+  "edge": "bottom",
+  "band": 68,
+  "opacity": 1,
+  "controls": {
+    "lettering": {
+      "type": "number",
+      "label": "Title size",
+      "value": 36,
+      "min": 34,
+      "max": 39,
+      "step": 1,
+      "help": "Set the full bilingual title within the unoccupied pavement strip."
+    },
+    "inset": {
+      "type": "number",
+      "label": "Side margins",
+      "value": 40,
+      "min": 32,
+      "max": 64,
+      "step": 2,
+      "help": "Bring the title and the chapter count inward by equal amounts."
+    },
+    "wick": {
+      "type": "number",
+      "label": "Light on the slash",
+      "value": 0.8,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "help": "At zero the separator stays still. The travelling light always goes out with the market."
+    }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "x": 0,
+      "y": 11,
+      "w": 1000,
+      "h": 52,
+      "color": "#1C2227",
+      "opacity": "0.82+0.09*(k>=10)*(k<14)-0.06*(k>=32)"
+    },
+    {
+      "draw": "text",
+      "field": "title",
+      "x": "inset",
+      "y": 37,
+      "align": "left",
+      "size": "lettering",
+      "maxWidth": "826-2*inset",
+      "color": "#F0EEE5",
+      "opacity": "0.98-0.10*(k>=32)"
+    },
+    {
+      "draw": "text",
+      "field": "number",
+      "x": "911-inset",
+      "y": 37,
+      "align": "right",
+      "size": 34,
+      "maxWidth": 54,
+      "color": "#F0EEE5",
+      "opacity": "0.98-0.10*(k>=32)"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "centre": "933-inset",
+        "lean": "5+4*(k>=10)*(k<14)"
+      },
+      "points": [
+        ["centre+lean", 20],
+        ["centre-lean", 54]
+      ],
+      "weight": 4.5,
+      "color": "#A1ADB1",
+      "opacity": "0.80-0.08*(k>=32)"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "centre": "933-inset",
+        "lean": "5+4*(k>=10)*(k<14)",
+        "drain": "clip(q)"
+      },
+      "when": "(k<32)*(quiet==0)*(wick>0)*(drain<1)",
+      "points": [
+        ["centre+lean-2*lean*drain", "20+34*drain"],
+        ["centre-lean", 54]
+      ],
+      "weight": 4.5,
+      "color": "#F6D698",
+      "opacity": "wick"
+    },
+    {
+      "draw": "text",
+      "literal": "40",
+      "x": "1000-inset",
+      "y": 37,
+      "align": "right",
+      "size": 34,
+      "maxWidth": 53,
+      "color": "#CCD3D2",
+      "opacity": "0.94-0.08*(k>=32)"
+    }
+  ]
+}

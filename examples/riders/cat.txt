@@ -1,0 +1,25 @@
+# A rider of your own: draw it in characters, one or two poses, a blank line between them.
+#   C  the current chapter's colour    I  ink       H  highlight
+#   F  flash (shown only during the gesture at a cut)    .  empty
+# At most 16 wide and 10 tall. Gestures: hop, spring, bob, swing.
+# Use it with:  python scripts/title_strip.py --rider examples/riders/cat.txt -o out/cat.json
+name: cat
+gesture: spring
+
+.C.....C...
+.CC...CC...
+.CCCCCCC...
+.CICCCIC...
+.CCCHCCC..C
+..CCCCCC.C.
+..CCCCCCCC.
+..I.I..I.I.
+
+.C.....C...
+.CC...CC...
+.CCCCCCC...
+.CICCCIC.C.
+.CCCHCCC..C
+..CCCCCC.C.
+..CCCCCCCC.
+...II...II.

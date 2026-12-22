@@ -1,0 +1,121 @@
+# Progress Bard
+
+**Chapter progress bars burned into a film.** A thin bar on the edge of the picture shows the whole
+film, every chapter at its true length and where you are now, so a viewer who glances at any frame
+knows how far through they are and which part is playing.
+
+Everything runs locally: no account, server or model.
+
+![Title Strip skins](docs/media/title-strip-0.9-skins.png)
+
+## Title Strip
+
+The main design. One segment per chapter, each in its own colour; the chapter names sit inside the
+bar; the played part fills in at exactly t/d; a small pixel rider walks under the playhead and gestures
+once at each cut. On a film whose names do not fit, it becomes a narrow strip without text.
+
+Choose three things when you make one:
+
+- **Skin**: `classic`, `tape` (washi tape with stitches), `sprocket` (film stock with a perforation
+  rail), `ink` (watercolour and a hand-ruled edge), `pixel` (an 8-bit strip), `tabs` (index tabs; the
+  current one steps out).
+- **Colours**: `original`, `pastel`, `risograph`, `neon`, `vellum` (light paper for bright footage),
+  `kiln`, `transit` (ten colours for dense films), or `film` (measured from the frames).
+- **Rider**: `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or one you
+  draw in a text file ([examples/riders/cat.txt](examples/riders/cat.txt)).
+
+![The rider family](docs/media/title-strip-0.9-riders.png)
+
+Every combination keeps the **progress contract**, measured on rendered frames rather than trusted:
+a whole-film track, the played part at t/d, chapter boundaries at their true places, the new chapter
+shown within two frames of the cut, and a bar at least 2 px thick on a 390 px wide phone.
+
+### Try it
+
+Python 3.10+, Pillow 10.1+, numpy, and FFmpeg with ffprobe on PATH. Fonts are not bundled: pass any
+font file with the glyphs you need wherever it says `FONT`, for example
+`C:/Windows/Fonts/segoeui.ttf` (Windows), `/System/Library/Fonts/Supplemental/Arial.ttf` (macOS) or
+`/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf` (Debian and Ubuntu, package `fonts-dejavu-core`).
+
+```sh
+python -m pip install "Pillow>=10.1" numpy regex
+
+# The gallery: one player, every skin, colour and rider on three synthetic films
+python scripts/strip_gallery.py --font FONT -o out/gallery
+# open out/gallery/index.html
+
+# Make a strip for a film and watch it over the footage
+python scripts/title_strip.py --film trials/overnight-proof/job --skin tape --palette kiln --rider loaf -o out/take.json
+python commission/bard.py desk trials/overnight-proof/job out/take.json -o out/desk.html \
+    --video examples/films/overnight-proof.mp4 --font FONT
+
+# Check the contract, then render a transparent master
+python commission/contract.py trials/overnight-proof/job out/take.json
+python commission/bard.py deliver trials/overnight-proof/job out/take.json -o out/delivery \
+    --video examples/films/overnight-proof.mp4 --font FONT --size 1280x720
+```
+
+For your own film: `python commission/bard.py prepare FILM.mp4 PROJECT.json -o JOB` samples it into a
+job folder (a project is the chapter list with start times; see `examples/films/*.json`). Then
+`scripts/bar_labels.py JOB` shows what each segment can say, and helps you write short labels for
+the bar.
+
+### Draw a rider
+
+Rows of characters, one or two poses separated by a blank line: `C` the chapter's colour, `I` ink,
+`H` highlight, `F` a flash on the cut, `.` empty. At most 16 × 10.
+
+```text
+name: cat
+gesture: spring
+
+.C.....C...
+.CC...CC...
+.CCCCCCC...
+.CICCCIC...
+.CCCHCCC..C
+..CCCCCC.C.
+..CCCCCCCC.
+..I.I..I.I.
+```
+
+`python scripts/title_strip.py --rider my-rider.txt -o take.json`
+
+## Other parts
+
+| Part | What it is |
+| --- | --- |
+| [Studio](index.html) | A self-contained browser editor for chapter overlays with 13 built-in treatments, label policies for Latin, Hanzi, kanji and emoji, and PNG or transparent MOV export. Open `index.html` in desktop Chrome or Edge. |
+| [Commission workbench](commission/README.md) | A small data-only scene language (boxes, ellipses, polygons, curves, text, with arithmetic over time and chapters), a Python renderer, a matching browser renderer, the progress contract, an offline review desk and a delivery step that checks decoded frames against independent renders. Bars are written as scenes; a person or a coding agent can write a new one for a particular film. [FILM-COMMISSION.md](FILM-COMMISSION.md) is the brief for that. |
+| [Other scene generators](scripts/) | `edge_rail.py` (a rail with a lens on the current chapter) and `phase_ribbon.py` (a quiet ribbon that stays out of the subtitles). |
+| [CLI](cli/README.md) | Batch PNG, MOV and MP4 renders of Studio projects through Chromium. |
+
+The three example films in `examples/films/` and their jobs in `trials/` are synthetic, drawn by
+`scripts/fixture_films.py`.
+
+## Tests
+
+```sh
+python -B commission/test_bard.py
+python -B commission/test_contract.py
+python -B tests/test_title_strip.py
+python -B tests/test_strip_parts.py
+python -B tests/test_strip_skins.py
+python -B tests/test_film_palette.py
+python tests/formula_parity.py
+python tests/desk_parity.py --font FONT     # needs Playwright and Chromium (setup in cli/README.md)
+```
+
+All of these pass on Windows 11 with Python 3.12, except one known issue: `desk_parity.py`, which
+compares the browser renderer with the Python one, measures an alpha overlap of 0.866 for the narrow
+strip without names at two moments, under its 0.9 threshold. The cause is not yet found. [CHANGELOG.md](CHANGELOG.md) summarises each version.
+
+## Status
+
+Version 0.9. Tested on Windows 11 with Python 3.12 and FFmpeg 5; other platforms are expected to
+work but are less tested. A first-time-viewer study of chapter labels has not been run, and colour
+fidelity in specific editing applications is unverified.
+
+## Licence
+
+[MIT](LICENSE).

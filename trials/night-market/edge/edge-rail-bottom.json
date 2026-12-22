@@ -1,0 +1,626 @@
+{
+ "version": 2,
+ "name": "Edge Rail",
+ "note": "Baseline chapter progress bar: proportional rail on the frame edge, continuous playhead, active-chapter lens with local progress, next-chapter cue. Authored by the host maintainer, not by a sealed commission. Film settings for night-market, edge bottom; derived from baseline sha256 ebc071697475819e.",
+ "edge": "@place",
+ "band": 320,
+ "controls": {
+  "place": {
+   "type": "choice",
+   "label": "Edge",
+   "value": "bottom",
+   "options": [
+    "bottom",
+    "top"
+   ],
+   "help": "Which frame edge carries the bar"
+  },
+  "marks": {
+   "type": "choice",
+   "label": "Chapter mark",
+   "value": "both",
+   "options": [
+    "short",
+    "emoji",
+    "both"
+   ],
+   "help": "What the lens shows after the number"
+  },
+  "next": {
+   "type": "choice",
+   "label": "Next cue",
+   "value": "show",
+   "options": [
+    "show",
+    "hide"
+   ],
+   "help": "Dim name of the coming chapter beside the lens"
+  },
+  "ink": {
+   "type": "color",
+   "label": "Accent",
+   "value": "#FFC94D"
+  },
+  "scale": {
+   "type": "number",
+   "label": "Size",
+   "value": 1.3,
+   "min": 0.7,
+   "max": 2.4,
+   "step": 0.05,
+   "help": "Line weight and type size; raise it for portrait or small frames"
+  },
+  "lens": {
+   "type": "number",
+   "label": "Lens width",
+   "value": 200,
+   "min": 140,
+   "max": 360,
+   "step": 10,
+   "help": "Minimum length of the magnified chapter, in thousandths of width"
+  },
+  "lift": {
+   "type": "number",
+   "label": "Edge inset",
+   "value": 0,
+   "min": 0,
+   "max": 160,
+   "step": 2,
+   "help": "Distance from the edge, for players or apps that cover it"
+  },
+  "scrim": {
+   "type": "number",
+   "label": "Edge shade",
+   "value": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "help": "Darkening behind the bar for bright footage"
+  }
+ },
+ "layers": [
+  {
+   "draw": "box",
+   "each": 8,
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "depth": "(rh+lift+62*scale)*(i+1)/8",
+    "sy": "up*(H-depth)"
+   },
+   "x": 0,
+   "w": 1000,
+   "y": "sy",
+   "h": "depth",
+   "color": "#000000",
+   "opacity": "scrim*0.09",
+   "when": "scrim>0"
+  },
+  {
+   "draw": "box",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift"
+   },
+   "x": 0,
+   "w": 1000,
+   "y": "ry-up*1.5*scale",
+   "h": "rh+1.5*scale",
+   "color": "#000000",
+   "opacity": 0.42
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "g": "(i>0)*1.1*scale"
+   },
+   "x": "1000*left+g",
+   "w": "1000*(right-left)-g-(i<count-1)*1.1*scale",
+   "y": "ry",
+   "h": "rh",
+   "color": "#FFF7EC",
+   "opacity": "mix(0.26,0.82,right<=p)"
+  },
+  {
+   "draw": "box",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "g": "(k>0)*1.1*scale"
+   },
+   "x": "1000*left+g",
+   "w": "max(0,1000*(p-left)-g)",
+   "y": "ry",
+   "h": "rh",
+   "color": "@ink"
+  },
+  {
+   "draw": "box",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "ph": "rh+(5+1.2)*scale",
+    "py": "up*(ry+rh-ph)+(1-up)*ry"
+   },
+   "x": "1000*p-(1.3+1.2)*scale",
+   "w": "(2.6+2*1.2)*scale",
+   "y": "py",
+   "h": "ph",
+   "color": "#000000",
+   "opacity": 0.55
+  },
+  {
+   "draw": "box",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "ph": "rh+(5+0)*scale",
+    "py": "up*(ry+rh-ph)+(1-up)*ry"
+   },
+   "x": "1000*p-(1.3+0)*scale",
+   "w": "(2.6+2*0)*scale",
+   "y": "py",
+   "h": "ph",
+   "color": "#FFFFFF",
+   "opacity": 1
+  },
+  {
+   "draw": "line",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)"
+   },
+   "points": [
+    [
+     "sx",
+     "face"
+    ],
+    [
+     "lx",
+     "ly+up*3*scale"
+    ]
+   ],
+   "weight": "0.9*scale",
+   "color": "#FFF7EC",
+   "opacity": 0.42
+  },
+  {
+   "draw": "line",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)"
+   },
+   "points": [
+    [
+     "sx+sw",
+     "face"
+    ],
+    [
+     "lx+lw",
+     "ly+up*3*scale"
+    ]
+   ],
+   "weight": "0.9*scale",
+   "color": "#FFF7EC",
+   "opacity": 0.42
+  },
+  {
+   "draw": "box",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)"
+   },
+   "x": "lx",
+   "w": "lw",
+   "y": "ly",
+   "h": "3*scale",
+   "color": "#FFF7EC",
+   "opacity": 0.3
+  },
+  {
+   "draw": "box",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)"
+   },
+   "x": "lx",
+   "w": "lw*q",
+   "y": "ly",
+   "h": "3*scale",
+   "color": "@ink"
+  },
+  {
+   "draw": "text",
+   "field": "number",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+1.4*scale",
+   "y": "ty+lift2+1.4*scale",
+   "size": "20*scale",
+   "maxWidth": "60*scale",
+   "color": "#000000",
+   "opacity": "(0.6+0.4*rise)*0.55",
+   "when": "1"
+  },
+  {
+   "draw": "text",
+   "field": "number",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+0*scale",
+   "y": "ty+lift2+0*scale",
+   "size": "20*scale",
+   "maxWidth": "60*scale",
+   "color": "@ink",
+   "opacity": "(0.6+0.4*rise)*1",
+   "when": "1"
+  },
+  {
+   "draw": "text",
+   "field": "short",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+1.2*24*scale+1.4*scale",
+   "y": "ty+lift2+1.4*scale",
+   "size": "24*scale",
+   "maxWidth": "max(40,mix(988-(lx+1.2*24*scale),lw-(lx+1.2*24*scale)+lx,cue))",
+   "color": "#000000",
+   "opacity": "(0.6+0.4*rise)*0.55",
+   "when": "marks==0"
+  },
+  {
+   "draw": "text",
+   "field": "short",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+1.2*24*scale+0*scale",
+   "y": "ty+lift2+0*scale",
+   "size": "24*scale",
+   "maxWidth": "max(40,mix(988-(lx+1.2*24*scale),lw-(lx+1.2*24*scale)+lx,cue))",
+   "color": "#FFF7EC",
+   "opacity": "(0.6+0.4*rise)*1",
+   "when": "marks==0"
+  },
+  {
+   "draw": "text",
+   "field": "emoji",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+1.2*24*scale+1.4*scale",
+   "y": "ty+lift2+1.4*scale",
+   "size": "24*scale",
+   "maxWidth": "max(40,mix(988-(lx+1.2*24*scale),lw-(lx+1.2*24*scale)+lx,cue))",
+   "color": "#000000",
+   "opacity": "(0.6+0.4*rise)*0.55",
+   "when": "marks==1"
+  },
+  {
+   "draw": "text",
+   "field": "emoji",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+1.2*24*scale+0*scale",
+   "y": "ty+lift2+0*scale",
+   "size": "24*scale",
+   "maxWidth": "max(40,mix(988-(lx+1.2*24*scale),lw-(lx+1.2*24*scale)+lx,cue))",
+   "color": "#FFF7EC",
+   "opacity": "(0.6+0.4*rise)*1",
+   "when": "marks==1"
+  },
+  {
+   "draw": "text",
+   "field": "emoji",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+1.2*24*scale+1.4*scale",
+   "y": "ty+lift2+1.4*scale",
+   "size": "24*scale",
+   "maxWidth": "max(40,mix(988-(lx+1.2*24*scale),lw-(lx+1.2*24*scale)+lx,cue))",
+   "color": "#000000",
+   "opacity": "(0.6+0.4*rise)*0.55",
+   "when": "marks==2"
+  },
+  {
+   "draw": "text",
+   "field": "emoji",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+1.2*24*scale+0*scale",
+   "y": "ty+lift2+0*scale",
+   "size": "24*scale",
+   "maxWidth": "max(40,mix(988-(lx+1.2*24*scale),lw-(lx+1.2*24*scale)+lx,cue))",
+   "color": "#FFF7EC",
+   "opacity": "(0.6+0.4*rise)*1",
+   "when": "marks==2"
+  },
+  {
+   "draw": "text",
+   "field": "short",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+1.2*24*scale+34*scale+1.4*scale",
+   "y": "ty+lift2+1.4*scale",
+   "size": "24*scale",
+   "maxWidth": "max(40,mix(988-(lx+1.2*24*scale+34*scale),lw-(lx+1.2*24*scale+34*scale)+lx,cue))",
+   "color": "#000000",
+   "opacity": "(0.6+0.4*rise)*0.55",
+   "when": "marks==2"
+  },
+  {
+   "draw": "text",
+   "field": "short",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*a/d",
+    "sw": "1000*(b-a)/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "rise": "ease(clip(elapsed/0.14))",
+    "lift2": "(1-rise)*(1-quiet)*dir*4*scale",
+    "cue": "(next==0)*(lx+lw+124*scale<992)*(k<m-1)"
+   },
+   "x": "lx+1.2*24*scale+34*scale+0*scale",
+   "y": "ty+lift2+0*scale",
+   "size": "24*scale",
+   "maxWidth": "max(40,mix(988-(lx+1.2*24*scale+34*scale),lw-(lx+1.2*24*scale+34*scale)+lx,cue))",
+   "color": "#FFF7EC",
+   "opacity": "(0.6+0.4*rise)*1",
+   "when": "marks==2"
+  },
+  {
+   "draw": "polygon",
+   "each": "chapter",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*(t-elapsed)/d",
+    "sw": "1000*(a-(t-elapsed))/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "nx": "lx+lw+14*scale"
+   },
+   "points": [
+    [
+     "nx",
+     "ty-5*scale"
+    ],
+    [
+     "nx+6*scale",
+     "ty"
+    ],
+    [
+     "nx",
+     "ty+5*scale"
+    ]
+   ],
+   "color": "#FFF7EC",
+   "opacity": 0.5,
+   "when": "(i==k+1)*(next==0)*(nx+110*scale<992)"
+  },
+  {
+   "draw": "text",
+   "each": "chapter",
+   "field": "short",
+   "align": "left",
+   "let": {
+    "up": "place==0",
+    "dir": "2*up-1",
+    "rh": "6*scale",
+    "ry": "up*(H-lift-rh)+(1-up)*lift",
+    "face": "up*ry+(1-up)*(ry+rh)",
+    "ly": "face-dir*18*scale-up*3*scale",
+    "ty": "face-dir*34*scale",
+    "sx": "1000*(t-elapsed)/d",
+    "sw": "1000*(a-(t-elapsed))/d",
+    "lw": "max(sw,lens*scale)",
+    "lx": "min(max(sx,12),988-lw)",
+    "nx": "lx+lw+14*scale"
+   },
+   "x": "nx+12*scale",
+   "y": "ty",
+   "size": "18*scale",
+   "maxWidth": "140*scale",
+   "color": "#FFF7EC",
+   "opacity": 0.6,
+   "when": "(i==k+1)*(next==0)*(nx+110*scale<992)"
+  }
+ ]
+}

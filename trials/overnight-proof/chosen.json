@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "name": "Overnight Proof — The last window",
+  "note": "One English word and ten stationary windows. Clear from 27.250 inclusive to 29.500 exclusive. The last occupied window catches the morning light.",
+  "edge": "bottom",
+  "band": 108,
+  "layers": [
+    {
+      "draw": "text",
+      "each": 8,
+      "when": "(t<27.25)+(t>=29.5)",
+      "field": "short",
+      "x": "34+3.5*cos(tau*i/8)",
+      "y": "33+3.5*sin(tau*i/8)",
+      "align": "left",
+      "size": 40,
+      "maxWidth": 200,
+      "color": "#241916"
+    },
+    {
+      "draw": "text",
+      "when": "(t<27.25)+(t>=29.5)",
+      "field": "short",
+      "x": 34,
+      "y": 33,
+      "align": "left",
+      "size": 40,
+      "maxWidth": 200,
+      "color": "#FFF0D1"
+    },
+    {
+      "draw": "box",
+      "each": "chapter",
+      "let": {
+        "centre": "44+25*i+12*floor(i/5)",
+        "pane": "12+2*active",
+        "height": "7+5*(i<k)+15*active"
+      },
+      "when": "(t<27.25)+(t>=29.5)",
+      "x": "centre-pane/2-4",
+      "y": "80-height",
+      "w": "pane+8",
+      "h": "height+8",
+      "color": "#241916"
+    },
+    {
+      "draw": "box",
+      "each": "chapter",
+      "when": "(i>k)*((t<27.25)+(t>=29.5))",
+      "x": "38+25*i+12*floor(i/5)",
+      "y": 77,
+      "w": 12,
+      "h": 7,
+      "color": "#B49B80"
+    },
+    {
+      "draw": "box",
+      "each": "chapter",
+      "when": "(i<k)*((t<27.25)+(t>=29.5))",
+      "x": "38+25*i+12*floor(i/5)",
+      "y": 72,
+      "w": 12,
+      "h": 12,
+      "color": "#FFF0D1"
+    },
+    {
+      "draw": "box",
+      "when": "(t<27.25)+(t>=29.5)",
+      "x": "37+25*k+12*floor(k/5)",
+      "y": 62,
+      "w": 14,
+      "h": 22,
+      "color": "#FFC15A"
+    },
+    {
+      "draw": "box",
+      "when": "(k==9)*((t<27.25)+(t>=29.5))",
+      "x": "37+25*k+12*floor(k/5)",
+      "y": 62,
+      "w": 14,
+      "h": 22,
+      "color": "#FFEBA2",
+      "opacity": "mix(ease(clip(elapsed/0.5)),1,quiet)"
+    }
+  ]
+}

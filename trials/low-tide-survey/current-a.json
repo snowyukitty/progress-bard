@@ -1,0 +1,492 @@
+{
+  "version": 2,
+  "name": "Low Tide Survey — A: Tidal Field Staff",
+  "note": "Ambitious v2 overlay: live tidal ebb-and-flood curve calibrated to the film's tide staff, 13 epistemic & count-scaled transect stations, and full-title readout inside a compact wet-basalt field card.",
+  "edge": "@place",
+  "band": 214,
+  "controls": {
+    "motion": {
+      "type": "number",
+      "label": "Tide motion",
+      "value": 1,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "help": "Scales live tide-surface ripple and brief 5-frame chapter settle"
+    },
+    "marks": {
+      "type": "choice",
+      "label": "Chapter label",
+      "value": "title",
+      "options": ["title", "short", "emoji"],
+      "help": "Full title, compact short data, or colour emoji paired with short data"
+    },
+    "place": {
+      "type": "choice",
+      "label": "Edge",
+      "value": "bottom",
+      "options": ["bottom", "top"],
+      "help": "Places the survey instrument along the bottom or top edge"
+    },
+    "plate": {
+      "type": "number",
+      "label": "Card opacity",
+      "value": 0.84,
+      "min": 0.45,
+      "max": 0.96,
+      "step": 0.05,
+      "help": "Opacity of the dark wet-basalt backing card"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Tide ink",
+      "value": "#62C6B8",
+      "help": "Primary tint of the tide trace, returning-wave sign, and active span"
+    }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "x": 20,
+      "y": 12,
+      "w": 960,
+      "h": 190,
+      "radius": 16,
+      "color": "#142126",
+      "opacity": "plate"
+    },
+    {
+      "draw": "line",
+      "points": [[36, 13], [964, 13]],
+      "weight": 2.5,
+      "color": "#D6CCB4",
+      "opacity": 0.3
+    },
+    {
+      "draw": "box",
+      "x": "52+902*left",
+      "y": 90,
+      "w": "max(6,902*(right-left))",
+      "h": 98,
+      "color": "@accent",
+      "opacity": 0.14
+    },
+    {
+      "draw": "line",
+      "points": [[36, 82], [964, 82]],
+      "weight": 1.8,
+      "color": "#D6CCB4",
+      "opacity": 0.22
+    },
+    {
+      "draw": "box",
+      "x": 34,
+      "y": 94,
+      "w": 8,
+      "h": 48,
+      "radius": 2,
+      "color": "#EAE2CE",
+      "opacity": 0.88
+    },
+    {
+      "draw": "box",
+      "x": 34,
+      "y": 98,
+      "w": 8,
+      "h": 4,
+      "color": "#4B4031",
+      "opacity": 0.95
+    },
+    {
+      "draw": "line",
+      "each": 3,
+      "points": [[34, "108+i*14"], [40, "108+i*14"]],
+      "weight": 2.5,
+      "color": "#C84332",
+      "opacity": 0.92
+    },
+    {
+      "draw": "line",
+      "each": 2,
+      "points": [[52, "98+i*40"], [954, "98+i*40"]],
+      "weight": 1.5,
+      "color": "#B8C8CA",
+      "opacity": 0.18
+    },
+    {
+      "draw": "curve",
+      "samples": 110,
+      "let": {
+        "amp": "(1-quiet)*motion*2.4"
+      },
+      "when": "p>0.001",
+      "x": "52+902*p*s",
+      "y": "124-20*((s*p<=0.72)*cos(clip(s*p/0.72)*pi)-(s*p>0.72)*cos(clip((s*p-0.72)/0.28)*pi))+amp*sin(s*20-t*4.5)*s",
+      "weight": 7,
+      "color": "@accent",
+      "opacity": 0.24
+    },
+    {
+      "draw": "curve",
+      "samples": 120,
+      "let": {
+        "amp": "(1-quiet)*motion*2.4"
+      },
+      "when": "p>0.001",
+      "x": "52+902*p*s",
+      "y": "118-20*((s*p<=0.72)*cos(clip(s*p/0.72)*pi)-(s*p>0.72)*cos(clip((s*p-0.72)/0.28)*pi))+amp*sin(s*20-t*4.5)*s",
+      "weight": 4.2,
+      "color": "@accent",
+      "opacity": 0.95
+    },
+    {
+      "draw": "line",
+      "each": "chapter",
+      "let": {
+        "tx": "52+902*left"
+      },
+      "points": [["tx", 152], ["tx", 188]],
+      "weight": 2,
+      "color": "#D6CCB4",
+      "opacity": "0.22+0.36*(p>=left)"
+    },
+    {
+      "draw": "line",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5"
+      },
+      "when": "(i==0)+(i==5)",
+      "points": [["mx", 163], ["mx+9", 172], ["mx", 181], ["mx-9", 172], ["mx", 163]],
+      "weight": "2.8+1*active",
+      "color": "#F0C66B",
+      "opacity": "0.48+0.52*max(active,p>=right)"
+    },
+    {
+      "draw": "line",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5"
+      },
+      "when": "(i==1)+(i==6)+(i==8)+(i==9)",
+      "points": [["mx", 164], ["mx", 182]],
+      "weight": "3+1.5*active",
+      "color": "#C9D8DA",
+      "opacity": "0.42+0.56*max(active,p>=right)"
+    },
+    {
+      "draw": "box",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5",
+        "bh": "max(4,(i==2)*28+(i==3)*8)"
+      },
+      "when": "(i==2)+(i==3)",
+      "x": "mx-5",
+      "y": "184-bh",
+      "w": 10,
+      "h": "bh",
+      "radius": 2,
+      "color": "#F29EB8",
+      "opacity": "0.48+0.52*max(active,p>=right)"
+    },
+    {
+      "draw": "box",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5"
+      },
+      "when": "i==10",
+      "x": "mx-5",
+      "y": 170,
+      "w": 10,
+      "h": 14,
+      "radius": 2,
+      "color": "#EB7A52",
+      "opacity": "0.48+0.52*max(active,p>=right)"
+    },
+    {
+      "draw": "box",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5"
+      },
+      "when": "i==4",
+      "x": "mx-7",
+      "y": 180,
+      "w": 14,
+      "h": 4,
+      "color": "#D8D0BE",
+      "opacity": "0.5+0.5*max(active,p>=right)"
+    },
+    {
+      "draw": "line",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5"
+      },
+      "when": "i==7",
+      "points": [["mx-8", 164], ["mx+8", 180]],
+      "weight": "3.2+1.2*active",
+      "color": "#E56552",
+      "opacity": "0.52+0.48*max(active,p>=right)"
+    },
+    {
+      "draw": "line",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5"
+      },
+      "when": "i==7",
+      "points": [["mx-8", 180], ["mx+8", 164]],
+      "weight": "3.2+1.2*active",
+      "color": "#E56552",
+      "opacity": "0.52+0.48*max(active,p>=right)"
+    },
+    {
+      "draw": "box",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5"
+      },
+      "when": "i==11",
+      "x": "mx-11",
+      "y": 161,
+      "w": 22,
+      "h": 22,
+      "radius": 5,
+      "color": "#7CE0C3",
+      "opacity": "0.48+0.52*max(active,p>=right)"
+    },
+    {
+      "draw": "line",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5"
+      },
+      "when": "i==11",
+      "points": [["mx-6", 172], ["mx-1.5", 177], ["mx+6.5", 167]],
+      "weight": 3,
+      "color": "#132024",
+      "opacity": "0.6+0.4*max(active,p>=right)"
+    },
+    {
+      "draw": "line",
+      "each": "chapter",
+      "let": {
+        "mx": "52+902*(left+right)*0.5"
+      },
+      "when": "i==12",
+      "points": [["mx-9", 177], ["mx", 166], ["mx+9", 177]],
+      "weight": "3.2+1*active",
+      "color": "@accent",
+      "opacity": "0.48+0.52*max(active,p>=right)"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "px": "52+902*p"
+      },
+      "points": [["px", 90], ["px", 188]],
+      "weight": 3,
+      "color": "#FFFFFF",
+      "opacity": 0.92
+    },
+    {
+      "draw": "ellipse",
+      "let": {
+        "px": "52+902*p",
+        "amp": "(1-quiet)*motion*2.4",
+        "ty": "118-20*((p<=0.72)*cos(clip(p/0.72)*pi)-(p>0.72)*cos(clip((p-0.72)/0.28)*pi))+amp*sin(20-t*4.5)"
+      },
+      "x": "px-5.5",
+      "y": "ty-5.5",
+      "w": 11,
+      "h": 11,
+      "color": "#FFFFFF",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "(marks<2)*((k==0)+(k==5))",
+      "points": [[58, "37+dy"], [71, "50+dy"], [58, "63+dy"], [45, "50+dy"], [58, "37+dy"]],
+      "weight": 3.5,
+      "color": "#F0C66B",
+      "opacity": "fade"
+    },
+    {
+      "draw": "box",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "(marks<2)*(k!=0)*(k!=5)*(k!=7)*(k!=11)*(k!=12)",
+      "x": 53,
+      "y": "36+dy",
+      "w": 10,
+      "h": 28,
+      "radius": 2,
+      "color": "#EAE2CE",
+      "opacity": "fade"
+    },
+    {
+      "draw": "line",
+      "each": 2,
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "(marks<2)*(k!=0)*(k!=5)*(k!=7)*(k!=11)*(k!=12)",
+      "points": [[53, "43+i*12+dy"], [60, "43+i*12+dy"]],
+      "weight": 2.8,
+      "color": "#C84332",
+      "opacity": "fade"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "(marks<2)*(k==7)",
+      "points": [[47, "39+dy"], [69, "61+dy"]],
+      "weight": 4.5,
+      "color": "#E56552",
+      "opacity": "fade"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "(marks<2)*(k==7)",
+      "points": [[47, "61+dy"], [69, "39+dy"]],
+      "weight": 4.5,
+      "color": "#E56552",
+      "opacity": "fade"
+    },
+    {
+      "draw": "box",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "(marks<2)*(k==11)",
+      "x": 42,
+      "y": "34+dy",
+      "w": 32,
+      "h": 32,
+      "radius": 7,
+      "color": "#7CE0C3",
+      "opacity": "fade"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "(marks<2)*(k==11)",
+      "points": [[49, "50+dy"], [55, "57+dy"], [67, "43+dy"]],
+      "weight": 4.2,
+      "color": "#132024",
+      "opacity": "fade"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "(marks<2)*(k==12)",
+      "points": [[45, "54+dy"], [58, "41+dy"], [71, "54+dy"]],
+      "weight": 4,
+      "color": "@accent",
+      "opacity": "fade"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "(marks<2)*(k==12)",
+      "points": [[49, "63+dy"], [58, "54+dy"], [67, "63+dy"]],
+      "weight": 3,
+      "color": "@accent",
+      "opacity": "fade*0.65"
+    },
+    {
+      "draw": "text",
+      "field": "emoji",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "marks==2",
+      "x": 58,
+      "y": "50+dy",
+      "size": 34,
+      "align": "center",
+      "color": "#FFFFFF",
+      "opacity": "fade"
+    },
+    {
+      "draw": "text",
+      "field": "title",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "marks==0",
+      "x": 92,
+      "y": "50+dy",
+      "size": 32,
+      "maxWidth": 796,
+      "align": "left",
+      "color": "#F6F1E6",
+      "opacity": "fade"
+    },
+    {
+      "draw": "text",
+      "field": "short",
+      "let": {
+        "dy": "(1-quiet)*motion*5*(1-ease(clip(elapsed/0.22)))",
+        "fade": "1-(1-quiet)*motion*0.35*(1-ease(clip(elapsed/0.22)))"
+      },
+      "when": "marks>0",
+      "x": 92,
+      "y": "50+dy",
+      "size": 38,
+      "maxWidth": 785,
+      "align": "left",
+      "color": "#F6F1E6",
+      "opacity": "fade"
+    },
+    {
+      "draw": "text",
+      "field": "number",
+      "x": 916,
+      "y": 50,
+      "size": 27,
+      "align": "right",
+      "color": "#C9D6D8",
+      "opacity": 0.9
+    },
+    {
+      "draw": "text",
+      "literal": "/13",
+      "x": 918,
+      "y": 51,
+      "size": 22,
+      "align": "left",
+      "color": "#8DA2A6",
+      "opacity": 0.85
+    }
+  ]
+}

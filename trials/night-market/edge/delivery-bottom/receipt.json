@@ -1,0 +1,1208 @@
+{
+  "passed": true,
+  "host": {
+    "progress_bard": "0.3.0",
+    "bard.py": "65efdb80f4fe03d41d37a2abe7de954e0a8e1397aca7215432bb5bb280c1d6d3",
+    "score.py": "e12987bcf5a445f9129845696404ce593ea0bbaf17212237831fac0c3276e25f",
+    "Pillow": "12.2.0",
+    "ffmpeg": "ffmpeg version 5.0.1-full_build-www.gyan.dev Copyright (c) 2000-2022 the FFmpeg developers"
+  },
+  "scene": "trials/night-market/edge/edge-rail-bottom.json",
+  "scene_sha256": "ad321671250d785b3625b3a983360ce578880527d026109b925955066389a5ad",
+  "scene_version": 2,
+  "project_sha256": "02ea30a92d9acdb4bb0396f01301b5b4fadad5bfd63dea5a64284904747236c1",
+  "source": {
+    "filename": "night-market.mp4",
+    "sha256": "51da5c89ec6a033d0156c5d0576d36c9cbb82a955c5a6c6019db2a2bbee687fa",
+    "width": 640,
+    "height": 360,
+    "fps": "24/1",
+    "duration": 180.0
+  },
+  "font": "C:/Windows/Fonts/seguisb.ttf",
+  "face": 0,
+  "font_sha256": "6c3fd894b19950b10c34bf64069ef821eaf2f58f959146306fee5b367472e501",
+  "emoji_font": "C:/Windows/Fonts/seguiemj.ttf",
+  "emoji_font_sha256": "451df9bb5546055af625ff86aa72695df43e8e170b4c6c1316fe44e9c7a22f7c",
+  "master": {
+    "file": "master.mov",
+    "codec": "qtrle",
+    "pix_fmt": "argb",
+    "width": 1280,
+    "height": 720,
+    "fps": "24",
+    "frames": 4320,
+    "sha256": "7d4451c47d8c0f5757ba148e95e7a43ec35459ee7952c224f54c733868bc1dfa"
+  },
+  "terminal_still_matches": true,
+  "frame_checks": [
+    {
+      "frame": 0,
+      "time": 0.0,
+      "chapter": 1,
+      "why": [
+        "first frame"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 103,
+      "time": 4.291666667,
+      "chapter": 1,
+      "why": [
+        "before chapter 2"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 104,
+      "time": 4.333333333,
+      "chapter": 2,
+      "why": [
+        "chapter 2 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 105,
+      "time": 4.375,
+      "chapter": 2,
+      "why": [
+        "after chapter 2 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 274,
+      "time": 11.416666667,
+      "chapter": 2,
+      "why": [
+        "before chapter 3"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 275,
+      "time": 11.458333333,
+      "chapter": 3,
+      "why": [
+        "chapter 3 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 276,
+      "time": 11.5,
+      "chapter": 3,
+      "why": [
+        "after chapter 3 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 308,
+      "time": 12.833333333,
+      "chapter": 3,
+      "why": [
+        "before chapter 4"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 309,
+      "time": 12.875,
+      "chapter": 4,
+      "why": [
+        "chapter 4 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 310,
+      "time": 12.916666667,
+      "chapter": 4,
+      "why": [
+        "after chapter 4 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 383,
+      "time": 15.958333333,
+      "chapter": 4,
+      "why": [
+        "before chapter 5"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 384,
+      "time": 16.0,
+      "chapter": 5,
+      "why": [
+        "chapter 5 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 385,
+      "time": 16.041666667,
+      "chapter": 5,
+      "why": [
+        "after chapter 5 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 568,
+      "time": 23.666666667,
+      "chapter": 5,
+      "why": [
+        "before chapter 6"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 569,
+      "time": 23.708333333,
+      "chapter": 6,
+      "why": [
+        "chapter 6 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 570,
+      "time": 23.75,
+      "chapter": 6,
+      "why": [
+        "after chapter 6 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 705,
+      "time": 29.375,
+      "chapter": 6,
+      "why": [
+        "before chapter 7"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 706,
+      "time": 29.416666667,
+      "chapter": 7,
+      "why": [
+        "chapter 7 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 707,
+      "time": 29.458333333,
+      "chapter": 7,
+      "why": [
+        "after chapter 7 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 755,
+      "time": 31.458333333,
+      "chapter": 7,
+      "why": [
+        "before chapter 8"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 756,
+      "time": 31.5,
+      "chapter": 8,
+      "why": [
+        "chapter 8 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 757,
+      "time": 31.541666667,
+      "chapter": 8,
+      "why": [
+        "after chapter 8 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 840,
+      "time": 35.0,
+      "chapter": 8,
+      "why": [
+        "before chapter 9"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 841,
+      "time": 35.041666667,
+      "chapter": 9,
+      "why": [
+        "chapter 9 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 842,
+      "time": 35.083333333,
+      "chapter": 9,
+      "why": [
+        "after chapter 9 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 859,
+      "time": 35.791666667,
+      "chapter": 9,
+      "why": [
+        "random seek"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1012,
+      "time": 42.166666667,
+      "chapter": 9,
+      "why": [
+        "before chapter 10"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1013,
+      "time": 42.208333333,
+      "chapter": 10,
+      "why": [
+        "chapter 10 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1014,
+      "time": 42.25,
+      "chapter": 10,
+      "why": [
+        "after chapter 10 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1112,
+      "time": 46.333333333,
+      "chapter": 10,
+      "why": [
+        "before chapter 11"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1113,
+      "time": 46.375,
+      "chapter": 11,
+      "why": [
+        "chapter 11 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1114,
+      "time": 46.416666667,
+      "chapter": 11,
+      "why": [
+        "after chapter 11 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1146,
+      "time": 47.75,
+      "chapter": 11,
+      "why": [
+        "before chapter 12"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1147,
+      "time": 47.791666667,
+      "chapter": 12,
+      "why": [
+        "chapter 12 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1148,
+      "time": 47.833333333,
+      "chapter": 12,
+      "why": [
+        "after chapter 12 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1320,
+      "time": 55.0,
+      "chapter": 12,
+      "why": [
+        "before chapter 13"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1321,
+      "time": 55.041666667,
+      "chapter": 13,
+      "why": [
+        "chapter 13 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1322,
+      "time": 55.083333333,
+      "chapter": 13,
+      "why": [
+        "after chapter 13 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1370,
+      "time": 57.083333333,
+      "chapter": 13,
+      "why": [
+        "before chapter 14"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1371,
+      "time": 57.125,
+      "chapter": 14,
+      "why": [
+        "chapter 14 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1372,
+      "time": 57.166666667,
+      "chapter": 14,
+      "why": [
+        "after chapter 14 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1503,
+      "time": 62.625,
+      "chapter": 14,
+      "why": [
+        "before chapter 15"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1504,
+      "time": 62.666666667,
+      "chapter": 15,
+      "why": [
+        "chapter 15 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1505,
+      "time": 62.708333333,
+      "chapter": 15,
+      "why": [
+        "after chapter 15 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1534,
+      "time": 63.916666667,
+      "chapter": 15,
+      "why": [
+        "before chapter 16"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1535,
+      "time": 63.958333333,
+      "chapter": 16,
+      "why": [
+        "chapter 16 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1536,
+      "time": 64.0,
+      "chapter": 16,
+      "why": [
+        "after chapter 16 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1638,
+      "time": 68.25,
+      "chapter": 16,
+      "why": [
+        "before chapter 17"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1639,
+      "time": 68.291666667,
+      "chapter": 17,
+      "why": [
+        "chapter 17 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1640,
+      "time": 68.333333333,
+      "chapter": 17,
+      "why": [
+        "after chapter 17 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1823,
+      "time": 75.958333333,
+      "chapter": 17,
+      "why": [
+        "before chapter 18"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1824,
+      "time": 76.0,
+      "chapter": 18,
+      "why": [
+        "chapter 18 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1825,
+      "time": 76.041666667,
+      "chapter": 18,
+      "why": [
+        "after chapter 18 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1881,
+      "time": 78.375,
+      "chapter": 18,
+      "why": [
+        "before chapter 19"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1882,
+      "time": 78.416666667,
+      "chapter": 19,
+      "why": [
+        "chapter 19 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 1883,
+      "time": 78.458333333,
+      "chapter": 19,
+      "why": [
+        "after chapter 19 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2008,
+      "time": 83.666666667,
+      "chapter": 19,
+      "why": [
+        "before chapter 20"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2009,
+      "time": 83.708333333,
+      "chapter": 20,
+      "why": [
+        "chapter 20 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2010,
+      "time": 83.75,
+      "chapter": 20,
+      "why": [
+        "after chapter 20 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2055,
+      "time": 85.625,
+      "chapter": 20,
+      "why": [
+        "before chapter 21"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2056,
+      "time": 85.666666667,
+      "chapter": 21,
+      "why": [
+        "chapter 21 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2057,
+      "time": 85.708333333,
+      "chapter": 21,
+      "why": [
+        "after chapter 21 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2241,
+      "time": 93.375,
+      "chapter": 21,
+      "why": [
+        "before chapter 22"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2242,
+      "time": 93.416666667,
+      "chapter": 22,
+      "why": [
+        "chapter 22 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2243,
+      "time": 93.458333333,
+      "chapter": 22,
+      "why": [
+        "after chapter 22 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2294,
+      "time": 95.583333333,
+      "chapter": 22,
+      "why": [
+        "before chapter 23"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2295,
+      "time": 95.625,
+      "chapter": 23,
+      "why": [
+        "chapter 23 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2296,
+      "time": 95.666666667,
+      "chapter": 23,
+      "why": [
+        "after chapter 23 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2322,
+      "time": 96.75,
+      "chapter": 23,
+      "why": [
+        "before chapter 24"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2323,
+      "time": 96.791666667,
+      "chapter": 24,
+      "why": [
+        "chapter 24 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2324,
+      "time": 96.833333333,
+      "chapter": 24,
+      "why": [
+        "after chapter 24 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2487,
+      "time": 103.625,
+      "chapter": 24,
+      "why": [
+        "before chapter 25"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2488,
+      "time": 103.666666667,
+      "chapter": 25,
+      "why": [
+        "chapter 25 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2489,
+      "time": 103.708333333,
+      "chapter": 25,
+      "why": [
+        "after chapter 25 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2659,
+      "time": 110.791666667,
+      "chapter": 25,
+      "why": [
+        "before chapter 26"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2660,
+      "time": 110.833333333,
+      "chapter": 26,
+      "why": [
+        "chapter 26 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2661,
+      "time": 110.875,
+      "chapter": 26,
+      "why": [
+        "after chapter 26 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2704,
+      "time": 112.666666667,
+      "chapter": 26,
+      "why": [
+        "before chapter 27"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2705,
+      "time": 112.708333333,
+      "chapter": 27,
+      "why": [
+        "chapter 27 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2706,
+      "time": 112.75,
+      "chapter": 27,
+      "why": [
+        "after chapter 27 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2875,
+      "time": 119.791666667,
+      "chapter": 27,
+      "why": [
+        "before chapter 28"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2876,
+      "time": 119.833333333,
+      "chapter": 28,
+      "why": [
+        "chapter 28 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 2877,
+      "time": 119.875,
+      "chapter": 28,
+      "why": [
+        "after chapter 28 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3041,
+      "time": 126.708333333,
+      "chapter": 28,
+      "why": [
+        "before chapter 29"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3042,
+      "time": 126.75,
+      "chapter": 29,
+      "why": [
+        "chapter 29 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3043,
+      "time": 126.791666667,
+      "chapter": 29,
+      "why": [
+        "after chapter 29 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3121,
+      "time": 130.041666667,
+      "chapter": 29,
+      "why": [
+        "before chapter 30"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3122,
+      "time": 130.083333333,
+      "chapter": 30,
+      "why": [
+        "chapter 30 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3123,
+      "time": 130.125,
+      "chapter": 30,
+      "why": [
+        "after chapter 30 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3202,
+      "time": 133.416666667,
+      "chapter": 30,
+      "why": [
+        "random seek"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3273,
+      "time": 136.375,
+      "chapter": 30,
+      "why": [
+        "before chapter 31"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3274,
+      "time": 136.416666667,
+      "chapter": 31,
+      "why": [
+        "chapter 31 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3275,
+      "time": 136.458333333,
+      "chapter": 31,
+      "why": [
+        "after chapter 31 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3339,
+      "time": 139.125,
+      "chapter": 31,
+      "why": [
+        "before chapter 32"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3340,
+      "time": 139.166666667,
+      "chapter": 32,
+      "why": [
+        "chapter 32 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3341,
+      "time": 139.208333333,
+      "chapter": 32,
+      "why": [
+        "after chapter 32 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3392,
+      "time": 141.333333333,
+      "chapter": 32,
+      "why": [
+        "before chapter 33"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3393,
+      "time": 141.375,
+      "chapter": 33,
+      "why": [
+        "chapter 33 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3394,
+      "time": 141.416666667,
+      "chapter": 33,
+      "why": [
+        "after chapter 33 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3447,
+      "time": 143.625,
+      "chapter": 33,
+      "why": [
+        "before chapter 34"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3448,
+      "time": 143.666666667,
+      "chapter": 34,
+      "why": [
+        "chapter 34 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3449,
+      "time": 143.708333333,
+      "chapter": 34,
+      "why": [
+        "after chapter 34 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3526,
+      "time": 146.916666667,
+      "chapter": 34,
+      "why": [
+        "before chapter 35"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3527,
+      "time": 146.958333333,
+      "chapter": 35,
+      "why": [
+        "chapter 35 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3528,
+      "time": 147.0,
+      "chapter": 35,
+      "why": [
+        "after chapter 35 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3690,
+      "time": 153.75,
+      "chapter": 35,
+      "why": [
+        "before chapter 36"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3691,
+      "time": 153.791666667,
+      "chapter": 36,
+      "why": [
+        "chapter 36 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3692,
+      "time": 153.833333333,
+      "chapter": 36,
+      "why": [
+        "after chapter 36 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3793,
+      "time": 158.041666667,
+      "chapter": 36,
+      "why": [
+        "before chapter 37"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3794,
+      "time": 158.083333333,
+      "chapter": 37,
+      "why": [
+        "chapter 37 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3795,
+      "time": 158.125,
+      "chapter": 37,
+      "why": [
+        "after chapter 37 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3983,
+      "time": 165.958333333,
+      "chapter": 37,
+      "why": [
+        "before chapter 38"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3984,
+      "time": 166.0,
+      "chapter": 38,
+      "why": [
+        "chapter 38 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 3985,
+      "time": 166.041666667,
+      "chapter": 38,
+      "why": [
+        "after chapter 38 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 4157,
+      "time": 173.208333333,
+      "chapter": 38,
+      "why": [
+        "before chapter 39"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 4158,
+      "time": 173.25,
+      "chapter": 39,
+      "why": [
+        "chapter 39 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 4159,
+      "time": 173.291666667,
+      "chapter": 39,
+      "why": [
+        "after chapter 39 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 4182,
+      "time": 174.25,
+      "chapter": 39,
+      "why": [
+        "random seek"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 4220,
+      "time": 175.833333333,
+      "chapter": 39,
+      "why": [
+        "before chapter 40"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 4221,
+      "time": 175.875,
+      "chapter": 40,
+      "why": [
+        "chapter 40 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 4222,
+      "time": 175.916666667,
+      "chapter": 40,
+      "why": [
+        "after chapter 40 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 4319,
+      "time": 179.958333333,
+      "chapter": 40,
+      "why": [
+        "last frame"
+      ],
+      "decoded_matches_render": true
+    }
+  ],
+  "progress_contract": {
+    "size": [
+      1280,
+      720
+    ],
+    "fps": "24",
+    "samples": 48,
+    "tolerance_px": 12.8,
+    "P1_track": {
+      "passed": true,
+      "span_px": [
+        0,
+        1280
+      ],
+      "min_visible_fraction": 1.0
+    },
+    "P2_position": {
+      "passed": true,
+      "track_rows": [
+        710,
+        711,
+        712,
+        713,
+        714,
+        715,
+        716,
+        717,
+        718,
+        719
+      ],
+      "best_row": {
+        "y": 711,
+        "x0": 0,
+        "x1": 1280,
+        "p95": 2.333333333333343,
+        "worst": 2.6666666666666856,
+        "disorder": 0.0
+      },
+      "why": "front of the played part sits at t/d on every sample"
+    },
+    "P3_chapters": {
+      "passed": true,
+      "resolvable": 39,
+      "found": 39,
+      "missing_chapters": []
+    },
+    "P4_cut": {
+      "passed": true,
+      "cuts": 39,
+      "identified": 39,
+      "failing": []
+    },
+    "P5_phone": {
+      "passed": true,
+      "track_px_at_390": 3.05
+    },
+    "passed": true,
+    "not_checked": [
+      "type legibility and contrast over the footage",
+      "whether a viewer understands it"
+    ]
+  },
+  "non_bar_allowed_by_operator": false,
+  "replay": "python commission/bard.py render trials/night-market/job trials/night-market/edge/edge-rail-bottom.json -o NEW.mov --font C:/Windows/Fonts/seguisb.ttf --face 0 --size 1280x720 --fps 24",
+  "placement": "Separate track at time zero of the original cut, unscaled, original speed.",
+  "not_checked": [
+    "import into a specific editing application",
+    "audio",
+    "continuous viewing by a person"
+  ]
+}

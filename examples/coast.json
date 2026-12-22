@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "duration": 24,
+  "chapters": [
+    {
+      "title": "序章",
+      "start": 0
+    },
+    {
+      "title": "海岸線",
+      "start": 3
+    },
+    {
+      "title": "追逐夕陽",
+      "start": 7
+    },
+    {
+      "title": "無人車站",
+      "start": 12
+    },
+    {
+      "title": "小鎮散步",
+      "start": 17
+    },
+    {
+      "title": "夜歸",
+      "start": 21
+    }
+  ],
+  "type": "cat",
+  "position": "bottom",
+  "palette": "coast",
+  "size": 100,
+  "margin": 4,
+  "edge": 5,
+  "opacity": 100,
+  "shade": 78,
+  "font": "sans",
+  "layout": "time",
+  "marker": true,
+  "labels": "auto",
+  "aspect": "16:9"
+}

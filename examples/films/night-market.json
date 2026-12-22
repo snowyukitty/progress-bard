@@ -1,0 +1,369 @@
+{
+  "version": 2,
+  "language": "mixed",
+  "compact": "auto",
+  "reducedMotion": false,
+  "duration": 180.0,
+  "chapters": [
+    {
+      "id": "mkt-01",
+      "start": 0.0,
+      "title": "Night market opens · 夜市開張",
+      "short": "Open",
+      "emoji": "🏮",
+      "han": "開市",
+      "kanji": "開店"
+    },
+    {
+      "id": "mkt-02",
+      "start": 4.306,
+      "title": "Oyster omelette 蚵仔煎",
+      "short": "Oyster",
+      "emoji": "🦪",
+      "han": "蚵仔煎",
+      "kanji": "牡蠣焼き"
+    },
+    {
+      "id": "mkt-03",
+      "start": 11.455,
+      "title": "Bubble tea 珍珠奶茶",
+      "short": "Boba",
+      "emoji": "🧋",
+      "han": "珍奶",
+      "kanji": "タピオカ"
+    },
+    {
+      "id": "mkt-04",
+      "start": 12.867,
+      "title": "Takoyaki たこ焼き",
+      "short": "Takoyaki",
+      "emoji": "🐙",
+      "han": "章魚燒",
+      "kanji": "たこ焼き"
+    },
+    {
+      "id": "mkt-05",
+      "start": 15.979,
+      "title": "Pepper buns 胡椒餅",
+      "short": "Pepper bun",
+      "emoji": "🥟",
+      "han": "胡椒餅",
+      "kanji": "胡椒餅"
+    },
+    {
+      "id": "mkt-06",
+      "start": 23.697,
+      "title": "Grilled squid",
+      "short": "Squid",
+      "emoji": "🦑",
+      "han": "烤魷魚",
+      "kanji": "イカ焼き"
+    },
+    {
+      "id": "mkt-07",
+      "start": 29.397,
+      "title": "Stinky tofu 臭豆腐",
+      "short": "Tofu",
+      "emoji": "🧈",
+      "han": "臭豆腐",
+      "kanji": "臭豆腐"
+    },
+    {
+      "id": "mkt-08",
+      "start": 31.464,
+      "title": "Ring toss game",
+      "short": "Ring toss",
+      "emoji": "🎯",
+      "han": "套圈圈",
+      "kanji": "輪投げ"
+    },
+    {
+      "id": "mkt-09",
+      "start": 35.023,
+      "title": "Candied strawberries",
+      "short": "Tanghulu",
+      "emoji": "🍓",
+      "han": "糖葫蘆",
+      "kanji": "いちご飴"
+    },
+    {
+      "id": "mkt-10",
+      "start": 42.185,
+      "title": "Yakitori 焼き鳥",
+      "short": "Yakitori",
+      "emoji": "🍢",
+      "han": "烤雞串",
+      "kanji": "焼き鳥"
+    },
+    {
+      "id": "mkt-11",
+      "start": 46.37,
+      "title": "Rain starts",
+      "short": "Rain",
+      "emoji": "🌧️",
+      "han": "下雨",
+      "kanji": "雨"
+    },
+    {
+      "id": "mkt-12",
+      "start": 47.766,
+      "title": "Under the awnings",
+      "short": "Shelter",
+      "emoji": "⛱️",
+      "han": "避雨",
+      "kanji": "雨宿り"
+    },
+    {
+      "id": "mkt-13",
+      "start": 55.039,
+      "title": "Hot soy milk 豆漿",
+      "short": "Soy milk",
+      "emoji": "🥛",
+      "han": "豆漿",
+      "kanji": "豆乳"
+    },
+    {
+      "id": "mkt-14",
+      "start": 57.116,
+      "title": "Scallion pancake 蔥油餅",
+      "short": "Pancake",
+      "emoji": "🥞",
+      "han": "蔥油餅",
+      "kanji": "ねぎ餅"
+    },
+    {
+      "id": "mkt-15",
+      "start": 62.66,
+      "title": "Rain stops",
+      "short": "Clear",
+      "emoji": "🌤️",
+      "han": "雨停",
+      "kanji": "雨上がり"
+    },
+    {
+      "id": "mkt-16",
+      "start": 63.957,
+      "title": "Taiyaki たい焼き",
+      "short": "Taiyaki",
+      "emoji": "🐟",
+      "han": "鯛魚燒",
+      "kanji": "たい焼き"
+    },
+    {
+      "id": "mkt-17",
+      "start": 68.277,
+      "title": "Shaved ice 剉冰",
+      "short": "Shaved ice",
+      "emoji": "🍧",
+      "han": "剉冰",
+      "kanji": "かき氷"
+    },
+    {
+      "id": "mkt-18",
+      "start": 75.996,
+      "title": "Fortune teller",
+      "short": "Fortune",
+      "emoji": "🔮",
+      "han": "算命",
+      "kanji": "占い"
+    },
+    {
+      "id": "mkt-19",
+      "start": 78.389,
+      "title": "Second tea stall",
+      "short": "Tea again",
+      "emoji": "🍵",
+      "han": "茶攤",
+      "kanji": "茶屋"
+    },
+    {
+      "id": "mkt-20",
+      "start": 83.686,
+      "title": "Grilled corn 焼きとうもろこし",
+      "short": "Corn",
+      "emoji": "🌽",
+      "han": "烤玉米",
+      "kanji": "焼きもろこし"
+    },
+    {
+      "id": "mkt-21",
+      "start": 85.653,
+      "title": "Goldfish scooping 金魚すくい",
+      "short": "Goldfish",
+      "emoji": "🐠",
+      "han": "撈金魚",
+      "kanji": "金魚すくい"
+    },
+    {
+      "id": "mkt-22",
+      "start": 93.397,
+      "title": "Lost child announcement",
+      "short": "Lost child",
+      "emoji": "📢",
+      "han": "廣播",
+      "kanji": "迷子"
+    },
+    {
+      "id": "mkt-23",
+      "start": 95.59,
+      "title": "Found",
+      "short": "Found",
+      "emoji": "🤝",
+      "han": "找到了",
+      "kanji": "見つかった"
+    },
+    {
+      "id": "mkt-24",
+      "start": 96.787,
+      "title": "Mochi 麻糬",
+      "short": "Mochi",
+      "emoji": "🍡",
+      "han": "麻糬",
+      "kanji": "もち"
+    },
+    {
+      "id": "mkt-25",
+      "start": 103.629,
+      "title": "Beef noodle soup 牛肉麵",
+      "short": "Beef noodle",
+      "emoji": "🍜",
+      "han": "牛肉麵",
+      "kanji": "牛肉麺"
+    },
+    {
+      "id": "mkt-26",
+      "start": 110.814,
+      "title": "Karaoke corner",
+      "short": "Karaoke",
+      "emoji": "🎤",
+      "han": "卡拉OK",
+      "kanji": "カラオケ"
+    },
+    {
+      "id": "mkt-27",
+      "start": 112.672,
+      "title": "Fireworks, far away",
+      "short": "Fireworks",
+      "emoji": "🎆",
+      "han": "煙火",
+      "kanji": "花火"
+    },
+    {
+      "id": "mkt-28",
+      "start": 119.817,
+      "title": "Taro balls 芋圓",
+      "short": "Taro balls",
+      "emoji": "🟣",
+      "han": "芋圓",
+      "kanji": "タロ団子"
+    },
+    {
+      "id": "mkt-29",
+      "start": 126.727,
+      "title": "Okonomiyaki お好み焼き",
+      "short": "Okonomi",
+      "emoji": "🥘",
+      "han": "大阪燒",
+      "kanji": "お好み焼き"
+    },
+    {
+      "id": "mkt-30",
+      "start": 130.065,
+      "title": "Sugarcane juice 甘蔗汁",
+      "short": "Sugarcane",
+      "emoji": "🥤",
+      "han": "甘蔗汁",
+      "kanji": "サトウキビ"
+    },
+    {
+      "id": "mkt-31",
+      "start": 136.39,
+      "title": "Closing the first stalls",
+      "short": "Closing",
+      "emoji": "🔚",
+      "han": "收攤",
+      "kanji": "店じまい"
+    },
+    {
+      "id": "mkt-32",
+      "start": 139.126,
+      "title": "Last bubble tea",
+      "short": "Boba again",
+      "emoji": "🧋",
+      "han": "最後一杯",
+      "kanji": "最後の一杯"
+    },
+    {
+      "id": "mkt-33",
+      "start": 141.366,
+      "title": "Lanterns switched off",
+      "short": "Lights off",
+      "emoji": "🌑",
+      "han": "熄燈",
+      "kanji": "消灯"
+    },
+    {
+      "id": "mkt-34",
+      "start": 143.665,
+      "title": "Sweeping up",
+      "short": "Sweep",
+      "emoji": "🧹",
+      "han": "打掃",
+      "kanji": "掃除"
+    },
+    {
+      "id": "mkt-35",
+      "start": 146.955,
+      "title": "Cats come out 貓",
+      "short": "Cats",
+      "emoji": "🐈",
+      "han": "貓",
+      "kanji": "猫"
+    },
+    {
+      "id": "mkt-36",
+      "start": 153.754,
+      "title": "A delivery scooter",
+      "short": "Scooter",
+      "emoji": "🛵",
+      "han": "機車",
+      "kanji": "スクーター"
+    },
+    {
+      "id": "mkt-37",
+      "start": 158.082,
+      "title": "Empty street",
+      "short": "Empty",
+      "emoji": "🛣️",
+      "han": "空街",
+      "kanji": "空っぽの通り"
+    },
+    {
+      "id": "mkt-38",
+      "start": 165.984,
+      "title": "Convenience store glow",
+      "short": "Store",
+      "emoji": "🏪",
+      "han": "超商",
+      "kanji": "コンビニ"
+    },
+    {
+      "id": "mkt-39",
+      "start": 173.241,
+      "title": "Last train home 末班車",
+      "short": "Last train",
+      "emoji": "🚃",
+      "han": "末班車",
+      "kanji": "終電"
+    },
+    {
+      "id": "mkt-40",
+      "start": 175.865,
+      "title": "Goodnight · 晚安",
+      "short": "Goodnight",
+      "emoji": "🌙",
+      "han": "晚安",
+      "kanji": "おやすみ"
+    }
+  ]
+}

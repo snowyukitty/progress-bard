@@ -1,0 +1,363 @@
+{
+  "version": 2,
+  "name": "Low Tide Survey — Chosen: Transect Margin Rule (r2)",
+  "note": "Revised frameless transect margin rule: 12-step feathered edge shadow with rail-zone deepening, high-contrast 390 px epistemic signs and chapter counter, motionless typography, and safe control ranges.",
+  "edge": "@place",
+  "band": 148,
+  "controls": {
+    "marks": {
+      "type": "choice",
+      "label": "Label detail",
+      "value": "short",
+      "options": ["short", "title", "emoji"],
+      "help": "Compact short data, full locked title, or colour emoji paired with short data"
+    },
+    "place": {
+      "type": "choice",
+      "label": "Edge",
+      "value": "bottom",
+      "options": ["bottom", "top"],
+      "help": "Anchors the margin rule along the bottom or top edge"
+    },
+    "scrim": {
+      "type": "number",
+      "label": "Edge shadow",
+      "value": 0.8,
+      "min": 0.65,
+      "max": 1,
+      "step": 0.05,
+      "help": "Density of the feathered edge shadow behind text and transect rule"
+    },
+    "motion": {
+      "type": "number",
+      "label": "Cut pulse",
+      "value": 0.6,
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "help": "Subtle chapter-start tick pulse (0 keeps only playhead motion)"
+    },
+    "ink": {
+      "type": "color",
+      "label": "Tape accent",
+      "value": "#F0D162",
+      "help": "Active transect rule and measurement tick accent (defaults to the film's yellow tape)"
+    }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "each": 12,
+      "x": 0,
+      "y": "(1-place)*4*i",
+      "w": 1000,
+      "h": "148-4*i",
+      "color": "#0B1519",
+      "opacity": "scrim*0.145"
+    },
+    {
+      "draw": "box",
+      "each": 6,
+      "x": 0,
+      "y": "(1-place)*(88+4*i)",
+      "w": 1000,
+      "h": "60-4*i",
+      "color": "#081014",
+      "opacity": "scrim*0.055"
+    },
+    {
+      "draw": "box",
+      "each": "chapter",
+      "let": {
+        "yr": "118-88*place"
+      },
+      "x": "36+928*left",
+      "y": "yr-2.5",
+      "w": "max(4,928*(right-left)-4)",
+      "h": 5,
+      "color": "#EDE8DC",
+      "opacity": "0.34+0.34*(p>=right)"
+    },
+    {
+      "draw": "box",
+      "let": {
+        "yr": "118-88*place",
+        "fw": "max(2,(928*(right-left)-4)*q)"
+      },
+      "when": "(k!=7)*(k!=11)*(k!=12)*(q>0.005)",
+      "x": "36+928*left",
+      "y": "yr-3",
+      "w": "fw",
+      "h": 6,
+      "color": "@ink",
+      "opacity": 0.98
+    },
+    {
+      "draw": "box",
+      "let": {
+        "yr": "118-88*place",
+        "fw": "max(2,(928*(right-left)-4)*q)"
+      },
+      "when": "(k==7)*(q>0.005)",
+      "x": "36+928*left",
+      "y": "yr-3",
+      "w": "fw",
+      "h": 6,
+      "color": "#FF7B66",
+      "opacity": 0.98
+    },
+    {
+      "draw": "box",
+      "let": {
+        "yr": "118-88*place",
+        "fw": "max(2,(928*(right-left)-4)*q)"
+      },
+      "when": "(k==11)*(q>0.005)",
+      "x": "36+928*left",
+      "y": "yr-3",
+      "w": "fw",
+      "h": 6,
+      "color": "#7EE6C8",
+      "opacity": 0.98
+    },
+    {
+      "draw": "box",
+      "let": {
+        "yr": "118-88*place",
+        "fw": "max(2,(928*(right-left)-4)*q)"
+      },
+      "when": "(k==12)*(q>0.005)",
+      "x": "36+928*left",
+      "y": "yr-3",
+      "w": "fw",
+      "h": 6,
+      "color": "#9BE8EE",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "each": "chapter",
+      "let": {
+        "yr": "118-88*place",
+        "tx": "36+928*left",
+        "maj": "(i==0)+(i==5)+(i==10)",
+        "ht": "6+4*maj",
+        "pls": "(1-quiet)*motion*active*6*(1-ease(clip(elapsed/0.18)))"
+      },
+      "points": [["tx", "yr-ht-pls"], ["tx", "yr+ht+pls"]],
+      "weight": "2.8+1.4*active",
+      "color": "#FAF6EE",
+      "opacity": "0.48+0.50*active"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yr": "118-88*place"
+      },
+      "points": [[964, "yr-9"], [964, "yr+9"]],
+      "weight": 2.8,
+      "color": "#FAF6EE",
+      "opacity": 0.56
+    },
+    {
+      "draw": "line",
+      "each": 2,
+      "let": {
+        "yr": "118-88*place",
+        "lx": "36+928*left",
+        "rx": "36+928*right-4",
+        "by": "yr-8+i*16"
+      },
+      "when": "k==11",
+      "points": [["lx", "by"], ["rx", "by"]],
+      "weight": 2.8,
+      "color": "#FF7B66",
+      "opacity": 0.92
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yr": "118-88*place",
+        "px": "36+928*p"
+      },
+      "points": [["px", "yr-10"], ["px", "yr+10"]],
+      "weight": 3.5,
+      "color": "#FFFFFF",
+      "opacity": 0.98
+    },
+    {
+      "draw": "curve",
+      "samples": 24,
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "(marks<2)*((k==0)+(k==5))",
+      "x": "52+10.5*cos(s*tau)",
+      "y": "yt+10.5*sin(s*tau)",
+      "weight": 3.5,
+      "color": "#F5CE74",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "(marks<2)*(k==7)",
+      "points": [[42, "yt-10"], [62, "yt+10"]],
+      "weight": 5,
+      "color": "#FF7B66",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "(marks<2)*(k==7)",
+      "points": [[42, "yt+10"], [62, "yt-10"]],
+      "weight": 5,
+      "color": "#FF7B66",
+      "opacity": 0.98
+    },
+    {
+      "draw": "box",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "(marks<2)*(k==11)",
+      "x": 38,
+      "y": "yt-14",
+      "w": 28,
+      "h": 28,
+      "radius": 6,
+      "color": "#7EE6C8",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "(marks<2)*(k==11)",
+      "points": [[44.5, "yt+0.5"], [50, "yt+6"], [59.5, "yt-5.5"]],
+      "weight": 4,
+      "color": "#0A1A1E",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "(marks<2)*(k!=0)*(k!=5)*(k!=7)*(k!=11)*(k!=12)",
+      "points": [[48, "yt-10.5"], [48, "yt+10.5"]],
+      "weight": 4.5,
+      "color": "@ink",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "(marks<2)*(k!=0)*(k!=5)*(k!=7)*(k!=11)*(k!=12)",
+      "points": [[48, "yt"], [58, "yt"]],
+      "weight": 3.2,
+      "color": "#FAF6EE",
+      "opacity": 0.96
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "(marks<2)*(k==12)",
+      "points": [[42, "yt+1"], [52, "yt-8.5"], [62, "yt+1"]],
+      "weight": 3.8,
+      "color": "#9BE8EE",
+      "opacity": 0.98
+    },
+    {
+      "draw": "line",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "(marks<2)*(k==12)",
+      "points": [[44.5, "yt+9"], [52, "yt+2"], [59.5, "yt+9"]],
+      "weight": 3,
+      "color": "#9BE8EE",
+      "opacity": 0.78
+    },
+    {
+      "draw": "text",
+      "field": "emoji",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "marks==2",
+      "x": 52,
+      "y": "yt",
+      "size": 34,
+      "align": "center",
+      "color": "#FFFFFF",
+      "opacity": 0.98
+    },
+    {
+      "draw": "text",
+      "field": "short",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "marks!=1",
+      "x": 84,
+      "y": "yt",
+      "size": 38,
+      "maxWidth": 768,
+      "align": "left",
+      "color": "#FAF6EE",
+      "opacity": 0.98
+    },
+    {
+      "draw": "text",
+      "field": "title",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "when": "marks==1",
+      "x": 84,
+      "y": "yt",
+      "size": 30,
+      "maxWidth": 768,
+      "align": "left",
+      "color": "#FAF6EE",
+      "opacity": 0.98
+    },
+    {
+      "draw": "text",
+      "field": "number",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "x": 912,
+      "y": "yt",
+      "size": 32,
+      "align": "right",
+      "color": "#FAF6EE",
+      "opacity": 0.96
+    },
+    {
+      "draw": "text",
+      "literal": "/13",
+      "let": {
+        "yt": "70+8*place"
+      },
+      "x": 914,
+      "y": "yt+1",
+      "size": 27,
+      "align": "left",
+      "color": "#D6DFE0",
+      "opacity": 0.9
+    }
+  ]
+}

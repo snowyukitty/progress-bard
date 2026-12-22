@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Progress Bard · Motion studio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f5ee;
+        color: #222623;
+        font:
+          14px/1.5 Inter,
+          Arial,
+          "PingFang TC",
+          "Microsoft JhengHei",
+          "Noto Sans CJK TC",
+          sans-serif;
+        --b: #e1e2df;
+        --v: #ad452e;
+        --muted: #6b6e79;
+        --p: #fbede6;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        min-width: 0;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button,
+      .button,
+      select,
+      input[type="text"],
+      textarea,
+      input[type="number"] {
+        background: white;
+        border: 1px solid var(--b);
+        border-radius: 9px;
+        padding: 8px 12px;
+      }
+      button,
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-weight: 550;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background 0.14s,
+          border-color 0.14s;
+      }
+      button:hover,
+      .button:hover {
+        background: #fff4e8;
+        border-color: #d59779;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      :focus-visible {
+        outline: 2px solid #cc714d;
+        outline-offset: 1px;
+      }
+      input[type="range"] {
+        margin: 0;
+        accent-color: var(--v);
+        height: 16px;
+        min-width: 60px;
+        cursor: pointer;
+      }
+      svg {
+        display: block;
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+        stroke: currentColor;
+        fill: none;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        stroke-width: 1.7;
+      }
+      .primary {
+        background: var(--v);
+        color: white;
+        border: 1px solid transparent;
+      }
+      .primary:hover {
+        background: #88301f;
+      }
+      .light {
+        border: 0;
+        background: none;
+        color: var(--v);
+        padding: 6px 7px;
+      }
+      .ico {
+        background: none;
+        padding: 5px;
+        border: 0;
+        color: #676b77;
+      }
+      .ico:hover {
+        color: var(--v);
+        background: var(--p);
+      }
+      .flex,
+      header nav,
+      .brand,
+      .section,
+      .etc,
+      .row,
+      .panelhead {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .sp {
+        justify-content: space-between;
+      }
+      .grow {
+        flex: 1;
+      }
+      .muted,
+      small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .mono,
+      .tc,
+      .clock {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--b);
+      }
+      nav,
+      main {
+        width: min(1440px, 94%);
+        margin: auto;
+      }
+      nav {
+        height: 74px;
+      }
+      .brand {
+        font-size: 24px;
+        letter-spacing: -1.2px;
+        font-weight: 750;
+      }
+      .brand svg {
+        height: 32px;
+        width: 36px;
+      }
+      .divider {
+        height: 20px;
+        border-left: 1px solid #dadbdc;
+        margin: 0 7px;
+      }
+      nav .muted {
+        font-size: 13px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 416px);
+        gap: 26px;
+        padding: 25px 0 40px;
+      }
+      article,
+      aside {
+        min-width: 0;
+      }
+      .section {
+        justify-content: space-between;
+        margin-bottom: 13px;
+        min-height: 32px;
+      }
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: 0.01em;
+      }
+      h3 {
+        font-size: 14px;
+      }
+      .etc {
+        gap: 7px;
+      }
+      .etc select,
+      .etc button,
+      .tiny {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+      .section .mono {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .panel,
+      .player {
+        border: 1px solid var(--b);
+        border-radius: 16px;
+        background: white;
+        overflow: hidden;
+        box-shadow: 0 3px 5px #29244003;
+      }
+      .player {
+        border: 0;
+        background: #1a1b23;
+        color: white;
+      }
+      .player:fullscreen {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .player:fullscreen .stage {
+        width: min(100vw, calc((100vh - 53px) * 16 / 9));
+      }
+      .player:fullscreen .controls {
+        width: 100%;
+      }
+      .stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        background: #101118;
+      }
+      .surface {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+      .surface > * {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      #art {
+        image-rendering: pixelated;
+        object-fit: cover;
+      }
+      #film {
+        object-fit: contain;
+      }
+      #over {
+        cursor: pointer;
+      }
+      .surface.check {
+        background: repeating-conic-gradient(#484b52 0 25%, #35383f 0 50%) 0 0/22px 22px;
+      }
+      .surface.lightbg {
+        background: #e7e4db;
+      }
+      .surface.night {
+        background: #111927;
+      }
+      .controls {
+        height: 53px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 0 16px;
+      }
+      .controls .ico,
+      .controls select {
+        border: 0;
+        color: white;
+        background: none;
+      }
+      .controls option {
+        background: #282834;
+      }
+      .controls select {
+        padding: 2px;
+        font-size: 12px;
+      }
+      .controls .ico:hover {
+        background: #ffffff20;
+      }
+      .controls .ico svg {
+        width: 18px;
+        height: 18px;
+      }
+      .clock {
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .clock span {
+        color: #aaaab8;
+      }
+      .seek {
+        position: relative;
+        flex: 1;
+        height: 22px;
+        touch-action: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+      .seek div {
+        height: 5px;
+        border-radius: 30px;
+        background: #555660;
+        width: 100%;
+        position: relative;
+      }
+      .seek i {
+        position: absolute;
+        background: #181921;
+        height: 100%;
+        width: 2px;
+      }
+      .seek b {
+        display: block;
+        background: #ffba84;
+        border-radius: 30px;
+        height: 100%;
+      }
+      .seek em {
+        display: block;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: white;
+        position: absolute;
+        top: -3px;
+        margin-left: -5px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .card {
+        display: block;
+        padding: 0;
+        overflow: hidden;
+        text-align: left;
+        border: 1px solid var(--b);
+        border-radius: 11px;
+      }
+      .card canvas {
+        width: 100%;
+        display: block;
+        background: linear-gradient(130deg, #504b69, #24283c);
+      }
+      .card div {
+        padding: 8px 10px;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .card[aria-pressed="true"] {
+        box-shadow: 0 0 0 1px var(--v);
+        border-color: var(--v);
+        color: var(--v);
+      }
+      .card[aria-pressed="true"] div:after {
+        content: "✓";
+        font-weight: bold;
+      }
+      .panel {
+        padding: 18px 19px;
+        margin-bottom: 16px;
+      }
+      .panelhead {
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .badge {
+        font-size: 12px;
+        background: var(--p);
+        color: var(--v);
+        border-radius: 5px;
+        padding: 2px 7px;
+      }
+      .tc {
+        font-size: 13px;
+        width: 82px;
+        text-align: center;
+        padding: 5px 3px !important;
+      }
+      .row {
+        gap: 5px;
+        border-radius: 8px;
+        padding: 4px 5px;
+        margin: 2px 0;
+      }
+      .row input[type="text"] {
+        border: 1px solid transparent;
+        background: none;
+        border-radius: 5px;
+        font-size: 13px;
+        padding: 5px 3px;
+      }
+      .row input[type="text"]:hover,
+      .row input[type="text"]:focus {
+        border-color: #d0cfe1;
+        background: white;
+      }
+      .row.active {
+        background: #fceedf;
+      }
+      .row.active .tc,
+      .row.active .jump {
+        color: var(--v);
+        font-weight: bold;
+      }
+      .row .jump {
+        font-size: 11px;
+        color: #8a8d98;
+        min-width: 23px;
+        padding: 4px;
+      }
+      .row input[type="color"] {
+        border: none;
+        background: transparent;
+        padding: 0;
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .row input[type="color"]::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+      .row input[type="color"]::-webkit-color-swatch {
+        border: none;
+        border-radius: 5px;
+      }
+      .row .del {
+        color: #9a9ca6;
+        padding: 2px;
+      }
+      .del svg {
+        width: 15px;
+      }
+      .del:hover {
+        color: #c24536;
+        background: #fff0e9;
+      }
+      .rows {
+        max-height: 308px;
+        overflow: auto;
+        scrollbar-width: thin;
+        margin: 8px -4px 10px;
+      }
+      .add {
+        width: 100%;
+        color: var(--v);
+        font-size: 13px;
+        padding: 8px;
+        border-style: dashed;
+        border-color: #deb395;
+      }
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid #eeeef1;
+        padding-top: 12px;
+        font-size: 13px;
+      }
+      .legend {
+        margin-top: 10px;
+        line-height: 1.6;
+      }
+      .props {
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        row-gap: 13px;
+        align-items: center;
+        font-size: 13px;
+      }
+      .props > label {
+        color: #595d68;
+      }
+      .props select {
+        width: 100%;
+        font-size: 13px;
+        padding: 6px;
+      }
+      .props input[type="range"] {
+        flex: 1;
+        width: 72%;
+      }
+      .props output {
+        font-size: 12px;
+        text-align: right;
+        width: 38px;
+        color: var(--muted);
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .dots button {
+        padding: 3px;
+        gap: 0;
+        border-radius: 6px;
+      }
+      .dots button.picked {
+        border-color: var(--v);
+        box-shadow: 0 0 0 1px var(--v);
+      }
+      .dots i {
+        width: 6px;
+        height: 18px;
+      }
+      .dots i:first-child {
+        border-radius: 3px 0 0 3px;
+      }
+      .dots i:last-child {
+        border-radius: 0 3px 3px 0;
+      }
+      .switch {
+        display: flex;
+        background: #f2f2f5;
+        border-radius: 9px;
+        padding: 3px;
+        gap: 3px;
+      }
+      .switch button {
+        flex: 1;
+        font-size: 12px;
+        border: 0;
+        padding: 5px;
+        background: none;
+        color: #575966;
+      }
+      .switch .picked {
+        background: white;
+        color: var(--v);
+        box-shadow: 0 1px 3px #1a143615;
+      }
+      details {
+        border-top: 1px solid #eeeef1;
+        margin-top: 16px;
+        padding-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      details .props {
+        margin-top: 12px;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--v);
+      }
+      .checkline {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .foot {
+        margin-top: 17px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .foot svg {
+        width: 15px;
+      }
+      dialog {
+        width: min(92vw, 520px);
+        border: 0;
+        border-radius: 18px;
+        padding: 25px;
+        color: inherit;
+        box-shadow: 0 20px 80px #10142638;
+      }
+      dialog::backdrop {
+        background: #14152380;
+        backdrop-filter: blur(3px);
+      }
+      dialog textarea {
+        width: 100%;
+        height: 206px;
+        resize: vertical;
+        margin: 13px 0;
+        line-height: 1.7;
+      }
+      dialog p {
+        font-size: 13px;
+        color: #626674;
+        line-height: 1.8;
+        margin: 10px 0 16px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 17px;
+        justify-content: flex-end;
+      }
+      #msg {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #202134;
+        color: white;
+        border-radius: 12px;
+        padding: 10px 18px;
+        box-shadow: 0 6px 20px #12152f20;
+        z-index: 4;
+        max-width: 90vw;
+      }
+      .error {
+        font-size: 13px;
+        color: #b43436;
+        margin-top: 10px;
+      }
+      progress {
+        width: 100%;
+        height: 10px;
+        accent-color: var(--v);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (min-width: 1600px) {
+        main {
+          gap: 36px;
+        }
+        .panel {
+          padding: 24px;
+        }
+        .row {
+          padding: 6px;
+        }
+        .gallery {
+          gap: 14px;
+        }
+      }
+      @media (max-width: 1100px) {
+        main {
+          gap: 17px;
+          grid-template-columns: minmax(0, 1fr) 332px;
+        }
+        .panel {
+          padding: 15px;
+        }
+        .gallery {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .card div {
+          padding: 7px;
+        }
+        .controls {
+          gap: 6px;
+          padding: 0 9px;
+        }
+        .dots {
+          gap: 4px;
+        }
+        .section h2 {
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 850px) {
+        main {
+          display: flex;
+          flex-direction: column;
+        }
+        nav,
+        main {
+          width: 94%;
+        }
+        .hide-mobile,
+        .divider {
+          display: none;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        .brand svg {
+          width: 27px;
+        }
+        header nav {
+          height: 62px;
+          gap: 5px;
+        }
+        nav button {
+          padding: 7px;
+          font-size: 12px;
+        }
+        .brand {
+          gap: 6px;
+        }
+        .gallery {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .card div {
+          font-size: 11px;
+        }
+        .etc {
+          gap: 4px;
+        }
+        .etc select {
+          max-width: 115px;
+        }
+        .panel {
+          padding: 17px;
+        }
+        .section {
+          flex-wrap: wrap;
+          gap: 5px;
+        }
+        main {
+          padding-top: 14px;
+        }
+      }
+      @media (max-width: 535px) {
+        .gallery {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 7px;
+        }
+        .etc select {
+          font-size: 11px;
+          padding: 6px 3px;
+        }
+        .etc button {
+          padding: 6px;
+        }
+        .clock {
+          font-size: 10px;
+        }
+        .controls {
+          height: 43px;
+        }
+        .controls select {
+          max-width: 54px;
+        }
+        .controls .ico {
+          padding: 3px;
+        }
+        .controls .ico svg {
+          width: 15px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .etc .mono {
+          display: none;
+        }
+        nav button svg {
+          display: none;
+        }
+        .props {
+          grid-template-columns: 68px 1fr;
+        }
+        .section .mono {
+          font-size: 11px;
+        }
+      }
+
+      .brand {
+        font:
+          600 29px Georgia,
+          serif;
+        letter-spacing: -1.5px;
+      }
+      .brand svg {
+        width: 34px;
+        height: 34px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.03em;
+      }
+      nav {
+        height: 71px;
+      }
+      main {
+        gap: 24px;
+        grid-template-columns: minmax(0, 1fr) clamp(362px, 30vw, 420px);
+      }
+      .panel {
+        border-radius: 13px;
+      }
+      .row .mark {
+        background: #f7f5ef;
+        min-width: 32px;
+        width: 32px;
+        overflow: hidden;
+        font:
+          600 13px/20px "Noto Sans CJK TC",
+          sans-serif;
+        padding: 3px;
+        color: #684b3f;
+        border: 1px solid #eae5da;
+        border-radius: 6px;
+      }
+      .row .mark:hover {
+        background: #fae4ce;
+        border-color: #cc9367;
+      }
+      .row .mark.activeMark {
+        background: #ffe6d1;
+      }
+      .row input[type="text"].tc {
+        width: 75px;
+        font-size: 12px;
+      }
+      .row.active .mark {
+        background: #aa4329;
+        color: white;
+      }
+      .chooser {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .chooser button {
+        padding: 6px 9px;
+        font-size: 12px;
+        border-radius: 7px;
+      }
+      .chooser .picked {
+        color: #fff;
+        background: #252c2b;
+        border-color: #252c2b;
+      }
+      #markBox label {
+        display: block;
+        font-size: 12px;
+        color: #6e6156;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .fields input {
+        width: 100%;
+        margin-top: 4px;
+        color: #252724;
+        font-size: 16px;
+      }
+      #summary {
+        line-height: 1.55;
+      }
+      .kicker {
+        font-size: 11px;
+        letter-spacing: 0.11em;
+        font-weight: 700;
+        color: #876d5c;
+      }
+      #review {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 13px 0 20px;
+        font-size: 13px;
+      }
+      #review .grow {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .study {
+        padding: 16px;
+        background: #fff;
+        border: 1px solid var(--b);
+        border-radius: 12px;
+        margin-top: 15px;
+      }
+      .row {
+        gap: 4px;
+      }
+      .rows {
+        max-height: 280px;
+      }
+      .playcode {
+        font-family: monospace;
+        color: #7a6151;
+      }
+      .card div {
+        font-size: 12px;
+      }
+      .gallery {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .card canvas {
+        background: linear-gradient(125deg, #263638, #435454);
+      }
+      .legend {
+        font-size: 12px;
+      }
+      @media (max-width: 1110px) {
+        .gallery {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .brand {
+          font-size: 23px;
+        }
+        .section {
+          flex-wrap: wrap;
+        }
+        .panel {
+          padding: 15px;
+        }
+        .etc button {
+          padding: 5px 7px;
+        }
+      }
+      @media (max-width: 580px) {
+        .brand {
+          font-size: 20px;
+          letter-spacing: -1px;
+        }
+        .brand svg {
+          width: 25px;
+        }
+        .brand {
+          gap: 3px;
+        }
+        .gallery {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .foot {
+          flex-wrap: wrap;
+        }
+        .section .mono {
+          display: none;
+        }
+        .etc {
+          flex-wrap: wrap;
+        }
+        .props {
+          grid-template-columns: 74px 1fr;
+        }
+        .panel {
+          padding: 13px;
+        }
+        .chooser button {
+          font-size: 11px;
+          padding: 6px;
+        }
+        .row {
+          padding: 4px 0;
+        }
+        .fields {
+          grid-template-columns: 1fr;
+        }
+        .study {
+          padding: 11px;
+        }
+        .section .flex {
+          gap: 6px;
+        }
+        header button {
+          padding: 7px;
+        }
+        #sheet,
+        #mix {
+          font-size: 11px;
+        }
+        .controls {
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg viewBox="0 0 40 40" style="stroke: none">
+            <path fill="#ac442a" d="M3 32Q5 9 36 3Q34 12 28 18L18 19L25 21L20 25L13 26L6 33Z" />
+            <path stroke="#fff8e9" d="M6 31L27 12" />
+            <path stroke="#222623" stroke-width="3" d="M3 36H14M19 36H28M33 36H37" /></svg
+          >Progress Bard
+        </div>
+        <i class="divider"></i><span class="muted hide-mobile">Motion studio</span>
+        <div class="grow"></div>
+        <button id="load" data-ico="folder">Open</button
+        ><button id="save" data-ico="save" class="hide-mobile">Save project</button
+        ><button id="export" class="primary" data-ico="download">Export</button>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <div class="section">
+          <div class="flex">
+            <h2>Preview</h2>
+            <span class="mono" id="dimensions"></span>
+          </div>
+          <div class="etc">
+            <select id="bg" aria-label="Preview backdrop">
+              <option value="coast">Coastline</option>
+              <option value="check">Alpha grid</option>
+              <option value="lightbg">Ivory</option>
+              <option value="night">Night</option></select
+            ><select id="aspect" aria-label="Aspect ratio">
+              <option>16:9</option>
+              <option>9:16</option>
+              <option>1:1</option>
+              <option>4:3</option>
+              <option>3:4</option>
+              <option>2.39:1</option></select
+            ><button id="pick" data-ico="video">Open film</button>
+          </div>
+        </div>
+        <div class="player" id="player">
+          <div class="stage" id="stage">
+            <div class="surface" id="surface">
+              <canvas id="art"></canvas><video id="film" muted playsinline hidden></video
+              ><canvas id="over" title="Click to play or pause"></canvas>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="ico" title="Play or pause (Space)" id="play" data-ico="play"></button>
+            <div class="clock" id="clock"></div>
+            <div class="seek" id="seek" tabindex="0" role="slider" aria-label="Playhead" aria-valuemin="0">
+              <div id="track"><b id="played"></b><em id="knob"></em></div>
+            </div>
+            <select id="rate" aria-label="Speed">
+              <option>0.5×</option>
+              <option selected>1×</option>
+              <option>2×</option>
+              <option>5×</option>
+              <option>10×</option></select
+            ><button id="full" class="ico" title="Fullscreen" data-ico="full"></button>
+          </div>
+        </div>
+        <div class="study">
+          <div class="flex sp">
+            <span class="kicker">COMPACT LABELS</span
+            ><button class="light tiny" id="editMark">Edit current mark</button>
+          </div>
+          <div class="chooser" id="compact">
+            <button value="auto">Auto</button><button value="plain">Plain</button
+            ><button value="han">Traditional · 漢</button><button value="kanji">Kanji · 字</button
+            ><button value="emoji">Emoji</button>
+          </div>
+          <div id="summary" class="muted legend"></div>
+        </div>
+        <div class="section" style="margin: 19px 0 10px">
+          <div class="flex">
+            <h2>Treatments</h2>
+            <span class="mono">13 STYLES</span>
+          </div>
+          <div class="flex">
+            <button class="light tiny" id="sheet" data-ico="download">Proof sheet</button
+            ><button id="mix" class="light tiny" data-ico="mix">Shuffle</button>
+          </div>
+        </div>
+        <div id="gallery" class="gallery"></div>
+        <div class="flex foot">
+          <i data-ico="lock"></i>Local only. Preview footage stays out of the overlay.<span
+            class="grow"
+          ></span
+          ><button class="light tiny" id="denseStudy">48 chapters</button
+          ><button class="light tiny" id="resetDemo">16 chapters</button>
+        </div>
+      </article>
+      <aside>
+        <div class="panel">
+          <div class="panelhead">
+            <div class="flex">
+              <h2>Chapters</h2>
+              <span id="count" class="badge"></span>
+            </div>
+            <button id="batch" class="light tiny" data-ico="paste">Import text</button>
+          </div>
+          <div class="meta">
+            <label for="duration">Duration</label>
+            <div class="flex">
+              <button class="ico" title="Undo last edit" data-ico="undo" id="undo"></button
+              ><input type="text" class="tc" id="duration" />
+            </div>
+          </div>
+          <div id="rows" class="rows"></div>
+          <button class="add" id="split" data-ico="plus">Split at playhead</button>
+          <div class="muted legend" id="notice"></div>
+        </div>
+        <div class="panel">
+          <div class="panelhead">
+            <h2>Appearance</h2>
+            <button class="light tiny" id="reset">Reset style</button>
+          </div>
+          <div class="props">
+            <label>Palette</label>
+            <div class="dots" id="palette"></div>
+            <label>Position</label>
+            <div class="switch" id="position">
+              <button value="top">Top</button><button value="bottom">Bottom</button>
+            </div>
+            <label>Spacing</label>
+            <div class="switch" id="layout">
+              <button value="time">Time</button><button value="equal">Equal</button
+              ><button value="text">Text</button>
+            </div>
+            <label for="size">Size</label>
+            <div class="flex"><input type="range" min="60" max="180" id="size" /><output></output></div>
+            <label for="edge">Inset</label>
+            <div class="flex"><input type="range" min="0" max="35" id="edge" /><output></output></div>
+          </div>
+          <details>
+            <summary>Type, margins and motion</summary>
+            <div class="props">
+              <label for="language">Scripts</label
+              ><select id="language">
+                <option value="mixed">All supplied scripts</option>
+                <option value="en">Title, short form or emoji</option>
+                <option value="zh-Hant">Allow Traditional Chinese</option>
+                <option value="ja">Allow Japanese</option>
+              </select>
+              <label for="reducedMotion">Motion</label
+              ><label class="checkline"><input type="checkbox" id="reducedMotion" />Reduce ornament</label>
+              <label for="font">Typeface</label
+              ><select id="font">
+                <option value="sans">Sans serif</option>
+                <option value="serif">Serif</option>
+                <option value="mono">Monospace</option></select
+              ><label for="labels">Labels</label
+              ><select id="labels">
+                <option value="auto">Adaptive</option>
+                <option value="current">Current only</option>
+                <option value="none">Hidden</option>
+              </select>
+              <label for="margin">Sides</label>
+              <div class="flex"><input type="range" min="0" max="20" id="margin" /><output></output></div>
+              <label for="shade">Shade</label>
+              <div class="flex"><input type="range" min="10" max="100" id="shade" /><output></output></div>
+              <label for="opacity">Opacity</label>
+              <div class="flex"><input type="range" min="10" max="100" id="opacity" /><output></output></div>
+              <label for="marker">Playhead</label
+              ><label class="checkline"><input type="checkbox" id="marker" />Show marker</label>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </main>
+    <input type="file" accept=".json" hidden id="projectFile" /><input
+      type="file"
+      accept="video/*"
+      id="source"
+      hidden
+    /><input type="file" accept=".txt,.srt,.vtt" id="textFile" hidden />
+    <dialog id="markBox">
+      <div class="panelhead">
+        <h2>Chapter mark</h2>
+        <button class="ico" aria-label="Close" data-close data-ico="close"></button>
+      </div>
+      <h3 id="markName"></h3>
+      <p>
+        Write a compact cue for each audience. Your full title stays intact. Leave an entry empty to suppress
+        it. Use distinct marks for adjacent ideas.
+      </p>
+      <div class="fields">
+        <label>Short title<input id="short" type="text" /></label
+        ><label>Traditional Chinese<input id="han" type="text" /></label
+        ><label>Japanese<input id="kanji" type="text" /></label
+        ><label>Emoji · one grapheme<input id="emoji" type="text" /></label>
+      </div>
+      <label style="margin-top: 14px"
+        ><input id="literal" type="checkbox" /> Literal title only · use a numbered cue if it cannot
+        fit</label
+      >
+      <p id="markWidth"></p>
+      <div id="markError" class="error"></div>
+      <div class="actions">
+        <button id="suggestMark">Use dictionary</button
+        ><button class="primary" id="applyMark">Apply marks</button>
+      </div>
+    </dialog>
+    <dialog id="pasteBox">
+      <div class="panelhead">
+        <h2>Import chapters</h2>
+        <button class="ico" data-ico="close" aria-label="Close" data-close></button>
+      </div>
+      <p>
+        Enter one start time and title per line, beginning at 00:00. For SRT or VTT, draft chapters from
+        pauses and topic shifts, then review the timing and titles.
+      </p>
+      <div class="flex sp">
+        <button id="readText" class="tiny" data-ico="folder">Open TXT / SRT / VTT</button
+        ><label>Length <input class="tc" type="text" id="batchDuration" /></label>
+      </div>
+      <textarea id="raw" spellcheck="false" aria-label="Timeline or captions"></textarea>
+      <div class="flex sp">
+        <label
+          >Target count
+          <input id="target" type="number" min="1" max="40" value="6" style="width: 70px" /></label
+        ><button id="draft" class="tiny">Draft from captions</button>
+      </div>
+      <div class="error" id="importError"></div>
+      <div class="actions">
+        <button data-close>Cancel</button><button id="apply" class="primary">Apply chapters</button>
+      </div>
+    </dialog>
+    <dialog id="exportBox">
+      <div class="panelhead">
+        <h2>Export overlay</h2>
+        <button data-close class="ico" data-ico="close"></button>
+      </div>
+      <p>
+        The overlay has no background or sound. Place it above your film at 00:00. Use the CLI for long films,
+        fractional frame rates or ProRes 4444.
+      </p>
+      <div class="props">
+        <label for="res">Size</label
+        ><select id="res"></select
+        ><label for="fps">FPS</label
+        ><select id="fps">
+          <option>24</option>
+          <option>25</option>
+          <option selected>30</option>
+          <option>50</option>
+          <option>60</option>
+        </select>
+      </div>
+      <div id="renderNotice" class="legend muted"></div>
+      <div id="progressBox" hidden>
+        <progress id="progress" max="1"></progress>
+        <div class="flex sp">
+          <span id="status"></span><button class="tiny" id="cancel">Cancel export</button>
+        </div>
+      </div>
+      <div class="actions" id="files">
+        <button id="json">Project</button><button id="txt">Text</button><button id="png">PNG</button
+        ><button id="mov" class="primary" data-ico="download">Alpha MOV</button>
+      </div>
+      <div class="error" id="exportError"></div>
+    </dialog>
+    <div id="msg" hidden></div>
+    <!--scripts-->
+  </body>
+</html>

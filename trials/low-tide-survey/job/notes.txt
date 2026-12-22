@@ -1,0 +1,11 @@
+Creator direction for "Low Tide Survey" (32 s, thirteen chapters, portrait 9:16, English titles).
+
+This is a field investigation, cut fast for phones held upright. The audience reads English and cannot read Han characters.
+
+Keep the science honest. A question and a verified finding must never look alike. "Not the sun" is a negation: any short form must keep the "not". Counts and units (14, 3, 0, 19 °C, 24 °C, 6) are data: do not round, drop or restyle them into something ambiguous.
+
+Operator font for every review and render: Segoe UI Semibold (seguisb.ttf, face 0), Latin, digits and → • · ▲ ● ○ — – … only. Version 2 scenes draw colour emoji from Segoe UI Emoji automatically.
+
+Delivery: transparent master at 720x1280, 24 fps, full length. Smallest viewing size: a phone, about 390 px wide.
+
+Please write version 2 and give the creator a few real controls (for example how much it moves, which chapter marks it uses, where it sits). Protected: chapter timing and titles. No logo.

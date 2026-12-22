@@ -1,0 +1,9 @@
+Creator direction for "Overnight Proof" (46 s, ten chapters, English titles).
+
+Audience: English-speaking viewers. They cannot read Han characters or kanji, so do not use them as chapter marks. Short English words, numbers, small type or drawn pictograms read better. A single clear keyword beats a crowded row.
+
+Operator font for every review and render: Segoe UI Semibold (seguisb.ttf, face 0). It covers Latin letters, digits and these symbols: → • · ▲ ● ○ — – … It has no emoji and no CJK. The emoji field in project.json will draw empty boxes with this font, so draw any pictogram with geometry instead.
+
+Delivery: transparent master at 1280x720, 24 fps, full length. The smallest intended viewing size is a phone, about 390 px wide.
+
+Protected: chapter timing and titles. No logo, no branding.

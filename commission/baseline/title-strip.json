@@ -1,0 +1,599 @@
+{
+ "version": 2,
+ "name": "Title Strip",
+ "note": "Chapter progress bar with the names written inside their segments: proportional segments in per-chapter hues, the current name changing colour under the fill, a pixel crab walking at the playhead; or, with names = none, a narrow bar without text. Authored by the host maintainer, not by a sealed commission.",
+ "edge": "@place",
+ "band": 60,
+ "controls": {
+  "place": {
+   "type": "choice",
+   "label": "Edge",
+   "value": "top",
+   "options": [
+    "top",
+    "bottom"
+   ],
+   "help": "Top keeps clear of subtitles and player controls"
+  },
+  "rider": {
+   "type": "choice",
+   "label": "Rider",
+   "value": "crab",
+   "options": [
+    "crab",
+    "none"
+   ],
+   "help": "A pixel crab walking at the playhead, hopping once at each cut"
+  },
+  "names": {
+   "type": "choice",
+   "label": "Names",
+   "value": "inside",
+   "options": [
+    "inside",
+    "none"
+   ],
+   "help": "Names inside the segments, or a narrow bar without text"
+  },
+  "tall": {
+   "type": "number",
+   "label": "Strip height",
+   "value": 16,
+   "min": 10,
+   "max": 50,
+   "step": 1,
+   "help": "With names; thousandths of frame width (16 = 31 px at 1080p)"
+  },
+  "thin": {
+   "type": "number",
+   "label": "Narrow height",
+   "value": 7,
+   "min": 3,
+   "max": 16,
+   "step": 0.5,
+   "help": "Without names (7 = 13 px at 1080p; the least that stays 2 px on a phone)"
+  },
+  "text": {
+   "type": "number",
+   "label": "Name size",
+   "value": 0.56,
+   "min": 0.3,
+   "max": 0.7,
+   "step": 0.02,
+   "help": "Share of the strip height"
+  },
+  "played": {
+   "type": "number",
+   "label": "Played",
+   "value": 0.66,
+   "min": 0.4,
+   "max": 1,
+   "step": 0.02
+  },
+  "ground": {
+   "type": "number",
+   "label": "Ground",
+   "value": 0.3,
+   "min": 0.1,
+   "max": 0.85,
+   "step": 0.05
+  },
+  "dim": {
+   "type": "number",
+   "label": "Unplayed hue",
+   "value": 0.18,
+   "min": 0,
+   "max": 0.6,
+   "step": 0.02,
+   "help": "How much of the chapter's hue shows before it is played"
+  },
+  "scale": {
+   "type": "number",
+   "label": "Size",
+   "value": 1.0,
+   "min": 0.6,
+   "max": 2.4,
+   "step": 0.05
+  },
+  "lift": {
+   "type": "number",
+   "label": "Edge inset",
+   "value": 0,
+   "min": 0,
+   "max": 120,
+   "step": 2
+  }
+ },
+ "layers": [
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "g": "(i>0)*1.2*scale",
+    "sx": "1000*left+g",
+    "sw": "1000*(right-left)-g",
+    "cxm": "sx+sw/2",
+    "px": "1000*p"
+   },
+   "x": "sx",
+   "w": "sw",
+   "y": "by",
+   "h": "bh",
+   "color": "#0B0C10",
+   "opacity": "ground"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "g": "(i>0)*1.2*scale",
+    "sx": "1000*left+g",
+    "sw": "1000*(right-left)-g",
+    "cxm": "sx+sw/2",
+    "px": "1000*p"
+   },
+   "x": "sx",
+   "w": "sw",
+   "y": "by",
+   "h": "bh",
+   "color": [
+    "#E0A458",
+    "#8FA8FF",
+    "#4FD1B5",
+    "#C59BFF",
+    "#66D4F2",
+    "#FFD84D",
+    "#FF7A7A",
+    "#9BE07A",
+    "#F08A62"
+   ],
+   "opacity": "mix(dim,dim+0.12,active)"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "g": "(i>0)*1.2*scale",
+    "sx": "1000*left+g",
+    "sw": "1000*(right-left)-g",
+    "cxm": "sx+sw/2",
+    "px": "1000*p"
+   },
+   "x": "sx",
+   "w": "max(0,min(sw,px-sx))",
+   "y": "by",
+   "h": "bh",
+   "color": [
+    "#E0A458",
+    "#8FA8FF",
+    "#4FD1B5",
+    "#C59BFF",
+    "#66D4F2",
+    "#FFD84D",
+    "#FF7A7A",
+    "#9BE07A",
+    "#F08A62"
+   ],
+   "opacity": "played",
+   "when": "px>sx"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "g": "(i>0)*1.2*scale",
+    "sx": "1000*left+g",
+    "sw": "1000*(right-left)-g",
+    "cxm": "sx+sw/2",
+    "px": "1000*p"
+   },
+   "x": "sx",
+   "w": "sw",
+   "y": "mix(by,by+bh-min(1.2*scale,bh/4),up)",
+   "h": "min(1.2*scale,bh/4)",
+   "color": [
+    "#E0A458",
+    "#8FA8FF",
+    "#4FD1B5",
+    "#C59BFF",
+    "#66D4F2",
+    "#FFD84D",
+    "#FF7A7A",
+    "#9BE07A",
+    "#F08A62"
+   ],
+   "opacity": 1,
+   "when": "active"
+  },
+  {
+   "draw": "text",
+   "field": "fit",
+   "order": [
+    "bar",
+    "title",
+    "short",
+    "number"
+   ],
+   "align": "center",
+   "x": "cxm+0.6*scale",
+   "y": "mid+0.6*scale",
+   "size": "text*bh",
+   "maxWidth": "sw-6*scale",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "g": "(i>0)*1.2*scale",
+    "sx": "1000*left+g",
+    "sw": "1000*(right-left)-g",
+    "cxm": "sx+sw/2",
+    "px": "1000*p"
+   },
+   "clipLeft": "max(sx,px)",
+   "clipRight": "sx+sw",
+   "when": "(names==0)*(px<sx+sw)",
+   "color": "#000000",
+   "opacity": 0.55
+  },
+  {
+   "draw": "text",
+   "field": "fit",
+   "order": [
+    "bar",
+    "title",
+    "short",
+    "number"
+   ],
+   "align": "center",
+   "x": "cxm",
+   "y": "mid",
+   "size": "text*bh",
+   "maxWidth": "sw-6*scale",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "g": "(i>0)*1.2*scale",
+    "sx": "1000*left+g",
+    "sw": "1000*(right-left)-g",
+    "cxm": "sx+sw/2",
+    "px": "1000*p"
+   },
+   "clipLeft": "max(sx,px)",
+   "clipRight": "sx+sw",
+   "when": "(names==0)*(px<sx+sw)",
+   "color": "#F4F1EA",
+   "opacity": "mix(0.8,0.98,active)"
+  },
+  {
+   "draw": "text",
+   "field": "fit",
+   "order": [
+    "bar",
+    "title",
+    "short",
+    "number"
+   ],
+   "align": "center",
+   "x": "cxm",
+   "y": "mid",
+   "size": "text*bh",
+   "maxWidth": "sw-6*scale",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "g": "(i>0)*1.2*scale",
+    "sx": "1000*left+g",
+    "sw": "1000*(right-left)-g",
+    "cxm": "sx+sw/2",
+    "px": "1000*p"
+   },
+   "color": "#111216",
+   "opacity": 0.92,
+   "clipLeft": "sx",
+   "clipRight": "min(sx+sw,px)",
+   "when": "(names==0)*(px>sx)"
+  },
+  {
+   "draw": "box",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2"
+   },
+   "x": "1000*p-0.8*scale",
+   "w": "1.6*scale",
+   "y": "by",
+   "h": "bh",
+   "color": "#FFFFFF",
+   "opacity": 0.95
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "pu": "1.5*scale",
+    "rx": "min(max(1000*p-5*pu,1),999-10*pu)",
+    "ry0": "up*(by-5*pu-1.4*scale)+(1-up)*(by+bh+1.6*scale)",
+    "hop": "(1-quiet)*sin(pi*clip(elapsed/0.45))*3*scale",
+    "ry": "ry0-(2*up-1)*hop",
+    "step": "(1-quiet)*(floor(t*5)%2)*(elapsed>0.45)*(b-t>0.3)"
+   },
+   "x": "rx+2.4*pu",
+   "y": "ry+0.4*pu",
+   "w": "6*pu",
+   "h": "4*pu",
+   "color": "#000000",
+   "opacity": 0.35,
+   "when": "active*(rider==0)"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "pu": "1.5*scale",
+    "rx": "min(max(1000*p-5*pu,1),999-10*pu)",
+    "ry0": "up*(by-5*pu-1.4*scale)+(1-up)*(by+bh+1.6*scale)",
+    "hop": "(1-quiet)*sin(pi*clip(elapsed/0.45))*3*scale",
+    "ry": "ry0-(2*up-1)*hop",
+    "step": "(1-quiet)*(floor(t*5)%2)*(elapsed>0.45)*(b-t>0.3)"
+   },
+   "x": "rx+2*pu",
+   "y": "ry+0*pu",
+   "w": "6*pu",
+   "h": "4*pu",
+   "color": [
+    "#E0A458",
+    "#8FA8FF",
+    "#4FD1B5",
+    "#C59BFF",
+    "#66D4F2",
+    "#FFD84D",
+    "#FF7A7A",
+    "#9BE07A",
+    "#F08A62"
+   ],
+   "opacity": 1,
+   "when": "active*(rider==0)"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "pu": "1.5*scale",
+    "rx": "min(max(1000*p-5*pu,1),999-10*pu)",
+    "ry0": "up*(by-5*pu-1.4*scale)+(1-up)*(by+bh+1.6*scale)",
+    "hop": "(1-quiet)*sin(pi*clip(elapsed/0.45))*3*scale",
+    "ry": "ry0-(2*up-1)*hop",
+    "step": "(1-quiet)*(floor(t*5)%2)*(elapsed>0.45)*(b-t>0.3)"
+   },
+   "x": "rx+0*pu",
+   "y": "ry+2*pu",
+   "w": "10*pu",
+   "h": "1*pu",
+   "color": [
+    "#E0A458",
+    "#8FA8FF",
+    "#4FD1B5",
+    "#C59BFF",
+    "#66D4F2",
+    "#FFD84D",
+    "#FF7A7A",
+    "#9BE07A",
+    "#F08A62"
+   ],
+   "opacity": 1,
+   "when": "active*(rider==0)"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "pu": "1.5*scale",
+    "rx": "min(max(1000*p-5*pu,1),999-10*pu)",
+    "ry0": "up*(by-5*pu-1.4*scale)+(1-up)*(by+bh+1.6*scale)",
+    "hop": "(1-quiet)*sin(pi*clip(elapsed/0.45))*3*scale",
+    "ry": "ry0-(2*up-1)*hop",
+    "step": "(1-quiet)*(floor(t*5)%2)*(elapsed>0.45)*(b-t>0.3)"
+   },
+   "x": "rx+3*pu",
+   "y": "ry+1*pu",
+   "w": "1*pu",
+   "h": "1*pu",
+   "color": "#1B1B1F",
+   "opacity": 1,
+   "when": "active*(rider==0)"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "pu": "1.5*scale",
+    "rx": "min(max(1000*p-5*pu,1),999-10*pu)",
+    "ry0": "up*(by-5*pu-1.4*scale)+(1-up)*(by+bh+1.6*scale)",
+    "hop": "(1-quiet)*sin(pi*clip(elapsed/0.45))*3*scale",
+    "ry": "ry0-(2*up-1)*hop",
+    "step": "(1-quiet)*(floor(t*5)%2)*(elapsed>0.45)*(b-t>0.3)"
+   },
+   "x": "rx+6*pu",
+   "y": "ry+1*pu",
+   "w": "1*pu",
+   "h": "1*pu",
+   "color": "#1B1B1F",
+   "opacity": 1,
+   "when": "active*(rider==0)"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "pu": "1.5*scale",
+    "rx": "min(max(1000*p-5*pu,1),999-10*pu)",
+    "ry0": "up*(by-5*pu-1.4*scale)+(1-up)*(by+bh+1.6*scale)",
+    "hop": "(1-quiet)*sin(pi*clip(elapsed/0.45))*3*scale",
+    "ry": "ry0-(2*up-1)*hop",
+    "step": "(1-quiet)*(floor(t*5)%2)*(elapsed>0.45)*(b-t>0.3)"
+   },
+   "x": "rx+mix(2,3,step)*pu",
+   "y": "ry+4*pu",
+   "w": "pu",
+   "h": "pu",
+   "color": [
+    "#E0A458",
+    "#8FA8FF",
+    "#4FD1B5",
+    "#C59BFF",
+    "#66D4F2",
+    "#FFD84D",
+    "#FF7A7A",
+    "#9BE07A",
+    "#F08A62"
+   ],
+   "when": "active*(rider==0)"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "pu": "1.5*scale",
+    "rx": "min(max(1000*p-5*pu,1),999-10*pu)",
+    "ry0": "up*(by-5*pu-1.4*scale)+(1-up)*(by+bh+1.6*scale)",
+    "hop": "(1-quiet)*sin(pi*clip(elapsed/0.45))*3*scale",
+    "ry": "ry0-(2*up-1)*hop",
+    "step": "(1-quiet)*(floor(t*5)%2)*(elapsed>0.45)*(b-t>0.3)"
+   },
+   "x": "rx+mix(4,4,step)*pu",
+   "y": "ry+4*pu",
+   "w": "pu",
+   "h": "pu",
+   "color": [
+    "#E0A458",
+    "#8FA8FF",
+    "#4FD1B5",
+    "#C59BFF",
+    "#66D4F2",
+    "#FFD84D",
+    "#FF7A7A",
+    "#9BE07A",
+    "#F08A62"
+   ],
+   "when": "active*(rider==0)"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "pu": "1.5*scale",
+    "rx": "min(max(1000*p-5*pu,1),999-10*pu)",
+    "ry0": "up*(by-5*pu-1.4*scale)+(1-up)*(by+bh+1.6*scale)",
+    "hop": "(1-quiet)*sin(pi*clip(elapsed/0.45))*3*scale",
+    "ry": "ry0-(2*up-1)*hop",
+    "step": "(1-quiet)*(floor(t*5)%2)*(elapsed>0.45)*(b-t>0.3)"
+   },
+   "x": "rx+mix(5,5,step)*pu",
+   "y": "ry+4*pu",
+   "w": "pu",
+   "h": "pu",
+   "color": [
+    "#E0A458",
+    "#8FA8FF",
+    "#4FD1B5",
+    "#C59BFF",
+    "#66D4F2",
+    "#FFD84D",
+    "#FF7A7A",
+    "#9BE07A",
+    "#F08A62"
+   ],
+   "when": "active*(rider==0)"
+  },
+  {
+   "draw": "box",
+   "each": "chapter",
+   "let": {
+    "up": "place==1",
+    "bh": "mix(tall,thin,names==1)*scale",
+    "by": "up*(H-lift-bh)+(1-up)*lift",
+    "mid": "by+bh/2",
+    "pu": "1.5*scale",
+    "rx": "min(max(1000*p-5*pu,1),999-10*pu)",
+    "ry0": "up*(by-5*pu-1.4*scale)+(1-up)*(by+bh+1.6*scale)",
+    "hop": "(1-quiet)*sin(pi*clip(elapsed/0.45))*3*scale",
+    "ry": "ry0-(2*up-1)*hop",
+    "step": "(1-quiet)*(floor(t*5)%2)*(elapsed>0.45)*(b-t>0.3)"
+   },
+   "x": "rx+mix(7,6,step)*pu",
+   "y": "ry+4*pu",
+   "w": "pu",
+   "h": "pu",
+   "color": [
+    "#E0A458",
+    "#8FA8FF",
+    "#4FD1B5",
+    "#C59BFF",
+    "#66D4F2",
+    "#FFD84D",
+    "#FF7A7A",
+    "#9BE07A",
+    "#F08A62"
+   ],
+   "when": "active*(rider==0)"
+  }
+ ]
+}

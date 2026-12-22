@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "language": "en",
+  "compact": "auto",
+  "reducedMotion": false,
+  "duration": 32.0,
+  "chapters": [
+    {
+      "id": "tide-01",
+      "start": 0.0,
+      "title": "Question: where do anemones hide at low tide?",
+      "short": "Question",
+      "emoji": "❓"
+    },
+    {
+      "id": "tide-02",
+      "start": 2.6,
+      "title": "Transect A, 0 to 10 m",
+      "short": "Transect A",
+      "emoji": "📏"
+    },
+    {
+      "id": "tide-03",
+      "start": 5.0,
+      "title": "Quadrat 1: 14 anemones",
+      "short": "Q1 · 14",
+      "emoji": "🔢"
+    },
+    {
+      "id": "tide-04",
+      "start": 7.2,
+      "title": "Quadrat 2: 3 anemones",
+      "short": "Q2 · 3",
+      "emoji": "🔢"
+    },
+    {
+      "id": "tide-05",
+      "start": 9.0,
+      "title": "Quadrat 3: no anemones",
+      "short": "Q3 · 0",
+      "emoji": "🔢"
+    },
+    {
+      "id": "tide-06",
+      "start": 10.6,
+      "title": "Hypothesis: they avoid the sun",
+      "short": "Sun?",
+      "emoji": "☀️"
+    },
+    {
+      "id": "tide-07",
+      "start": 13.0,
+      "title": "Shade test",
+      "short": "Shade",
+      "emoji": "⛱️"
+    },
+    {
+      "id": "tide-08",
+      "start": 15.8,
+      "title": "Not the sun",
+      "short": "Not sun",
+      "emoji": "🚫"
+    },
+    {
+      "id": "tide-09",
+      "start": 17.4,
+      "title": "Water temperature, 19 °C against 24 °C",
+      "short": "19 vs 24 °C",
+      "emoji": "🌡️"
+    },
+    {
+      "id": "tide-10",
+      "start": 20.0,
+      "title": "Wave exposure",
+      "short": "Waves",
+      "emoji": "🌊"
+    },
+    {
+      "id": "tide-11",
+      "start": 22.6,
+      "title": "Crab count: 6",
+      "short": "Crabs · 6",
+      "emoji": "🦀"
+    },
+    {
+      "id": "tide-12",
+      "start": 24.6,
+      "title": "Finding: shelter from waves, not shade",
+      "short": "Finding",
+      "emoji": "✅"
+    },
+    {
+      "id": "tide-13",
+      "start": 28.0,
+      "title": "The tide returns",
+      "short": "Tide in",
+      "emoji": "🌊"
+    }
+  ]
+}

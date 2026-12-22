@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "name": "Overnight Proof — The label itself proofs",
+  "note": "One contour above a fixed inscription. The witness band, fold, incision, oven spring and rack follow this cut. Clear from 27.25 to 29.5.",
+  "edge": "bottom",
+  "band": 146,
+  "layers": [
+    {
+      "draw": "box",
+      "each": 10,
+      "when": "k==9",
+      "x": "43+29*i",
+      "y": 116,
+      "w": 5,
+      "h": 15,
+      "color": "#9B6842"
+    },
+    {
+      "draw": "box",
+      "when": "k==9",
+      "x": 17,
+      "y": 114,
+      "w": 324,
+      "h": 7,
+      "color": "#39241C"
+    },
+    {
+      "draw": "polygon",
+      "each": 3,
+      "let": {
+        "inset": "4*min(i,1)",
+        "first": "32*ease(clip(t/4.5))-12*ease(clip((t-4.5)/4.5))",
+        "bulk": "18*ease(clip((t-14)/7))-6*ease(clip((t-21)/4))",
+        "spring": "12*ease(clip((t-32.5)/5))",
+        "lift": "mix(first+bulk+spring,32,quiet)",
+        "fold": "34*(1-quiet)*(k==2)*sin(pi*q)",
+        "crest": "57+inset-lift",
+        "shoulder": "61+inset-0.54*lift",
+        "visible": "(t<27.25)+(t>=29.5)"
+      },
+      "when": "visible*((i<2)+(k>=8))",
+      "points": [
+        ["28+inset",78],
+        ["37+inset","66+inset"],
+        ["82+0.4*fold","shoulder"],
+        ["138+fold","crest+3"],
+        ["153+fold","crest"],
+        ["205+fold","crest"],
+        ["220+fold","crest+3"],
+        ["276+0.4*fold","shoulder"],
+        ["321-inset","66+inset"],
+        ["330-inset",78],
+        ["330-inset","106-inset"],
+        ["319-inset","118-inset"],
+        ["39+inset","118-inset"],
+        ["28+inset","106-inset"]
+      ],
+      "color": ["#301D17","#F6E4BC","#E6A565"],
+      "opacity": "(i<2)+(i==2)*mix(ease(clip((t-37.5)/3.5)),1,quiet)"
+    },
+    {
+      "draw": "box",
+      "when": "k==0",
+      "x": 22,
+      "y": 51,
+      "w": 314,
+      "h": 10,
+      "color": "#43251C"
+    },
+    {
+      "draw": "box",
+      "when": "k==0",
+      "x": 23,
+      "y": 53,
+      "w": 312,
+      "h": 6,
+      "color": "#BB422A"
+    },
+    {
+      "draw": "ellipse",
+      "each": 3,
+      "when": "(k==0)*(1-quiet)",
+      "x": "145+30*i",
+      "y": "39-4*(i==1)",
+      "w": "7+3*(i==1)",
+      "h": "7+3*(i==1)",
+      "color": "#B88E59",
+      "opacity": "ease(clip((t-2.8-0.18*i)/0.65))"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "cut": "mix(ease(clip((t-29.5)/1.5)),1,quiet)",
+        "rise": "12*(1-quiet)*ease(clip((t-32.5)/5))"
+      },
+      "when": "(k>=6)*(cut>0)",
+      "points": [[147,"37-rise"],["147+64*cut","37+25*cut-rise"]],
+      "weight": 7,
+      "color": "#834725"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "cut": "mix(ease(clip((t-29.5)/1.5)),1,quiet)",
+        "rise": "12*(1-quiet)*ease(clip((t-32.5)/5))"
+      },
+      "when": "(k>=6)*(cut>0)",
+      "points": [[148,"33-rise"],["148+64*cut","33+25*cut-rise"]],
+      "weight": 3,
+      "color": "#FFF0CA"
+    },
+    {
+      "draw": "text",
+      "when": "(t<27.25)+(t>=29.5)",
+      "field": "number",
+      "x": 82,
+      "y": 88,
+      "align": "right",
+      "size": 33,
+      "maxWidth": 44,
+      "color": "#2D1B16"
+    },
+    {
+      "draw": "line",
+      "when": "(t<27.25)+(t>=29.5)",
+      "points": [[89,101],[100,75]],
+      "weight": 4,
+      "color": "#79452D"
+    },
+    {
+      "draw": "text",
+      "when": "(t<27.25)+(t>=29.5)",
+      "literal": "10",
+      "x": 106,
+      "y": 88,
+      "align": "left",
+      "size": 33,
+      "maxWidth": 44,
+      "color": "#2D1B16"
+    },
+    {
+      "draw": "text",
+      "when": "(t<27.25)+(t>=29.5)",
+      "field": "short",
+      "x": 153,
+      "y": 88,
+      "align": "left",
+      "size": 38,
+      "maxWidth": 165,
+      "color": "#2D1B16"
+    }
+  ]
+}

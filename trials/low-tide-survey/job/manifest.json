@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "source": {
+    "filename": "low-tide-survey.mp4",
+    "sha256": "2d63828d58b62a2eec33e78697a729c94d0ea34446974d13b2d5677dc4edb20e",
+    "width": 360,
+    "height": 640,
+    "fps": "24/1",
+    "duration": 32.0
+  },
+  "samples": [
+    {
+      "time": 0,
+      "reason": [
+        "opening"
+      ],
+      "file": "frames/000.png",
+      "sha256": "a07cd86b31bfe7fac08ef5c576679ed117a14db2ca3607565604eb38964f01e0",
+      "seek": 0
+    },
+    {
+      "time": 1.3,
+      "reason": [
+        "interior"
+      ],
+      "file": "frames/001.png",
+      "sha256": "8c110aa974b025bd5a48719b54e9ae77508ccc19770ea6e69329fde06429b971",
+      "seek": 1.3
+    },
+    {
+      "time": 2.516667,
+      "reason": [
+        "before 2"
+      ],
+      "file": "frames/002.png",
+      "sha256": "fe8fd52f980fad7a783841077e1c5d2bdf5b02b01c977a25c22b6b387141347d",
+      "seek": 2.516667
+    },
+    {
+      "time": 2.6,
+      "reason": [
+        "chapter 2"
+      ],
+      "file": "frames/003.png",
+      "sha256": "02b0c44a546decc530ea2a80670a0f4bfb53ac99e317bde3a3b7d0aeea2978cf",
+      "seek": 2.6
+    },
+    {
+      "time": 3.8,
+      "reason": [
+        "interior"
+      ],
+      "file": "frames/004.png",
+      "sha256": "d616b4777b420c560d1818e9f0714638c10566bbf195763ea9111b44ade8c3c9",
+      "seek": 3.8
+    },
+    {
+      "time": 4.916667,
+      "reason": [
+        "before 3"
+      ],
+      "file": "frames/005.png",
+      "sha256": "058dc68d8a11f3644f3733c23fa63ff0c9713be6d6186d9e07da21c0b0b0ba0d",
+      "seek": 4.916667
+    },
+    {
+      "time": 5.0,
+      "reason": [
+        "chapter 3"
+      ],
+      "file": "frames/006.png",
+      "sha256": "8b769d070cdb4c29ce21b9318a15990cf82497d6a6b1c05d0a3ba0c55c1f7ab6",
+      "seek": 5.0
+    },
+    {
+      "time": 6.1,
+      "reason": [
+        "interior"
+      ],
+      "file": "frames/007.png",
+      "sha256": "8ba5e9313125712c7c9c2443f7da114cc2847cfd07bbda9a44ee9943b32d613b",
+      "seek": 6.1
+    },
+    {
+      "time": 7.116667,
+      "reason": [
+        "before 4"
+      ],
+      "file": "frames/008.png",
+      "sha256": "4f4261ebcb7576e96d8b5033eeb550cf39f2fd550c364ba3a542556b19c0d006",
+      "seek": 7.116667
+    },
+    {
+      "time": 7.2,
+      "reason": [
+        "chapter 4"
+      ],
+      "file": "frames/009.png",
+      "sha256": "e11f9c365b3a77337445e52f13f44f6182b22210d4cc496a8f9f1785e32963c5",
+      "seek": 7.2
+    },
+    {
+      "time": 8.1,
+      "reason": [
+        "interior"
+      ],
+      "file": "frames/010.png",
+      "sha256": "d32fe9f52a2d54a562664cd94b00fd36990417a40f9e768207adc5e88af71f78",
+      "seek": 8.1
+    },
+    {
+      "time": 8.916667,
+      "reason": [
+        "before 5"
+      ],
+      "file": "frames/011.png",
+      "sha256": "bbab5cdf641e55f4c4de1e8e44de832e6cbc56f1b7d6c1b18f8cf9b1f960098f",
+      "seek": 8.916667
+    },
+    {
+      "time": 9.0,
+      "reason": [
+        "chapter 5"
+      ],
+      "file": "frames/012.png",
+      "sha256": "53950cb2c0086731d8cfc377c1ecc5b4dc478c1d1c39c3955400a60e8a280a38",
+      "seek": 9.0
+    },
+    {
+      "time": 9.8,
+      "reason": [
+        "interior"
+      ],
+      "file": "frames/013.png",
+      "sha256": "53950cb2c0086731d8cfc377c1ecc5b4dc478c1d1c39c3955400a60e8a280a38",
+      "seek": 9.8
+    },
+    {
+      "time": 10.516667,
+      "reason": [
+        "before 6"
+      ],
+      "file": "frames/014.png",
+      "sha256": "dc09fbe45b5941ad5f22d3a84b6d4e2aa849dad2e1e8cced92e8c128fba4737d",
+      "seek": 10.516667
+    },
+    {
+      "time": 10.6,
+      "reason": [
+        "chapter 6"
+      ],
+      "file": "frames/015.png",
+      "sha256": "64b4a532270e9fa685d180c62bce145a91b235a3633480b93242b80135f14dca",
+      "seek": 10.6
+    },
+    {
+      "time": 11.8,
+      "reason": [
+        "interior"
+      ],
+      "file": "frames/016.png",
+      "sha256": "ebba1b078e566db9709814a1c155cf44f8cd8ca19d08db4fefa9116123a7c3df",
+      "seek": 11.8
+    },
+    {
+      "time": 12.916667,
+      "reason": [
+        "before 7"
+      ],
+      "file": "frames/017.png",
+      "sha256": "71a007c2a40e74802734cce8d8ca6cde593193b240aec50d3fcce769178e0111",
+      "seek": 12.916667
+    },
+    {
+      "time": 13.0,
+      "reason": [
+        "chapter 7"
+      ],
+      "file": "frames/018.png",
+      "sha256": "8f70a232280e65540c933674634f694a08878d1b9eeba03830c9405ce82d8a9d",
+      "seek": 13.0
+    },
+    {
+      "time": 15.716667,
+      "reason": [
+        "before 8"
+      ],
+      "file": "frames/019.png",
+      "sha256": "cadc8dc860c1fd874b272b54281be4b53f3a670103e624235c9ab366824e6626",
+      "seek": 15.716667
+    },
+    {
+      "time": 15.8,
+      "reason": [
+        "chapter 8"
+      ],
+      "file": "frames/020.png",
+      "sha256": "6b241e10dcd72008aac5b153c4205e8f3bde7ae0054ceeb619166935ea6d8d8e",
+      "seek": 15.8
+    },
+    {
+      "time": 16.0,
+      "reason": [
+        "middle"
+      ],
+      "file": "frames/021.png",
+      "sha256": "4a91d6145a93cf230b9ad5a59883f41da8bdf0556848bb0963a5d6ea08ca1482",
+      "seek": 16.0
+    },
+    {
+      "time": 16.6,
+      "reason": [
+        "interior"
+      ],
+      "file": "frames/022.png",
+      "sha256": "22e15f77138dfe265516d35641c3229a8aa81378a3707f359f92242e9a68d652",
+      "seek": 16.6
+    },
+    {
+      "time": 17.316667,
+      "reason": [
+        "before 9"
+      ],
+      "file": "frames/023.png",
+      "sha256": "9cb118c17ee8a4135234bc21b192b323ce3119dc69c9a3efe1ae100de1ee7ad3",
+      "seek": 17.316667
+    },
+    {
+      "time": 17.4,
+      "reason": [
+        "chapter 9"
+      ],
+      "file": "frames/024.png",
+      "sha256": "995e7f53adbf08422eb833b370193641ec213e51e0312bad293c4cebc069d15b",
+      "seek": 17.4
+    },
+    {
+      "time": 18.7,
+      "reason": [
+        "interior"
+      ],
+      "file": "frames/025.png",
+      "sha256": "a6fa70741e88ba3c1038cf45d5ff243d5ad07631390f5ad525319a58d3687e12",
+      "seek": 18.7
+    },
+    {
+      "time": 19.916667,
+      "reason": [
+        "before 10"
+      ],
+      "file": "frames/026.png",
+      "sha256": "5b23424de2d88ffe485c14d335a6e9c392e8d4db95cf66931ba30fe0d2224b6c",
+      "seek": 19.916667
+    },
+    {
+      "time": 20.0,
+      "reason": [
+        "chapter 10"
+      ],
+      "file": "frames/027.png",
+      "sha256": "35e5195b3b737eaac7c4b929cae8710809857c69b7a193936f03f137582c44c1",
+      "seek": 20.0
+    },
+    {
+      "time": 22.516667,
+      "reason": [
+        "before 11"
+      ],
+      "file": "frames/028.png",
+      "sha256": "0b9c8cf5d228c4f4b77de06890647f9f7eb97c72d5714b452286be8df5dfeeab",
+      "seek": 22.516667
+    },
+    {
+      "time": 22.6,
+      "reason": [
+        "chapter 11"
+      ],
+      "file": "frames/029.png",
+      "sha256": "4630122c1a8e32f04b8cedfbc9f89cd0033e99cee2ea2b9496d70d7001ef6974",
+      "seek": 22.6
+    },
+    {
+      "time": 23.6,
+      "reason": [
+        "interior"
+      ],
+      "file": "frames/030.png",
+      "sha256": "ec36aa34d3c92b4af6aa2a76868bc6a15bf5a8aa317f9ff97e4d19c1fc7623f1",
+      "seek": 23.6
+    },
+    {
+      "time": 24.516667,
+      "reason": [
+        "before 12"
+      ],
+      "file": "frames/031.png",
+      "sha256": "67deba87fb6649b2cfa36539e776cd624323f872cbe258821a654562f59f9fae",
+      "seek": 24.516667
+    },
+    {
+      "time": 24.6,
+      "reason": [
+        "chapter 12"
+      ],
+      "file": "frames/032.png",
+      "sha256": "5c3020efba648796c8e582d3b6c9e947ac77657486c6edd5a7f62d3e44ce4b97",
+      "seek": 24.6
+    },
+    {
+      "time": 27.916667,
+      "reason": [
+        "before 13"
+      ],
+      "file": "frames/033.png",
+      "sha256": "08e260d28c4c49cab470a62bbe002a055b1e313586939555bf3c73ef6daa458e",
+      "seek": 27.916667
+    },
+    {
+      "time": 28.0,
+      "reason": [
+        "chapter 13"
+      ],
+      "file": "frames/034.png",
+      "sha256": "ed627303de67409e0eb77aa147b2095496569d2d2137e869ee3ffc6f9a5f4c29",
+      "seek": 28.0
+    },
+    {
+      "time": 31.958333,
+      "reason": [
+        "tail"
+      ],
+      "file": "frames/035.png",
+      "sha256": "d595e5e84715ee2b4ab35caf4dfbd34d6bee66d5eab8d7601686924ae6575925",
+      "seek": 31.958333
+    }
+  ],
+  "project_sha256": "e989eac116530436f6c0fc4294e939256cfe66b0e7aa01c42095e2389f2a850a",
+  "captions": false,
+  "notes": true,
+  "inspection": "Sparse requested video seek times, no audio. Verify cuts on the original.",
+  "capabilities": [
+    "offline arithmetic scene v1",
+    "RGBA PNG",
+    "qtrle MOV",
+    "silent MP4 proof"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "name": "Night Market - The last light on the pavement",
+  "note": "The chapter rests below the feet. A reflection withdraws under the current number and up the slash. The centre clears for Takoyaki. The light goes out with the market.",
+  "edge": "bottom",
+  "band": 68,
+  "opacity": 1,
+  "controls": {
+    "lettering": {
+      "type": "number",
+      "label": "Title size",
+      "value": 36,
+      "min": 35,
+      "max": 37,
+      "step": 1,
+      "help": "Adjust the complete title while keeping its original wording and reading position."
+    },
+    "inset": {
+      "type": "number",
+      "label": "Side margins",
+      "value": 40,
+      "min": 32,
+      "max": 48,
+      "step": 2,
+      "help": "Move the title and count inward together. The opening below the dish stays clear."
+    },
+    "light": {
+      "type": "choice",
+      "label": "Chapter light",
+      "value": "Reflection",
+      "options": ["Reflection", "Plain slash"],
+      "help": "Follow the remaining chapter time under the current number, or keep a still separator. The reflection always ends when the lanterns go out."
+    }
+  },
+  "layers": [
+    {
+      "draw": "box",
+      "x": 0,
+      "y": 11,
+      "w": "1000-630.78125*(k==3)",
+      "h": 52,
+      "color": "#1C2227",
+      "opacity": "0.82+0.09*(k>=10)*(k<14)-0.06*(k>=32)"
+    },
+    {
+      "draw": "box",
+      "when": "k==3",
+      "x": 630.78125,
+      "y": 11,
+      "w": 369.21875,
+      "h": 52,
+      "color": "#1C2227",
+      "opacity": 0.82
+    },
+    {
+      "draw": "text",
+      "field": "title",
+      "x": "inset",
+      "y": 35,
+      "align": "left",
+      "size": "lettering",
+      "maxWidth": "826-2*inset-(464-inset)*(k==3)",
+      "color": "#F0EEE5",
+      "opacity": "0.98-0.10*(k>=32)"
+    },
+    {
+      "draw": "text",
+      "field": "number",
+      "x": "911-inset",
+      "y": 35,
+      "align": "right",
+      "size": 34,
+      "maxWidth": 54,
+      "color": "#F0EEE5",
+      "opacity": "0.98-0.10*(k>=32)"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "centre": "933-inset",
+        "lean": "5+4*(k>=10)*(k<14)"
+      },
+      "points": [
+        ["centre+lean", 17],
+        ["centre-lean", 55]
+      ],
+      "weight": 4.5,
+      "color": "#A1ADB1",
+      "opacity": "0.80-0.08*(k>=32)"
+    },
+    {
+      "draw": "line",
+      "let": {
+        "centre": "933-inset",
+        "lean": "5+4*(k>=10)*(k<14)"
+      },
+      "when": "(k<32)*(quiet==0)*(light==0)*(q<0.6)",
+      "points": [
+        ["centre-lean-60+100*q", 55],
+        ["centre-lean", 55],
+        ["centre+lean", 17]
+      ],
+      "weight": 4.5,
+      "color": "#F6D698",
+      "opacity": 0.88
+    },
+    {
+      "draw": "line",
+      "let": {
+        "centre": "933-inset",
+        "lean": "5+4*(k>=10)*(k<14)",
+        "rise": "(q-0.6)/0.4"
+      },
+      "when": "(k<32)*(quiet==0)*(light==0)*(q>=0.6)*(q<1)",
+      "points": [
+        ["centre-lean+2*lean*rise", "55-38*rise"],
+        ["centre+lean", 17]
+      ],
+      "weight": 4.5,
+      "color": "#F6D698",
+      "opacity": 0.88
+    },
+    {
+      "draw": "text",
+      "literal": "40",
+      "x": "1000-inset",
+      "y": 35,
+      "align": "right",
+      "size": 34,
+      "maxWidth": 53,
+      "color": "#CCD3D2",
+      "opacity": "0.94-0.08*(k>=32)"
+    }
+  ]
+}

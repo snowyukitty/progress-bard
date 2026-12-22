@@ -1,0 +1,406 @@
+{
+  "version": 2,
+  "compact": "han",
+  "language": "mixed",
+  "reducedMotion": false,
+  "duration": 96,
+  "chapters": [
+    {
+      "id": "leaf-01",
+      "start": 0,
+      "title": "Open the workshop",
+      "han": "開門",
+      "kanji": "開店",
+      "emoji": "🔑"
+    },
+    {
+      "id": "leaf-02",
+      "start": 2,
+      "title": "Prepare the bench",
+      "han": "桌",
+      "kanji": "台",
+      "emoji": "🪵"
+    },
+    {
+      "id": "leaf-03",
+      "start": 4,
+      "title": "Gather the tools",
+      "han": "工具",
+      "kanji": "道具",
+      "emoji": "🧰"
+    },
+    {
+      "id": "leaf-04",
+      "start": 6,
+      "title": "Choose the paper",
+      "han": "紙",
+      "kanji": "紙",
+      "emoji": "📄"
+    },
+    {
+      "id": "leaf-05",
+      "start": 8,
+      "title": "Check the grain",
+      "han": "紙紋",
+      "kanji": "紙目",
+      "emoji": "🌾"
+    },
+    {
+      "id": "leaf-06",
+      "start": 10,
+      "title": "Weigh the sheets",
+      "han": "秤",
+      "kanji": "量る",
+      "emoji": "⚖️"
+    },
+    {
+      "id": "leaf-07",
+      "start": 12,
+      "title": "Mix a sample color",
+      "han": "調色",
+      "kanji": "色",
+      "emoji": "🎨"
+    },
+    {
+      "id": "leaf-08",
+      "start": 14,
+      "title": "Test the ink",
+      "han": "試墨",
+      "kanji": "墨",
+      "emoji": "🖋️"
+    },
+    {
+      "id": "leaf-09",
+      "start": 16,
+      "title": "Set the page size",
+      "han": "尺寸",
+      "kanji": "寸法",
+      "emoji": "📐"
+    },
+    {
+      "id": "leaf-10",
+      "start": 18,
+      "title": "Draw the margins",
+      "han": "留白",
+      "kanji": "余白",
+      "emoji": "✏️"
+    },
+    {
+      "id": "leaf-11",
+      "start": 20,
+      "title": "Plan the opening",
+      "han": "扉頁",
+      "kanji": "扉",
+      "emoji": "📖"
+    },
+    {
+      "id": "leaf-12",
+      "start": 22,
+      "title": "Mark the center",
+      "han": "中線",
+      "kanji": "中心",
+      "emoji": "🎯"
+    },
+    {
+      "id": "leaf-13",
+      "start": 24,
+      "title": "Cut the paper",
+      "han": "裁",
+      "kanji": "裁断",
+      "emoji": "✂️"
+    },
+    {
+      "id": "leaf-14",
+      "start": 26,
+      "title": "Fold the sheets",
+      "han": "摺",
+      "kanji": "折る",
+      "emoji": "📃"
+    },
+    {
+      "id": "leaf-15",
+      "start": 28,
+      "title": "Press each crease",
+      "han": "壓摺",
+      "kanji": "折筋",
+      "emoji": "🗜️"
+    },
+    {
+      "id": "leaf-16",
+      "start": 30,
+      "title": "Gather into sections",
+      "han": "配帖",
+      "kanji": "丁合",
+      "emoji": "🗂️"
+    },
+    {
+      "id": "leaf-17",
+      "start": 32,
+      "title": "Check pagination",
+      "han": "頁序",
+      "kanji": "頁順",
+      "emoji": "🔢"
+    },
+    {
+      "id": "leaf-18",
+      "start": 34,
+      "title": "Prepare the cradle",
+      "han": "托架",
+      "kanji": "台",
+      "emoji": "🧰"
+    },
+    {
+      "id": "leaf-19",
+      "start": 36,
+      "title": "Mark the holes",
+      "han": "定位",
+      "kanji": "印",
+      "emoji": "📍"
+    },
+    {
+      "id": "leaf-20",
+      "start": 38,
+      "title": "Punch each section",
+      "han": "穿孔",
+      "kanji": "穴",
+      "emoji": "🪡"
+    },
+    {
+      "id": "leaf-21",
+      "start": 40,
+      "title": "Choose the thread",
+      "han": "線",
+      "kanji": "糸",
+      "emoji": "🧵"
+    },
+    {
+      "id": "leaf-22",
+      "start": 42,
+      "title": "Measure the length",
+      "han": "量線",
+      "kanji": "長さ",
+      "emoji": "📏"
+    },
+    {
+      "id": "leaf-23",
+      "start": 44,
+      "title": "Wax the thread",
+      "han": "蠟",
+      "kanji": "蝋",
+      "emoji": "🕯️"
+    },
+    {
+      "id": "leaf-24",
+      "start": 46,
+      "title": "Thread the needle",
+      "han": "針",
+      "kanji": "針",
+      "emoji": "🪡"
+    },
+    {
+      "id": "leaf-25",
+      "start": 48,
+      "title": "Start the first fold",
+      "han": "起針",
+      "kanji": "最初",
+      "emoji": "🪢"
+    },
+    {
+      "id": "leaf-26",
+      "start": 50,
+      "title": "Add a section",
+      "han": "加帖",
+      "kanji": "追加",
+      "emoji": "➕"
+    },
+    {
+      "id": "leaf-27",
+      "start": 52,
+      "title": "Link the chain",
+      "han": "鎖針",
+      "kanji": "鎖",
+      "emoji": "🔗"
+    },
+    {
+      "id": "leaf-28",
+      "start": 54,
+      "title": "Tie the last knot",
+      "han": "結",
+      "kanji": "結び",
+      "emoji": "🪢"
+    },
+    {
+      "id": "leaf-29",
+      "start": 56,
+      "title": "Square the spine",
+      "han": "書脊",
+      "kanji": "背",
+      "emoji": "📚"
+    },
+    {
+      "id": "leaf-30",
+      "start": 58,
+      "title": "Brush on adhesive",
+      "han": "上膠",
+      "kanji": "糊",
+      "emoji": "🖌️"
+    },
+    {
+      "id": "leaf-31",
+      "start": 60,
+      "title": "Attach the lining",
+      "han": "貼襯",
+      "kanji": "裏打",
+      "emoji": "🩹"
+    },
+    {
+      "id": "leaf-32",
+      "start": 62,
+      "title": "Wait for the glue to dry",
+      "han": "乾",
+      "kanji": "乾燥",
+      "emoji": "⏳"
+    },
+    {
+      "id": "leaf-33",
+      "start": 64,
+      "title": "Measure both boards",
+      "han": "量板",
+      "kanji": "採寸",
+      "emoji": "📏"
+    },
+    {
+      "id": "leaf-34",
+      "start": 66,
+      "title": "Trim the corners",
+      "han": "切角",
+      "kanji": "角",
+      "emoji": "✂️"
+    },
+    {
+      "id": "leaf-35",
+      "start": 68,
+      "title": "Choose the cloth",
+      "han": "布",
+      "kanji": "布",
+      "emoji": "🧶"
+    },
+    {
+      "id": "leaf-36",
+      "start": 70,
+      "title": "Wrap the boards",
+      "han": "包板",
+      "kanji": "包む",
+      "emoji": "🎁"
+    },
+    {
+      "id": "leaf-37",
+      "start": 72,
+      "title": "Set the hinges",
+      "han": "書槽",
+      "kanji": "溝",
+      "emoji": "📖"
+    },
+    {
+      "id": "leaf-38",
+      "start": 74,
+      "title": "Fold the edges",
+      "han": "包邊",
+      "kanji": "端",
+      "emoji": "📐"
+    },
+    {
+      "id": "leaf-39",
+      "start": 76,
+      "title": "Attach the endpapers",
+      "han": "環襯",
+      "kanji": "見返",
+      "emoji": "📄"
+    },
+    {
+      "id": "leaf-40",
+      "start": 78,
+      "title": "Set the bookmark",
+      "han": "書籤",
+      "kanji": "栞",
+      "emoji": "🔖"
+    },
+    {
+      "id": "leaf-41",
+      "start": 80,
+      "title": "Mix the foil colors",
+      "han": "金箔",
+      "kanji": "箔",
+      "emoji": "✨"
+    },
+    {
+      "id": "leaf-42",
+      "start": 82,
+      "title": "Align the title",
+      "han": "書名",
+      "kanji": "題名",
+      "emoji": "🔤"
+    },
+    {
+      "id": "leaf-43",
+      "start": 84,
+      "title": "Stamp the cover",
+      "han": "燙印",
+      "kanji": "箔押",
+      "emoji": "🔥"
+    },
+    {
+      "id": "leaf-44",
+      "start": 86,
+      "title": "Press overnight",
+      "han": "壓書",
+      "kanji": "圧す",
+      "emoji": "🌙"
+    },
+    {
+      "id": "leaf-45",
+      "start": 88,
+      "title": "Test the opening",
+      "han": "試翻",
+      "kanji": "開き",
+      "emoji": "📖"
+    },
+    {
+      "id": "leaf-46",
+      "start": 90,
+      "title": "Inspect the binding",
+      "han": "檢查",
+      "kanji": "点検",
+      "emoji": "🔍"
+    },
+    {
+      "id": "leaf-47",
+      "start": 92,
+      "title": "Sign the colophon",
+      "han": "落款",
+      "kanji": "署名",
+      "emoji": "✍️"
+    },
+    {
+      "id": "leaf-48",
+      "start": 94,
+      "title": "Place it on the shelf",
+      "han": "上架",
+      "kanji": "棚",
+      "emoji": "📚"
+    }
+  ],
+  "type": "folio",
+  "position": "bottom",
+  "palette": "coast",
+  "size": 116,
+  "margin": 4,
+  "edge": 6,
+  "opacity": 100,
+  "shade": 78,
+  "font": "sans",
+  "layout": "time",
+  "marker": true,
+  "labels": "auto",
+  "aspect": "16:9"
+}

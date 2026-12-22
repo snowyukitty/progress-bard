@@ -1,0 +1,11 @@
+Creator direction for "Night Market" (3 minutes, forty chapters, 16:9).
+
+A walk through a night market, narrated in English. Stall names appear in their original Traditional Chinese or Japanese beside the English. The audience is international and mostly reads English; many viewers cannot read Han characters or kana. The original names still matter to this production and to the viewers who can read them.
+
+Forty chapters in three minutes: some last about 1.2 s. The overlay will be on screen for the whole film, so it must survive the long middle and the quiet ending, not just the first minute.
+
+Operator font for every review and render: Microsoft JhengHei (msjh.ttc, face 0). It covers Latin, Traditional Chinese and Japanese kana (Japanese kanji are drawn in Chinese forms). Version 2 scenes draw colour emoji from Segoe UI Emoji automatically.
+
+Delivery: transparent master at 1280x720, 24 fps, full length. Smallest viewing size: a phone, about 390 px wide.
+
+Please write version 2 and give the creator a few real controls. Protected: chapter timing and titles. No logo.

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress Bard · Desk</title>
+<style>
+:root {
+  --bg: #0f1012; --panel: #17181b; --panel2: #1d1f23; --line: #2a2c31; --text: #ece7dc; --muted: #9a958b;
+  --dim: #6c6860; --accent: #d9683f; --accent2: #f0b46a; --ok: #7fc8a0; --warn: #f0b46a; --bad: #ef7a6a;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 var(--sans); }
+button, input, select, textarea { font: inherit; color: inherit; }
+select { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; }
+button { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button:hover { border-color: #44474e; }
+button.on { background: #3a2219; border-color: var(--accent); color: #ffd9c4; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #1a0d07; font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+kbd { font: 11px var(--mono); padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
+header { display: flex; align-items: center; gap: 18px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+.brand { font: 700 19px var(--serif); letter-spacing: -.01em; white-space: nowrap; }
+.brand span { font: 500 12px var(--sans); color: var(--muted); margin-left: 8px; letter-spacing: .06em; text-transform: uppercase; }
+.film { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.film b { color: var(--text); font-weight: 600; }
+.spacer { flex: 1; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { font-size: 12px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0; min-height: calc(100vh - 53px); }
+.stagecol { padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.stages { display: grid; gap: 12px; justify-items: center; align-items: start; }
+.stages.two { grid-template-columns: 1fr 1fr; }
+.stages.two.portrait { grid-template-columns: 1fr 1fr; }
+figure { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+figure.phone canvas { width: 390px !important; }
+canvas.stage { width: 100%; height: auto; display: block; background: #000; border-radius: 4px; box-shadow: 0 0 0 1px #000, 0 10px 40px #0008; touch-action: none; }
+.portrait canvas.stage { max-height: 72vh; width: auto; max-width: 100%; }
+figcaption { font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+figcaption b { color: var(--text); }
+.gray canvas.stage { filter: grayscale(1); }
+.drawing canvas.stage { cursor: crosshair; }
+.transport { display: grid; grid-template-columns: auto auto 1fr auto auto; gap: 10px; align-items: center; }
+.tc { font: 13px var(--mono); color: var(--text); min-width: 160px; }
+.tc small { color: var(--muted); }
+.scrub { position: relative; height: 34px; cursor: pointer; }
+.scrub .rail { position: absolute; left: 0; right: 0; top: 15px; height: 4px; background: var(--line); border-radius: 2px; }
+.scrub .fill { position: absolute; left: 0; top: 15px; height: 4px; background: var(--accent); border-radius: 2px; }
+.scrub .tick { position: absolute; top: 8px; width: 1px; height: 18px; background: #5d5a54; }
+.scrub .head { position: absolute; top: 7px; width: 2px; height: 20px; background: var(--accent2); margin-left: -1px; }
+.scrub .sample { position: absolute; top: 27px; width: 3px; height: 3px; border-radius: 50%; background: #4b4943; margin-left: -1px; }
+.chapters { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.chapters .head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--panel); color: var(--muted); font-size: 12px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; max-height: 236px; overflow: auto; }
+.chapters li { display: grid; grid-template-columns: 28px 84px 1fr auto; gap: 10px; align-items: center; padding: 5px 12px; border-top: 1px solid #202227; cursor: pointer; }
+.chapters li:hover { background: #1a1b1f; }
+.chapters li.now { background: #24170f; }
+.chapters li.now .n { color: var(--accent2); }
+.chapters .n { font: 12px var(--mono); color: var(--dim); }
+.chapters .t { font: 12px var(--mono); color: var(--muted); }
+.chapters .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chapters .title small { color: var(--muted); margin-left: 8px; }
+.chapters .edge { display: flex; gap: 4px; opacity: 0; }
+.chapters li:hover .edge, .chapters li.now .edge { opacity: 1; }
+.chapters .edge button { padding: 1px 6px; font: 11px var(--mono); }
+aside { border-left: 1px solid var(--line); background: var(--panel); padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 18px; overflow: auto; max-height: calc(100vh - 53px); position: sticky; top: 0; }
+aside h2 { font: 600 11px var(--sans); color: var(--muted); letter-spacing: .09em; text-transform: uppercase; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+aside h2 button { text-transform: none; letter-spacing: 0; font-weight: 400; padding: 2px 8px; font-size: 11px; }
+.note { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+.ctl { display: grid; gap: 4px; margin-bottom: 12px; }
+.ctl label { display: flex; justify-content: space-between; gap: 8px; }
+.ctl label span:last-child { font: 12px var(--mono); color: var(--accent2); }
+.ctl .help { font-size: 11.5px; color: var(--dim); }
+.ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button { padding: 3px 9px; font-size: 12px; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.swatch { width: 34px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: none; }
+.regions { display: grid; gap: 6px; margin-top: 8px; }
+.regions div { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; font: 12px var(--mono); color: var(--muted); }
+.regions input { background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; font-family: var(--sans); }
+.warn { font-size: 12px; color: var(--warn); margin: 0; padding-left: 16px; }
+.warn li { margin: 2px 0; }
+.err { color: var(--bad); font: 12px var(--mono); white-space: pre-wrap; }
+.okmsg { color: var(--ok); font-size: 12px; }
+textarea { width: 100%; min-height: 54px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; resize: vertical; }
+pre.cmd { background: #0b0c0d; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: 11.5px/1.5 var(--mono); color: #cfc9bd; white-space: pre-wrap; word-break: break-all; margin: 6px 0 0; }
+.lock { color: var(--dim); font-size: 11.5px; }
+.missing { padding: 10px 12px; border: 1px dashed #4b3a2e; border-radius: 6px; color: var(--muted); font-size: 12px; display: none; gap: 8px; align-items: center; }
+.missing.show { display: flex; }
+footer.keys { color: var(--dim); font-size: 11.5px; display: flex; gap: 14px; flex-wrap: wrap; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } aside { max-height: none; position: static; border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Progress Bard<span>Desk</span></div>
+  <div class="film" id="filmline"></div>
+  <div class="spacer"></div>
+  <div class="tabs" id="takes"></div>
+  <button id="compare" title="Compare two takes side by side (C)">Compare</button>
+</header>
+<main>
+  <section class="stagecol">
+    <div class="missing" id="missing">
+      <span id="missingText"></span><span class="spacer"></span>
+      <label><button onclick="this.nextElementSibling.click()">Choose film…</button><input type="file" accept="video/*" id="pick" hidden></label>
+    </div>
+    <div class="stages" id="stages"></div>
+    <div class="transport">
+      <button id="play" title="Play or pause (Space)">▶</button>
+      <div class="tc" id="tc"></div>
+      <div class="scrub" id="scrub"><div class="rail"></div><div class="fill" id="fill"></div><div class="head" id="head"></div></div>
+      <button id="loop" title="Loop the nearest chapter change at normal speed (L)">Loop cut</button>
+      <select id="speed" title="Playback speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option><option value="2">2×</option></select>
+    </div>
+    <div class="chapters">
+      <div class="head"><span>Chapters · <span id="ccount"></span></span><span class="lock">Timing and titles are locked by the job</span></div>
+      <ol id="chapters"></ol>
+    </div>
+    <footer class="keys">
+      <span><kbd>Space</kbd> play</span><span><kbd>←</kbd><kbd>→</kbd> frame</span><span><kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> second</span>
+      <span><kbd>[</kbd><kbd>]</kbd> chapter</span><span><kbd>1</kbd>–<kbd>9</kbd> take</span><span><kbd>C</kbd> compare</span>
+      <span><kbd>G</kbd> gray</span><span><kbd>P</kbd> phone width</span><span><kbd>L</kbd> loop cut</span>
+    </footer>
+  </section>
+  <aside>
+    <div>
+      <h2>View</h2>
+      <div class="seg" id="backdrop"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="gray" title="Grayscale (G)">Gray</button>
+        <button id="phone" title="Show at 390 px, a phone held upright (P)">Phone 390</button>
+        <button id="blind" title="Hide take names and shuffle the order while comparing">Blind</button>
+        <button id="showReserve" class="on" title="Outline reserved regions on the stage">Regions</button>
+      </div>
+    </div>
+    <div>
+      <h2>Controls <button id="reset" title="Return every control to the take's saved values">Reset</button></h2>
+      <p class="note" id="ctlNote"></p>
+      <div id="controls"></div>
+    </div>
+    <div>
+      <h2>Reserve <button id="draw" title="Drag on the picture to keep a region clear">Draw region</button></h2>
+      <p class="note">Faces, subtitles, a logo: the host keeps these areas fully transparent in every render.</p>
+      <div class="regions" id="regions"></div>
+    </div>
+    <div>
+      <h2>Checks</h2>
+      <div id="checks"></div>
+    </div>
+    <div>
+      <h2>Revision</h2>
+      <textarea id="revnote" placeholder="What changed and why (saved in the file)"></textarea>
+      <div class="row" style="margin-top:8px"><button class="primary" id="save">Save revision</button><span id="saved" class="okmsg"></span></div>
+      <pre class="cmd" id="cmd"></pre>
+    </div>
+    <div>
+      <h2>Take</h2>
+      <p class="note" id="takeNote"></p>
+    </div>
+  </aside>
+</main>
+<script>/*@SCENE_JS@*/</script>
+<script>window.DESK = /*@DATA@*/null;</script>
+<script>
+"use strict";
+const D = window.DESK, $ = (id) => document.getElementById(id);
+const film = D.film, project = D.project, chapters = project.chapters;
+const [rn, rd] = String(film.fps).split("/").map(Number);
+const FPS = rn / (rd || 1), FRAME = 1 / FPS, DUR = project.duration;
+const MW = D.master[0], MH = D.master[1];
+const portrait = MH > MW;
+const state = {
+  t: 0, playing: false, take: 0, compare: false, second: 1, backdrop: film.src ? "film" : "samples",
+  gray: false, phone: false, blind: false, showReserve: true, drawing: false, loop: null, order: [0, 1],
+};
+
+// ---------------------------------------------------------------- takes --
+const takes = D.candidates.map((c, j) => {
+  const scene = JSON.parse(c.text);
+  // "Film — Idea" names repeat the film on every tab; keep the idea.
+  const parts = String(c.label).split(/\s+[—–-]\s+/);
+  const label = parts.length > 1 && D.title && parts[0].trim().toLowerCase() === D.title.toLowerCase() ? parts.slice(1).join(" — ") : c.label;
+  return { ...c, label, index: j, original: scene, draft: structuredClone(scene), compiled: null, error: null, warnings: new Set() };
+});
+function recompile(take) {
+  try {
+    take.compiled = BardScene.compile(project, take.draft, { family: D.font.css });
+    take.error = null;
+  } catch (e) {
+    take.compiled = null;
+    take.error = e.message;
+  }
+  take.warnings = new Set();
+}
+takes.forEach(recompile);
+state.second = takes.length > 1 ? 1 : 0;
+
+// ---------------------------------------------------------------- font ---
+async function loadFont() {
+  if (!D.font.local) return;
+  try {
+    const face = new FontFace("BardFace", D.font.local.map((n) => `local("${n}")`).join(", "), { weight: String(D.font.weight) });
+    await face.load();
+    document.fonts.add(face);
+    D.font.css = '"BardFace"';
+    D.font.status = `${D.font.local[0]} loaded`;
+  } catch {
+    D.font.css = `"${D.font.family}"`;
+    D.font.status = `${D.font.local[0]} not found by name; using the family "${D.font.family}"`;
+  }
+  takes.forEach(recompile);
+}
+
+// ---------------------------------------------------------------- media --
+const video = document.createElement("video");
+video.muted = true;
+video.preload = "auto";
+video.playsInline = true;
+const samples = D.frames.map((f) => { const im = new Image(); im.src = f.src; return { time: f.time, im }; });
+function useVideo(src, label) {
+  video.src = src;
+  video.addEventListener("loadedmetadata", () => {
+    const off = Math.abs(video.duration - DUR);
+    $("missing").classList.toggle("show", off > 1.5 / FPS);
+    $("missingText").textContent = off > 1.5 / FPS ? `This film lasts ${video.duration.toFixed(3)} s but the job expects ${DUR} s. Check the edit.` : "";
+    state.backdrop = "film";
+    buildBackdrop();
+    seek(state.t);
+  }, { once: true });
+  video.addEventListener("error", () => {
+    $("missing").classList.add("show");
+    $("missingText").textContent = `Film not found at ${label}. Choose the original to watch at speed; sampled frames are shown meanwhile.`;
+    state.backdrop = "samples";
+    buildBackdrop();
+  }, { once: true });
+}
+if (film.src) useVideo(film.src, film.src);
+else {
+  $("missing").classList.add("show");
+  $("missingText").textContent = "No film linked. Choose the original to watch at speed; sampled frames are shown meanwhile.";
+}
+$("pick").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) useVideo(URL.createObjectURL(f), f.name); });
+
+// --------------------------------------------------------------- stages --
+const overlay = document.createElement("canvas");
+overlay.width = MW;
+overlay.height = MH;
+const octx = overlay.getContext("2d");
+let figures = [];
+function buildStages() {
+  const box = $("stages");
+  box.innerHTML = "";
+  box.className = "stages" + (state.compare ? " two" : "") + (portrait ? " portrait" : "") + (state.gray ? " gray" : "") + (state.drawing ? " drawing" : "");
+  const shown = state.compare ? (state.blind ? state.order.map((j) => [state.take, state.second][j]) : [state.take, state.second]) : [state.take];
+  figures = shown.map((ti, slot) => {
+    const fig = document.createElement("figure");
+    if (state.phone) fig.className = "phone";
+    const c = document.createElement("canvas");
+    c.className = "stage";
+    c.width = MW;
+    c.height = MH;
+    const cap = document.createElement("figcaption");
+    fig.append(c, cap);
+    box.append(fig);
+    attachDrawing(c, ti);
+    return { canvas: c, ctx: c.getContext("2d"), cap, take: ti, slot };
+  });
+  draw();
+}
+function nearestSample(t) {
+  let best = samples[0];
+  for (const s of samples) if (s.time <= t + 1e-6) best = s;
+  return best;
+}
+function backdrop(ctx) {
+  const b = state.backdrop;
+  if (b === "film" && video.readyState >= 2) ctx.drawImage(video, 0, 0, MW, MH);
+  else if (b === "film" || b === "samples") {
+    const s = nearestSample(state.t);
+    if (s && s.im.complete && s.im.naturalWidth) ctx.drawImage(s.im, 0, 0, MW, MH);
+    else { ctx.fillStyle = "#222"; ctx.fillRect(0, 0, MW, MH); }
+  } else if (b === "checker") {
+    const n = Math.max(8, Math.round(MW / 80));
+    for (let y = 0; y < MH; y += n) for (let x = 0; x < MW; x += n) {
+      ctx.fillStyle = ((x + y) / n) % 2 ? "#8a8a8a" : "#bdbdbd";
+      ctx.fillRect(x, y, n, n);
+    }
+  } else { ctx.fillStyle = b === "white" ? "#fff" : "#000"; ctx.fillRect(0, 0, MW, MH); }
+}
+function draw() {
+  const t = Math.min(state.t, DUR);
+  for (const f of figures) {
+    const take = takes[f.take];
+    f.ctx.clearRect(0, 0, MW, MH);
+    backdrop(f.ctx);
+    let info = null;
+    if (take.compiled) {
+      octx.clearRect(0, 0, MW, MH);
+      try {
+        info = BardScene.render(take.compiled, octx, t, MW, MH);
+        info.warnings.forEach((w) => take.warnings.add(w));
+        f.ctx.drawImage(overlay, 0, 0);
+      } catch (e) {
+        take.error = e.message;
+      }
+    }
+    if (state.showReserve) outlineRegions(f.ctx, take);
+    if (state.pending && state.pending.take === f.take) outlineRect(f.ctx, state.pending, "#f0b46a");
+    const name = state.compare && state.blind ? `Take ${f.slot + 1}` : take.label;
+    f.cap.innerHTML = `<b>${escapeHtml(name)}</b><span>${info ? `chapter ${info.k + 1} of ${chapters.length}` : ""}</span>` +
+      (take.error ? `<span class="err">${escapeHtml(take.error)}</span>` : "");
+  }
+  const k = chapterAt(t);
+  $("tc").innerHTML = `${clock(t)} <small>· f ${Math.round(t * FPS)} · ch ${k + 1}</small>`;
+  $("fill").style.width = `${(100 * t) / DUR}%`;
+  $("head").style.left = `${(100 * t) / DUR}%`;
+  document.querySelectorAll("#chapters li").forEach((li, j) => li.classList.toggle("now", j === k));
+  renderChecks();
+}
+function outlineRect(ctx, r, color) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.setLineDash([MW / 160, MW / 240]);
+  ctx.lineWidth = Math.max(1, MW / 640);
+  ctx.strokeRect(r.x * MW, r.y * MH, r.w * MW, r.h * MH);
+  ctx.restore();
+}
+function outlineRegions(ctx, take) {
+  for (const r of take.draft.reserve || []) outlineRect(ctx, r, "#7fc8a0");
+}
+
+// ------------------------------------------------------------- playback --
+function chapterAt(t) {
+  let k = 0;
+  chapters.forEach((c, j) => { if (c.start <= t) k = j; });
+  return k;
+}
+function clock(t) {
+  const m = Math.floor(t / 60), s = t - m * 60;
+  return `${String(m).padStart(2, "0")}:${s.toFixed(3).padStart(6, "0")}`;
+}
+function seek(t) {
+  state.t = Math.max(0, Math.min(DUR, t));
+  if (state.backdrop === "film" && video.readyState >= 1) {
+    video.currentTime = Math.min(state.t, Math.max(0, (video.duration || DUR) - 1e-3));
+    if (!state.playing && "requestVideoFrameCallback" in video) video.requestVideoFrameCallback(() => draw());
+  }
+  draw();
+}
+let clockBase = 0, clockStart = 0;
+function play(on) {
+  state.playing = on;
+  $("play").textContent = on ? "❚❚" : "▶";
+  const rate = Number($("speed").value);
+  if (on) {
+    if (state.t >= DUR - FRAME) seek(state.loop ? state.loop[0] : 0);
+    if (state.backdrop === "film" && video.readyState >= 1) { video.playbackRate = rate; video.play().catch(() => {}); }
+    clockBase = state.t;
+    clockStart = performance.now();
+    requestAnimationFrame(tick);
+  } else video.pause();
+}
+function tick() {
+  if (!state.playing) return;
+  const rate = Number($("speed").value);
+  let t = state.backdrop === "film" && video.readyState >= 2 && !video.paused ? video.currentTime : clockBase + ((performance.now() - clockStart) / 1000) * rate;
+  if (state.loop && t >= state.loop[1]) { seek(state.loop[0]); clockBase = state.loop[0]; clockStart = performance.now(); t = state.loop[0]; }
+  if (t >= DUR) { state.t = DUR; play(false); draw(); return; }
+  state.t = t;
+  draw();
+  requestAnimationFrame(tick);
+}
+$("play").onclick = () => play(!state.playing);
+$("speed").onchange = () => { video.playbackRate = Number($("speed").value); clockBase = state.t; clockStart = performance.now(); };
+$("loop").onclick = () => toggleLoop();
+function toggleLoop() {
+  if (state.loop) { state.loop = null; $("loop").classList.remove("on"); return; }
+  const k = chapterAt(state.t);
+  const next = chapters[k + 1] ? chapters[k + 1].start : null, here = chapters[k].start;
+  const cut = next !== null && (here === 0 || next - state.t < state.t - here) ? next : here || (next ?? 0);
+  state.loop = [Math.max(0, cut - 1.5), Math.min(DUR, cut + 1.5)];
+  $("loop").classList.add("on");
+  seek(state.loop[0]);
+  if (!state.playing) play(true);
+}
+const scrub = $("scrub");
+chapters.forEach((c) => { const d = document.createElement("div"); d.className = "tick"; d.style.left = `${(100 * c.start) / DUR}%`; d.title = c.title; scrub.append(d); });
+D.frames.forEach((f) => { const d = document.createElement("div"); d.className = "sample"; d.style.left = `${(100 * f.time) / DUR}%`; scrub.append(d); });
+function scrubTo(e) { const r = scrub.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * DUR); }
+scrub.addEventListener("pointerdown", (e) => { scrub.setPointerCapture(e.pointerId); if (state.playing) play(false); scrubTo(e); scrub.onpointermove = scrubTo; });
+scrub.addEventListener("pointerup", () => { scrub.onpointermove = null; });
+
+// ------------------------------------------------------------- chapters --
+$("ccount").textContent = chapters.length;
+chapters.forEach((c, j) => {
+  const li = document.createElement("li");
+  const extra = [c.short, c.emoji].filter(Boolean).join(" ");
+  li.innerHTML = `<span class="n">${String(j + 1).padStart(2, "0")}</span><span class="t">${clock(c.start)}</span>` +
+    `<span class="title">${escapeHtml(c.title)}<small>${escapeHtml(extra)}</small></span>` +
+    `<span class="edge">${j ? `<button data-d="-1" title="Last frame of the previous chapter">−1f</button>` : ""}<button data-d="0" title="First frame of this chapter">start</button><button data-d="1" title="Second frame of this chapter">+1f</button></span>`;
+  li.onclick = (e) => { if (state.playing) play(false); const d = e.target.dataset.d; seek(c.start + (d ? Number(d) * FRAME : 0) + 1e-6); };
+  $("chapters").append(li);
+});
+
+// ------------------------------------------------------------- controls --
+function buildTakes() {
+  $("takes").innerHTML = "";
+  takes.forEach((tk, j) => {
+    const b = document.createElement("button");
+    b.textContent = `${j + 1} · ${tk.label}`;
+    b.title = tk.path;
+    b.className = j === state.take || (state.compare && j === state.second) ? "on" : "";
+    b.onclick = (e) => {
+      if (state.compare && (e.shiftKey || e.altKey)) state.second = j;
+      else state.take = j;
+      if (state.compare && state.second === state.take) state.second = (state.take + 1) % takes.length;
+      refresh();
+    };
+    $("takes").append(b);
+  });
+  $("compare").disabled = takes.length < 2;
+  $("compare").classList.toggle("on", state.compare);
+}
+function setDraft(fn) {
+  const take = takes[state.take];
+  fn(take.draft);
+  recompile(take);
+  $("saved").textContent = "";
+  buildControls();
+  draw();
+}
+function buildControls() {
+  const take = takes[state.take], box = $("controls");
+  box.innerHTML = "";
+  const ctl = take.draft.controls || {};
+  const names = Object.keys(ctl);
+  $("ctlNote").textContent = names.length ? `${names.length} creative control${names.length > 1 ? "s" : ""} written by the author of ${take.label}.` :
+    "This take declares no creative controls. The built-in switches below still apply.";
+  for (const [name, c] of Object.entries(ctl)) {
+    const row = document.createElement("div");
+    row.className = "ctl";
+    const help = c.help ? `<div class="help">${escapeHtml(c.help)}</div>` : "";
+    if (c.type === "number") {
+      const step = c.step || (c.max - c.min) / 100;
+      row.innerHTML = `<label><span>${escapeHtml(c.label || name)}</span><span>${fmt(c.value)}</span></label><input type="range" min="${c.min}" max="${c.max}" step="${step}" value="${c.value}">${help}`;
+      row.querySelector("input").oninput = (e) => setDraft((s) => { s.controls[name].value = Number(e.target.value); });
+    } else if (c.type === "choice") {
+      row.innerHTML = `<label><span>${escapeHtml(c.label || name)}</span><span></span></label><div class="seg"></div>${help}`;
+      for (const o of c.options) {
+        const b = document.createElement("button");
+        b.textContent = o;
+        b.className = o === c.value ? "on" : "";
+        b.onclick = () => setDraft((s) => { s.controls[name].value = o; });
+        row.querySelector(".seg").append(b);
+      }
+    } else {
+      row.innerHTML = `<label><span>${escapeHtml(c.label || name)}</span><span>${c.value}</span></label><div class="row"><input type="color" class="swatch" value="${c.value}"></div>${help}`;
+      row.querySelector("input").oninput = (e) => setDraft((s) => { s.controls[name].value = e.target.value.toUpperCase(); });
+    }
+    box.append(row);
+  }
+  const op = take.draft.opacity ?? 1;
+  const builtin = document.createElement("div");
+  builtin.innerHTML = `<div class="ctl"><label><span>Overlay opacity</span><span>${Math.round(op * 100)}%</span></label><input type="range" min="0.2" max="1" step="0.01" value="${op}"><div class="help">Host-level. Scales every pixel the take draws.</div></div>` +
+    `<div class="ctl"><label><span>Reduced motion</span><span>${take.draft.reducedMotion ? "on" : "off"}</span></label><div class="seg"><button class="${take.draft.reducedMotion ? "" : "on"}">Full</button><button class="${take.draft.reducedMotion ? "on" : ""}">Reduced</button></div><div class="help">Sets quiet = 1. Takes that honour quiet hold decorative motion still.</div></div>`;
+  builtin.querySelector("input").oninput = (e) => setDraft((s) => { const v = Number(e.target.value); if (v >= 1) delete s.opacity; else s.opacity = v; });
+  const [full, reduced] = builtin.querySelectorAll(".seg button");
+  full.onclick = () => setDraft((s) => { delete s.reducedMotion; });
+  reduced.onclick = () => setDraft((s) => { s.reducedMotion = true; });
+  box.append(builtin);
+  buildRegions();
+  $("takeNote").textContent = [take.draft.name, take.draft.note].filter(Boolean).join(" — ") || "No note.";
+}
+$("reset").onclick = () => setDraft((s) => { Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, structuredClone(takes[state.take].original)); });
+
+// -------------------------------------------------------------- reserve --
+function buildRegions() {
+  const take = takes[state.take], box = $("regions");
+  box.innerHTML = "";
+  (take.draft.reserve || []).forEach((r, j) => {
+    const row = document.createElement("div");
+    row.innerHTML = `<input value="${escapeHtml(r.label || "")}" placeholder="Region ${j + 1}" maxlength="40"><button title="Remove">✕</button>` +
+      `<span style="grid-column:1/-1">x ${pct(r.x)} y ${pct(r.y)} · ${pct(r.w)} × ${pct(r.h)}</span>`;
+    row.querySelector("input").onchange = (e) => setDraft((s) => { if (e.target.value) s.reserve[j].label = e.target.value; else delete s.reserve[j].label; });
+    row.querySelector("button").onclick = () => setDraft((s) => { s.reserve.splice(j, 1); if (!s.reserve.length) delete s.reserve; });
+    box.append(row);
+  });
+  $("draw").classList.toggle("on", state.drawing);
+  $("draw").disabled = (take.draft.reserve || []).length >= 8;
+}
+$("draw").onclick = () => { state.drawing = !state.drawing; buildStages(); buildRegions(); };
+function attachDrawing(canvas, ti) {
+  let start = null;
+  const at = (e) => { const r = canvas.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width), clamp((e.clientY - r.top) / r.height)]; };
+  canvas.addEventListener("pointerdown", (e) => { if (!state.drawing || ti !== state.take) return; canvas.setPointerCapture(e.pointerId); start = at(e); });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!start) return;
+    const [x, y] = at(e);
+    state.pending = { take: ti, x: Math.min(x, start[0]), y: Math.min(y, start[1]), w: Math.abs(x - start[0]), h: Math.abs(y - start[1]) };
+    draw();
+  });
+  canvas.addEventListener("pointerup", () => {
+    const p = state.pending;
+    start = null;
+    state.pending = null;
+    if (!p || p.w < 0.01 || p.h < 0.01) return draw();
+    const r = { x: round4(p.x), y: round4(p.y), w: round4(Math.min(p.w, 1 - round4(p.x))), h: round4(Math.min(p.h, 1 - round4(p.y))) };
+    state.drawing = false;
+    setDraft((s) => { s.reserve = [...(s.reserve || []), r]; if (s.version < 2) s.version = 2; });
+    buildStages();
+  });
+}
+
+// --------------------------------------------------------------- checks --
+function renderChecks() {
+  const take = takes[state.take], box = $("checks");
+  const parts = [];
+  if (take.error) parts.push(`<div class="err">${escapeHtml(take.error)}</div>`);
+  const w = [...take.warnings];
+  parts.push(w.length ? `<ul class="warn">${w.slice(0, 12).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` :
+    `<p class="okmsg">No warnings in the frames shown so far.</p>`);
+  parts.push(`<p class="note">Preview drawn in this browser with ${escapeHtml(D.font.status || D.font.family)}. The master comes from the Python host; <code>deliver</code> verifies it frame by frame.</p>`);
+  const html = parts.join("");
+  if (box.dataset.html !== html) { box.innerHTML = html; box.dataset.html = html; }
+}
+
+// ------------------------------------------------------------- revision --
+async function sha256(text) {
+  try {
+    const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  } catch { return null; }
+}
+$("save").onclick = async () => {
+  const take = takes[state.take];
+  if (take.error) { $("saved").textContent = ""; alertCheck("Fix the error before saving."); return; }
+  const out = structuredClone(take.draft);
+  const upgraded = ["controls", "reserve", "opacity", "reducedMotion"].some((k) => k in out);
+  if (upgraded && out.version < 2) out.version = 2;
+  const prev = take.original.revision || {};
+  const number = (prev.number || 1) + 1;
+  out.version = Math.max(out.version, 2);
+  out.revision = { number, parent: take.path, parent_sha256: await sha256(take.text), by: "desk", at: new Date().toISOString() };
+  const note = $("revnote").value.trim();
+  if (note) out.revision.note = note.slice(0, 600);
+  const stem = take.path.split(/[\\/]/).pop().replace(/(-r\d+)?\.json$/i, "");
+  const name = `${stem}-r${number}.json`;
+  const text = JSON.stringify(out, null, 2) + "\n";
+  let where = "your downloads folder";
+  if (window.showSaveFilePicker) {
+    try {
+      const h = await showSaveFilePicker({ suggestedName: name, types: [{ description: "Scene", accept: { "application/json": [".json"] } }] });
+      const w = await h.createWritable();
+      await w.write(text);
+      await w.close();
+      where = "the folder you chose";
+    } catch (e) { if (e.name === "AbortError") return; download(name, text); }
+  } else download(name, text);
+  $("saved").textContent = `Saved ${name} to ${where}.`;
+  const dir = D.job.replace(/[\\/]$/, "");
+  $("cmd").textContent = `# Move ${name} into ${dir} if needed, then:\n${D.commands.deliver.replace("{SCENE}", `${dir}/${name}`).replace("{OUT}", `${dir}/delivery-${stem}-r${number}`)}`;
+};
+function download(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function alertCheck(msg) { $("checks").insertAdjacentHTML("afterbegin", `<div class="err">${escapeHtml(msg)}</div>`); }
+
+// ----------------------------------------------------------------- view --
+function buildBackdrop() {
+  const box = $("backdrop");
+  box.innerHTML = "";
+  for (const [key, label] of [["film", "Film"], ["samples", "Samples"], ["black", "Black"], ["white", "White"], ["checker", "Alpha"]]) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.className = state.backdrop === key ? "on" : "";
+    b.disabled = key === "film" && !video.src;
+    b.onclick = () => { state.backdrop = key; buildBackdrop(); seek(state.t); };
+    box.append(b);
+  }
+}
+function toggle(key, id) { state[key] = !state[key]; $(id).classList.toggle("on", state[key]); buildStages(); }
+$("gray").onclick = () => toggle("gray", "gray");
+$("phone").onclick = () => toggle("phone", "phone");
+$("showReserve").onclick = () => toggle("showReserve", "showReserve");
+$("blind").onclick = () => { state.order = Math.random() < 0.5 ? [0, 1] : [1, 0]; toggle("blind", "blind"); };
+$("compare").onclick = () => { state.compare = !state.compare; refresh(); };
+function refresh() { buildTakes(); buildControls(); buildStages(); }
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, textarea, select")) return;
+  const k = e.key;
+  if (k === " ") { e.preventDefault(); play(!state.playing); }
+  else if (k === "ArrowRight" || k === "ArrowLeft") { e.preventDefault(); if (state.playing) play(false); seek(state.t + (k === "ArrowRight" ? 1 : -1) * (e.shiftKey ? 1 : FRAME)); }
+  else if (k === "]" || k === "[") { const j = chapterAt(state.t) + (k === "]" ? 1 : state.t - chapters[chapterAt(state.t)].start > 0.25 ? 0 : -1); if (chapters[j]) seek(chapters[j].start + 1e-6); }
+  else if (/^[1-9]$/.test(k) && takes[Number(k) - 1]) { state.take = Number(k) - 1; if (state.second === state.take) state.second = (state.take + 1) % takes.length; refresh(); }
+  else if (k === "c" || k === "C") { if (takes.length > 1) { state.compare = !state.compare; refresh(); } }
+  else if (k === "g" || k === "G") toggle("gray", "gray");
+  else if (k === "p" || k === "P") toggle("phone", "phone");
+  else if (k === "l" || k === "L") toggleLoop();
+});
+
+// ----------------------------------------------------------------- util --
+function escapeHtml(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+function fmt(v) { return Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2); }
+function pct(v) { return `${(v * 100).toFixed(1)}%`; }
+function clamp(v) { return Math.max(0, Math.min(1, v)); }
+function round4(v) { return Math.round(v * 10000) / 10000; }
+
+$("filmline").innerHTML = `<b>${escapeHtml(D.title)}</b> · ${escapeHtml(film.filename)} · ${film.width}×${film.height} · ${film.fps} fps · ${DUR}s · master ${MW}×${MH}`;
+document.title = `${D.title} · Progress Bard Desk`;
+$("cmd").textContent = D.commands.deliver.replace("{SCENE}", takes[0] ? takes[0].path : "SCENE.json").replace("{OUT}", `${D.job.replace(/[\\/]$/, "")}/delivery`);
+buildBackdrop();
+loadFont().then(() => { refresh(); seek(D.start || 0); });
+refresh();
+window.__desk = { state, takes, seek, draw, figures: () => figures };
+</script>
+</body>
+</html>

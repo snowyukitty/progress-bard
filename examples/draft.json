@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "duration": 24.0,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "今天沿著海岸走一段",
+      "evidence": "今天沿著海岸走一段。"
+    },
+    {
+      "start": 3,
+      "title": "從小漁港出發",
+      "evidence": "首先從小漁港出發。"
+    },
+    {
+      "start": 7,
+      "title": "去橋上等夕陽",
+      "evidence": "接下來，去橋上等夕陽。"
+    },
+    {
+      "start": 12,
+      "title": "下一站是沒有站員的小站",
+      "evidence": "下一站是沒有站員的小站。"
+    },
+    {
+      "start": 17,
+      "title": "沿著商店街慢慢走",
+      "evidence": "然後，沿著商店街慢慢走。"
+    },
+    {
+      "start": 21,
+      "title": "搭末班車回家",
+      "evidence": "最後，搭末班車回家。"
+    }
+  ],
+  "type": "blocks",
+  "position": "bottom",
+  "palette": "coast",
+  "size": 100,
+  "margin": 4,
+  "edge": 5,
+  "opacity": 100,
+  "shade": 78,
+  "font": "sans",
+  "layout": "time",
+  "marker": true,
+  "labels": "auto"
+}

@@ -1,0 +1,688 @@
+{
+  "note": "Folio at 116%, evenly spaced copies of the sixteen demo cues. Widths measure fit, not comprehension.",
+  "browser": "138.0.7204.0",
+  "rows": [
+    {
+      "n": 16,
+      "w": 1920,
+      "h": 1080,
+      "compact": "plain",
+      "counts": {
+        "index": 9,
+        "short": 7
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 16,
+      "w": 1920,
+      "h": 1080,
+      "compact": "auto",
+      "counts": {
+        "han": 9,
+        "short": 7
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 16,
+      "w": 1920,
+      "h": 1080,
+      "compact": "han",
+      "counts": {
+        "han": 16
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 16,
+      "w": 1920,
+      "h": 1080,
+      "compact": "kanji",
+      "counts": {
+        "kanji": 16
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 16,
+      "w": 1920,
+      "h": 1080,
+      "compact": "emoji",
+      "counts": {
+        "emoji": 16
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 16,
+      "w": 1080,
+      "h": 1920,
+      "compact": "plain",
+      "counts": {
+        "index": 16
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 16,
+      "w": 1080,
+      "h": 1920,
+      "compact": "auto",
+      "counts": {
+        "han": 13,
+        "emoji": 1,
+        "kanji": 2
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 16,
+      "w": 1080,
+      "h": 1920,
+      "compact": "han",
+      "counts": {
+        "han": 13,
+        "emoji": 3
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 16,
+      "w": 1080,
+      "h": 1920,
+      "compact": "kanji",
+      "counts": {
+        "kanji": 13,
+        "emoji": 3
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 16,
+      "w": 1080,
+      "h": 1920,
+      "compact": "emoji",
+      "counts": {
+        "emoji": 16
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1920,
+      "h": 1080,
+      "compact": "plain",
+      "counts": {
+        "index": 9,
+        "tick": 23
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1920,
+      "h": 1080,
+      "compact": "auto",
+      "counts": {
+        "han": 26,
+        "index": 1,
+        "kanji": 4,
+        "tick": 1
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1920,
+      "h": 1080,
+      "compact": "han",
+      "counts": {
+        "han": 26,
+        "index": 2,
+        "tick": 4
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1920,
+      "h": 1080,
+      "compact": "kanji",
+      "counts": {
+        "kanji": 26,
+        "index": 2,
+        "tick": 4
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1920,
+      "h": 1080,
+      "compact": "emoji",
+      "counts": {
+        "han": 26,
+        "index": 1,
+        "kanji": 4,
+        "tick": 1
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1080,
+      "h": 1920,
+      "compact": "plain",
+      "counts": {
+        "index": 9,
+        "tick": 23
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1080,
+      "h": 1920,
+      "compact": "auto",
+      "counts": {
+        "index": 9,
+        "tick": 23
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1080,
+      "h": 1920,
+      "compact": "han",
+      "counts": {
+        "index": 9,
+        "tick": 23
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1080,
+      "h": 1920,
+      "compact": "kanji",
+      "counts": {
+        "index": 9,
+        "tick": 23
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 32,
+      "w": 1080,
+      "h": 1920,
+      "compact": "emoji",
+      "counts": {
+        "index": 9,
+        "tick": 23
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1920,
+      "h": 1080,
+      "compact": "plain",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1920,
+      "h": 1080,
+      "compact": "auto",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1920,
+      "h": 1080,
+      "compact": "han",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1920,
+      "h": 1080,
+      "compact": "kanji",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1920,
+      "h": 1080,
+      "compact": "emoji",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1080,
+      "h": 1920,
+      "compact": "plain",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1080,
+      "h": 1920,
+      "compact": "auto",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1080,
+      "h": 1920,
+      "compact": "han",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1080,
+      "h": 1920,
+      "compact": "kanji",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 48,
+      "w": 1080,
+      "h": 1920,
+      "compact": "emoji",
+      "counts": {
+        "tick": 48
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1920,
+      "h": 1080,
+      "compact": "plain",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1920,
+      "h": 1080,
+      "compact": "auto",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1920,
+      "h": 1080,
+      "compact": "han",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1920,
+      "h": 1080,
+      "compact": "kanji",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1920,
+      "h": 1080,
+      "compact": "emoji",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1080,
+      "h": 1920,
+      "compact": "plain",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1080,
+      "h": 1920,
+      "compact": "auto",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1080,
+      "h": 1920,
+      "compact": "han",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1080,
+      "h": 1920,
+      "compact": "kanji",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 96,
+      "w": 1080,
+      "h": 1920,
+      "compact": "emoji",
+      "counts": {
+        "tick": 96
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1920,
+      "h": 1080,
+      "compact": "plain",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1920,
+      "h": 1080,
+      "compact": "auto",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1920,
+      "h": 1080,
+      "compact": "han",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1920,
+      "h": 1080,
+      "compact": "kanji",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1920,
+      "h": 1080,
+      "compact": "emoji",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1080,
+      "h": 1920,
+      "compact": "plain",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1080,
+      "h": 1920,
+      "compact": "auto",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1080,
+      "h": 1920,
+      "compact": "han",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1080,
+      "h": 1920,
+      "compact": "kanji",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 180,
+      "w": 1080,
+      "h": 1920,
+      "compact": "emoji",
+      "counts": {
+        "tick": 180
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1920,
+      "h": 1080,
+      "compact": "plain",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1920,
+      "h": 1080,
+      "compact": "auto",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1920,
+      "h": 1080,
+      "compact": "han",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1920,
+      "h": 1080,
+      "compact": "kanji",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1920,
+      "h": 1080,
+      "compact": "emoji",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1080,
+      "h": 1920,
+      "compact": "plain",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1080,
+      "h": 1920,
+      "compact": "auto",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1080,
+      "h": 1920,
+      "compact": "han",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1080,
+      "h": 1920,
+      "compact": "kanji",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    },
+    {
+      "n": 500,
+      "w": 1080,
+      "h": 1920,
+      "compact": "emoji",
+      "counts": {
+        "tick": 500
+      },
+      "over": 0,
+      "dupes": 0
+    }
+  ]
+}

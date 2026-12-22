@@ -1,0 +1,479 @@
+{
+  "passed": true,
+  "host": {
+    "progress_bard": "0.3.0",
+    "bard.py": "65efdb80f4fe03d41d37a2abe7de954e0a8e1397aca7215432bb5bb280c1d6d3",
+    "score.py": "e12987bcf5a445f9129845696404ce593ea0bbaf17212237831fac0c3276e25f",
+    "Pillow": "12.2.0",
+    "ffmpeg": "ffmpeg version 5.0.1-full_build-www.gyan.dev Copyright (c) 2000-2022 the FFmpeg developers"
+  },
+  "scene": "trials/low-tide-survey/edge/edge-rail-top.json",
+  "scene_sha256": "3b92cfc7c62d79ed143eb275e3673cceeb83f0bd4aee5c9598275a1867f50dd7",
+  "scene_version": 2,
+  "project_sha256": "e989eac116530436f6c0fc4294e939256cfe66b0e7aa01c42095e2389f2a850a",
+  "source": {
+    "filename": "low-tide-survey.mp4",
+    "sha256": "2d63828d58b62a2eec33e78697a729c94d0ea34446974d13b2d5677dc4edb20e",
+    "width": 360,
+    "height": 640,
+    "fps": "24/1",
+    "duration": 32.0
+  },
+  "font": "C:/Windows/Fonts/seguisb.ttf",
+  "face": 0,
+  "font_sha256": "6c3fd894b19950b10c34bf64069ef821eaf2f58f959146306fee5b367472e501",
+  "emoji_font": "C:/Windows/Fonts/seguiemj.ttf",
+  "emoji_font_sha256": "451df9bb5546055af625ff86aa72695df43e8e170b4c6c1316fe44e9c7a22f7c",
+  "master": {
+    "file": "master.mov",
+    "codec": "qtrle",
+    "pix_fmt": "argb",
+    "width": 720,
+    "height": 1280,
+    "fps": "24",
+    "frames": 768,
+    "sha256": "d7675f7491cdf75f86a550126a924569b2c47f7de753c527e2a1f4a209611385"
+  },
+  "terminal_still_matches": true,
+  "frame_checks": [
+    {
+      "frame": 0,
+      "time": 0.0,
+      "chapter": 1,
+      "why": [
+        "first frame"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 17,
+      "time": 0.708333333,
+      "chapter": 1,
+      "why": [
+        "random seek"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 62,
+      "time": 2.583333333,
+      "chapter": 1,
+      "why": [
+        "before chapter 2"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 63,
+      "time": 2.625,
+      "chapter": 2,
+      "why": [
+        "chapter 2 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 64,
+      "time": 2.666666667,
+      "chapter": 2,
+      "why": [
+        "after chapter 2 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 119,
+      "time": 4.958333333,
+      "chapter": 2,
+      "why": [
+        "before chapter 3"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 120,
+      "time": 5.0,
+      "chapter": 3,
+      "why": [
+        "chapter 3 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 121,
+      "time": 5.041666667,
+      "chapter": 3,
+      "why": [
+        "after chapter 3 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 172,
+      "time": 7.166666667,
+      "chapter": 3,
+      "why": [
+        "before chapter 4"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 173,
+      "time": 7.208333333,
+      "chapter": 4,
+      "why": [
+        "chapter 4 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 174,
+      "time": 7.25,
+      "chapter": 4,
+      "why": [
+        "after chapter 4 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 208,
+      "time": 8.666666667,
+      "chapter": 4,
+      "why": [
+        "random seek"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 215,
+      "time": 8.958333333,
+      "chapter": 4,
+      "why": [
+        "before chapter 5"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 216,
+      "time": 9.0,
+      "chapter": 5,
+      "why": [
+        "chapter 5 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 217,
+      "time": 9.041666667,
+      "chapter": 5,
+      "why": [
+        "after chapter 5 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 254,
+      "time": 10.583333333,
+      "chapter": 5,
+      "why": [
+        "before chapter 6"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 255,
+      "time": 10.625,
+      "chapter": 6,
+      "why": [
+        "chapter 6 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 256,
+      "time": 10.666666667,
+      "chapter": 6,
+      "why": [
+        "after chapter 6 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 286,
+      "time": 11.916666667,
+      "chapter": 6,
+      "why": [
+        "random seek"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 311,
+      "time": 12.958333333,
+      "chapter": 6,
+      "why": [
+        "before chapter 7"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 312,
+      "time": 13.0,
+      "chapter": 7,
+      "why": [
+        "chapter 7 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 313,
+      "time": 13.041666667,
+      "chapter": 7,
+      "why": [
+        "after chapter 7 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 379,
+      "time": 15.791666667,
+      "chapter": 7,
+      "why": [
+        "before chapter 8"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 380,
+      "time": 15.833333333,
+      "chapter": 8,
+      "why": [
+        "chapter 8 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 381,
+      "time": 15.875,
+      "chapter": 8,
+      "why": [
+        "after chapter 8 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 417,
+      "time": 17.375,
+      "chapter": 8,
+      "why": [
+        "before chapter 9"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 418,
+      "time": 17.416666667,
+      "chapter": 9,
+      "why": [
+        "chapter 9 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 419,
+      "time": 17.458333333,
+      "chapter": 9,
+      "why": [
+        "after chapter 9 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 479,
+      "time": 19.958333333,
+      "chapter": 9,
+      "why": [
+        "before chapter 10"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 480,
+      "time": 20.0,
+      "chapter": 10,
+      "why": [
+        "chapter 10 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 481,
+      "time": 20.041666667,
+      "chapter": 10,
+      "why": [
+        "after chapter 10 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 542,
+      "time": 22.583333333,
+      "chapter": 10,
+      "why": [
+        "before chapter 11"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 543,
+      "time": 22.625,
+      "chapter": 11,
+      "why": [
+        "chapter 11 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 544,
+      "time": 22.666666667,
+      "chapter": 11,
+      "why": [
+        "after chapter 11 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 590,
+      "time": 24.583333333,
+      "chapter": 11,
+      "why": [
+        "before chapter 12"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 591,
+      "time": 24.625,
+      "chapter": 12,
+      "why": [
+        "chapter 12 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 592,
+      "time": 24.666666667,
+      "chapter": 12,
+      "why": [
+        "after chapter 12 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 671,
+      "time": 27.958333333,
+      "chapter": 12,
+      "why": [
+        "before chapter 13"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 672,
+      "time": 28.0,
+      "chapter": 13,
+      "why": [
+        "chapter 13 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 673,
+      "time": 28.041666667,
+      "chapter": 13,
+      "why": [
+        "after chapter 13 start"
+      ],
+      "decoded_matches_render": true
+    },
+    {
+      "frame": 767,
+      "time": 31.958333333,
+      "chapter": 13,
+      "why": [
+        "last frame"
+      ],
+      "decoded_matches_render": true
+    }
+  ],
+  "progress_contract": {
+    "size": [
+      720,
+      1280
+    ],
+    "fps": "24",
+    "samples": 48,
+    "tolerance_px": 7.2,
+    "P1_track": {
+      "passed": true,
+      "span_px": [
+        0,
+        720
+      ],
+      "min_visible_fraction": 1.0
+    },
+    "P2_position": {
+      "passed": true,
+      "track_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "best_row": {
+        "y": 0,
+        "x0": 0,
+        "x1": 720,
+        "p95": 1.5,
+        "worst": 1.5,
+        "disorder": 0.0
+      },
+      "why": "front of the played part sits at t/d on every sample"
+    },
+    "P3_chapters": {
+      "passed": true,
+      "resolvable": 12,
+      "found": 12,
+      "missing_chapters": []
+    },
+    "P4_cut": {
+      "passed": true,
+      "cuts": 12,
+      "identified": 12,
+      "failing": []
+    },
+    "P5_phone": {
+      "passed": true,
+      "track_px_at_390": 5.42
+    },
+    "passed": true,
+    "not_checked": [
+      "type legibility and contrast over the footage",
+      "whether a viewer understands it"
+    ]
+  },
+  "non_bar_allowed_by_operator": false,
+  "replay": "python commission/bard.py render trials/low-tide-survey/job trials/low-tide-survey/edge/edge-rail-top.json -o NEW.mov --font C:/Windows/Fonts/seguisb.ttf --face 0 --size 720x1280 --fps 24",
+  "placement": "Separate track at time zero of the original cut, unscaled, original speed.",
+  "not_checked": [
+    "import into a specific editing application",
+    "audio",
+    "continuous viewing by a person"
+  ]
+}

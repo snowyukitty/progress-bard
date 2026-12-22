@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Soundings",
+  "edge": "bottom",
+  "band": 122,
+  "note": "A shell-shaped sail lifts above a sounding line. The wake contracts as each crossing ends. Chapter lengths determine the spacing of the brass markers.",
+  "layers": [
+    {"draw":"box","x":22,"y":31,"w":956,"h":69,"radius":13,"color":"#0C1D30","opacity":0.89},
+    {"draw":"box","x":36,"y":43,"w":42,"h":22,"radius":11,"color":"#F1CD8E"},
+    {"draw":"text","field":"number","x":57,"y":53,"size":15,"color":"#0A2436"},
+    {"draw":"text","field":"title","align":"left","x":90,"y":53,"size":19,"maxWidth":745,"color":"#FFF6E0"},
+    {"draw":"text","field":"percent","align":"right","x":958,"y":53,"size":16,"color":"#BCD8D6"},
+    {"draw":"line","points":[[42,81],[958,81]],"weight":1.3,"color":"#7790A5"},
+    {"draw":"line","each":81,"let":{"x":"42+916*r"},"points":[["x",78],["x","84+2*(i%4==0)"]],"color":"#99B4BE","opacity":"0.24+0.22*(r<=p)","weight":0.72},
+    {"draw":"curve","each":3,"samples":240,"let":{"span":"916*p","amp":"(1-quiet)*(1.5+1.7*sin(pi*q))"},"x":"42+s*span","y":"81+(i-1)*2.3+amp*sin(t*1.7+s*span/13+i*1.5)*ease(s)","weight":"1.8-0.35*i","color":["#FFF1C2","#78E5DB","#4DA9B4"],"opacity":"0.96-0.13*i"},
+    {"draw":"polygon","each":"chapter","let":{"x":"42+916*left","h":"3+active*1.5"},"points":[["x-h",81],["x","81-h"],["x+h",81],["x","81+h"]],"color":"#E7BC7F","opacity":"0.52+0.48*(p>=left)"},
+    {"draw":"curve","when":"1-quiet","samples":40,"let":{"x0":"42+916*p","width":"min(68,916*p)","energy":"1-ease(q)"},"x":"x0-width*s","y":"80.5-(2.5+energy*4)*sin(s*pi*2-t*3)*s*(1-s)*4","weight":1.5,"color":"#FDF4CF"},
+    {"draw":"polygon","let":{"x":"42+916*p","rise":"(1-quiet)*sin(t*2.2)*0.8","tilt":"(1-quiet)*1.2*sin(t*1.2)"},"points":[["x-9","78+rise"],["x+10","78+rise"],["x+5+tilt","82+rise"],["x-5","82+rise"]],"color":"#FFE2A3"},
+    {"draw":"polygon","let":{"x":"42+916*p","rise":"(1-quiet)*sin(t*2.2)*0.8","tilt":"(1-quiet)*1.2*sin(t*1.2)"},"points":[["x-6","76+rise"],["x+1+tilt","65+rise"],["x+1","76+rise"]],"color":"#FFFAEB"},
+    {"draw":"polygon","let":{"x":"42+916*p","rise":"(1-quiet)*sin(t*2.2)*0.8","tilt":"(1-quiet)*1.2*sin(t*1.2)"},"points":[["x+3","76+rise"],["x+3+tilt","68+rise"],["x+9","76+rise"]],"color":"#FF9279"}
+  ]
+}

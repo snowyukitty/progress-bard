@@ -1,0 +1,196 @@
+[
+  {
+    "repository": "weilaie/video-progress-bar",
+    "url": "https://github.com/weilaie/video-progress-bar",
+    "revision": "86156e84ee5526c98a85f55e02e9edb45645e6ba",
+    "paths": [
+      "app/public/scene.js#L254-L296",
+      "app/lib/jobs.js#L59-L111"
+    ],
+    "question": "Which work can be limited to a narrow band while retaining accurate type measurement and full-frame delivery?"
+  },
+  {
+    "repository": "hututu-ai/progress-bar-studio",
+    "url": "https://github.com/hututu-ai/progress-bar-studio",
+    "revision": "97cfb840a07ff4ca60917d9c3cebf40a562db0ec",
+    "paths": [
+      "skill/progress-bar-studio/scripts/validate_chapters.py#L75-L146",
+      "skill/progress-bar-studio/scripts/verify_alpha_portable.py#L10-L62",
+      "skill/progress-bar-studio/scripts/font_validation.py#L39-L48"
+    ],
+    "question": "How are opening quotations, source identity, mascot geometry and decoded alpha checked?"
+  },
+  {
+    "repository": "omri-il/chapter-bar-web",
+    "url": "https://github.com/omri-il/chapter-bar-web",
+    "revision": "1923654679d99058ffa2c72ed1ffdae6eeb18e5a",
+    "paths": [
+      "js/bar-engine.js#L112-L156",
+      "js/bar-engine.js#L485-L505",
+      "js/export-overlay.js"
+    ],
+    "question": "How do real seconds map to equal visual slots? Which text disappears first?"
+  },
+  {
+    "repository": "lovstudio/video-chapter-skill",
+    "url": "https://github.com/lovstudio/video-chapter-skill",
+    "revision": "86ab2057300837523a8c2f9fcbee7135365ce6d3",
+    "paths": [
+      "scripts/render_chapter_bar.py#L76-L120",
+      "scripts/render_chapter_bar.py#L258-L316",
+      "scripts/render_chapter_bar.py#L373-L414"
+    ],
+    "question": "How do reusable layers, animated masks and handoff packages interact at a chapter boundary?"
+  },
+  {
+    "repository": "ApeCodeAI/vmarker",
+    "url": "https://github.com/ApeCodeAI/vmarker",
+    "revision": "501dc0a36e4bac75808f35c34d5db9750fb3a159",
+    "paths": [
+      "backend/src/vmarker/chapter_bar.py#L99-L147",
+      "backend/src/vmarker/chapter_bar.py#L222-L260",
+      "backend/src/vmarker/video_composer_parallel.py#L229-L287"
+    ],
+    "question": "Where can transcript coverage be lost? Compare segmentation, repair and parallel composition."
+  },
+  {
+    "repository": "kekeradish/video-chapter-progressbar",
+    "url": "https://github.com/kekeradish/video-chapter-progressbar",
+    "revision": "5e1be4d89ca74d059146a17b3bc4e719c94d341c",
+    "paths": [
+      "scripts/geometry.py#L36-L80",
+      "scripts/chapter_segmenter.py#L32-L89",
+      "scripts/encoder.py"
+    ],
+    "question": "What happens when a title cannot fit, or transition cues are sparse?"
+  },
+  {
+    "repository": "cxhzzb/motionkit",
+    "url": "https://github.com/cxhzzb/motionkit",
+    "revision": "7d5de1d7b6f536c28805fa430abbcd47ed86c943",
+    "paths": [
+      "templates/mark.js#L370-L469"
+    ],
+    "question": "How can a style describe its own parameters and draw behavior?"
+  },
+  {
+    "repository": "liuliu-66-create/ll-video-progress",
+    "url": "https://github.com/liuliu-66-create/ll-video-progress",
+    "revision": "8464a605fa2b42bb5210aabce764c6b0827cf18b",
+    "paths": [
+      "scripts/chapter_styles.py#L37-L63",
+      "scripts/export_progress.py#L8-L66"
+    ],
+    "question": "Can one coverage mask protect antialiased edges? How is an encoded frame compared with its source?"
+  },
+  {
+    "repository": "ChecheChat/video-progress-bar-skill",
+    "url": "https://github.com/ChecheChat/video-progress-bar-skill",
+    "revision": "1c422223b038d4ef4d8cd6fcc99f8b6426597ede",
+    "paths": [
+      "scripts/generate-progress-bar.js#L163-L196",
+      "scripts/generate-progress-bar.js#L389-L459",
+      "scripts/generate-progress-bar.js#L480-L528"
+    ],
+    "question": "Which input checks and diagnostics help an editor fix a timeline before rendering?"
+  },
+  {
+    "repository": "DrBanshan/chapter-progress-bar-plus",
+    "url": "https://github.com/DrBanshan/chapter-progress-bar-plus",
+    "revision": "a5f2fe3a543adbf0a25b1c7935272e3d91e21719",
+    "paths": [
+      "src/schema.ts",
+      "src/ChapterProgressBar.tsx#L24-L97"
+    ],
+    "question": "What assumptions does frame-driven layout make about gaps, overlaps and total duration?"
+  },
+  {
+    "repository": "serenawangCU/chapter-progress-bar",
+    "url": "https://github.com/serenawangCU/chapter-progress-bar",
+    "revision": "6f15f21c281ed07156ea3db955a374a0a2bdaf48",
+    "paths": [
+      "README.md",
+      "scripts/export_alpha_mov.sh",
+      "src/progress-bars/ChapterProgressBar.tsx#L53-L90"
+    ],
+    "question": "Which export implementation is current at each revision? What does platform-level alpha validation prove?"
+  },
+  {
+    "repository": "quexiaoqi/progress-bar-maker",
+    "url": "https://github.com/quexiaoqi/progress-bar-maker",
+    "revision": "2a6d4e8fb080714e319e93e41914b32a880a7d2e",
+    "paths": [
+      "make_bar.py#L46-L120"
+    ],
+    "question": "How does measured label width influence perceived speed? Check the noncommercial license before considering any reuse."
+  },
+  {
+    "repository": "ReneRemsik/Claude-Video-Editing-Effects",
+    "url": "https://github.com/ReneRemsik/Claude-Video-Editing-Effects",
+    "revision": "990c824b19ffb770b889f74ff23ff0f369a86d94",
+    "paths": [
+      "scripts/fx.py#L1947-L1964"
+    ],
+    "question": "How much information survives with only the current label and a row of quiet tracks?"
+  },
+  {
+    "repository": "gokuscraper/vpbar",
+    "url": "https://github.com/gokuscraper/vpbar",
+    "revision": "51a1c7a29c4ee4af65c3b61e72f04c792d017d63",
+    "paths": [
+      "vpbar/progress.py#L11-L49",
+      "vpbar/ffmpeg.py#L32-L95",
+      "vpbar/chapters.py"
+    ],
+    "question": "When do interval-based graphics visibly step? Trace an actual command all the way to FFmpeg."
+  },
+  {
+    "repository": "muximxc/xhs-video-package-skill",
+    "url": "https://github.com/muximxc/xhs-video-package-skill",
+    "revision": "922408df541fb4dea04785fd41339ed308e7be1e",
+    "paths": [
+      "skills/make-xhs-video-package/scripts/verify_progress_animation.py#L28-L70"
+    ],
+    "question": "When is sampling average brightness a valid test of motion, and when will it fail?"
+  },
+  {
+    "repository": "ZhengMingpei/VideoProgressBarTool-Windows",
+    "url": "https://github.com/ZhengMingpei/VideoProgressBarTool-Windows",
+    "revision": "c40cfdf5015a9c392c068753f5d429270a8ab222",
+    "paths": [
+      "main.py#L108-L113"
+    ],
+    "question": "What creative control did the original three-layer image workflow leave with editors?"
+  },
+  {
+    "repository": "Stareven233/vanilla-pbar",
+    "url": "https://github.com/Stareven233/vanilla-pbar",
+    "revision": "167aed46b52fd712cbf8b5f1edfca0dec8846b57",
+    "paths": [
+      "script.js#L431-L481",
+      "script.js#L671-L721",
+      "script.js#L996-L1016"
+    ],
+    "question": "How can a creator move a boundary directly and still preserve adjacent times?"
+  },
+  {
+    "repository": "Vincentwei1021/anything2explainer",
+    "url": "https://github.com/Vincentwei1021/anything2explainer",
+    "revision": "3bb0679f550e5ae1f3802112223c83268ef04e5e",
+    "paths": [
+      "template/src/common/textfit.ts#L56-L66",
+      "template/src/common/ProgressBar.tsx#L20-L39",
+      "template/scripts/test_chapter_labels.mjs#L13-L30"
+    ],
+    "question": "When should a title become a separate card?"
+  },
+  {
+    "repository": "Breakthrough/PySceneDetect",
+    "url": "https://github.com/Breakthrough/PySceneDetect",
+    "revision": "30337dd07c3ae399def2d685e3bff3c5c26518b8",
+    "paths": [
+      "scenedetect/detectors/adaptive_detector.py#L102-L146"
+    ],
+    "question": "Which detection signals identify a shot boundary without assuming a topic change?"
+  }
+]

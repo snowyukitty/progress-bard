@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive look at 19 GitHub repositories for designing, timing and exporting chapter overlays.">
+<title>Source Atlas · Progress Bard</title>
+<style>
+:root{--paper:#f7f2e7;--ink:#29221f;--red:#822f2d;--rule:#c4a875;--dim:#655a4e;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);margin:0}
+main{max-width:1200px;margin:auto;width:90%;padding:28px 0}
+a{color:var(--red);text-decoration-color:#ad8474;text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #bf7840;outline-offset:4px}
+nav,footer,.by,.actions,.caption,.rowhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav,footer{padding:0 0 17px;border-bottom:1px solid var(--rule);font-size:14px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav div,footer div{display:flex;gap:22px;flex-wrap:wrap}
+.logo{font:600 25px var(--serif);letter-spacing:-.045em;color:var(--ink);display:flex;align-items:center;gap:10px}
+header{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:5%;padding:48px 0}
+.tag,.by,.rowhead,output{font:12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;text-wrap:balance;line-height:1.06;margin:0}
+h1{font-size:clamp(68px,7.8vw,108px);letter-spacing:-.065em;margin:15px 0}
+h1 em{color:var(--red)}
+h2{font-size:clamp(34px,4vw,48px);letter-spacing:-.04em}
+h3{font-size:30px;letter-spacing:-.03em;margin:18px 0 6px}
+.lead{font:22px/1.35 var(--serif);max-width:460px;margin:20px 0}
+p{margin:.85em 0}
+.medium{color:var(--dim);max-width:56ch;font-size:15px}
+figure{margin:0;background:#2b2421;color:#fff6de;padding:clamp(20px,3vw,36px);border-radius:3px;box-shadow:inset 0 0 0 6px #2b2421,inset 0 0 0 7px #806950}
+figure h3{margin:6px 0 12px;font-size:30px}
+figure p{font-size:14px;color:#e8dfce;margin:0}
+.rowhead{margin:14px 0 5px;color:#e6d9c2;font-size:11px}
+.track{height:28px;position:relative;display:flex}
+.track i{flex:var(--v) 1 0;min-width:0;background:var(--c);text-align:center;color:#291e18;font:13px/28px var(--mono);box-shadow:inset 0 0 0 1px #2b2421}
+.track b{width:2px;box-shadow:0 0 0 1px #291e18;position:absolute;top:-3px;height:34px;background:white;transform:translateX(-50%)}
+input[type=range]{display:block;margin:14px 0 6px;width:100%;accent-color:#f8c477;cursor:pointer}
+.caption{font-size:13px;color:#f3d9a7}
+output{color:#fff6de}
+details{padding:16px 0;border-block:1px solid var(--rule);color:var(--dim);font-size:15px}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{max-width:86ch}
+code{font:14px/1.7 var(--mono);overflow-wrap:anywhere}
+#catalog,.notes{padding:44px 0 16px}
+.actions{margin:22px 0}
+button,input[type=search]{font:inherit;font-size:14px;color:var(--ink);border:1px solid #c9bca5;border-radius:4px;background:#fffbf380;padding:9px 12px;max-width:100%}
+button{cursor:pointer}
+button:hover{border-color:var(--red)}
+button[aria-pressed=true]{background:var(--red);color:white;border-color:var(--red)}
+#filters{display:flex;gap:5px;flex-wrap:wrap}
+input[type=search]{width:280px}
+#count{color:var(--dim);margin-right:auto;font:13px var(--mono)}
+.grid,.endnotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+article{display:flex;flex-direction:column;border-top:1px solid var(--rule);padding:20px 0 32px;scroll-margin:20px}
+article:target{border-color:var(--red);box-shadow:inset 0 2px var(--red)}
+.by{font-size:12px}
+.by a{text-decoration:none;font-weight:bold}
+.by span{color:var(--dim);text-transform:none;letter-spacing:0}
+.repo{font:13px/1.55 var(--mono);overflow-wrap:anywhere;align-self:flex-start}
+article p{margin:16px 0 0;font-size:15px;max-width:67ch}
+.tip{border-left:2px solid var(--rule);margin:14px 0 20px;padding-left:14px;color:var(--dim)}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.links a{font:12px/1.45 var(--mono);overflow-wrap:anywhere;background:#eee7d8;color:#504437;text-decoration:none;padding:4px 7px}
+.links .rev{background:#e9d8c9;color:var(--red)}
+.links a:hover{background:#e0cfb0}
+.supp{grid-column:1/-1;padding:24px 0 20px}
+.notes{border-top:1px solid var(--rule)}
+.endnotes h3{font-size:24px}
+.endnotes p{font-size:15px}
+.scope{font-size:14px;color:var(--dim);max-width:96ch}
+footer{margin:30px 0 0;border-top:1px solid var(--rule);border-bottom:0;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:880px){header,.grid,.endnotes{grid-template-columns:minmax(0,1fr)}header{gap:18px;padding:26px 0}input[type=search]{width:100%}nav div,footer div{gap:14px}.rowhead{font-size:10px}h1{font-size:clamp(53px,12vw,75px)}.by{font-size:11px}}
+@media print{body{background:white}main{width:100%}header,.grid,.endnotes{display:block}.actions,nav div,input[type=range],#empty{display:none!important}article,article[hidden],.supp[hidden]{display:block!important}article,figure,.endnotes div{break-inside:avoid}figure{max-width:490px;print-color-adjust:exact}.links a{font-size:10px}figure h3{padding-top:10px}article p{max-width:none;font-size:13px}}
+</style>
+</head>
+<body><main id="top">
+<nav aria-label="Atlas"><a class="logo" href="#top"><svg aria-hidden="true" width="26" height="32" viewBox="0 0 26 32"><path fill="#822f2d" d="M2 0h22v32L13 24 2 32z"/><path fill="none" stroke="#e6bf7c" d="M6 17h14M7 14V9m4 5V5m4 9V8m4 6v-3"/></svg>Progress Bard</a><div><a href="#catalog">Repositories</a><a href="#notes">Field notes</a><a href="#scope">Method</a></div></nav>
+<header><div>
+<div class="tag">Engineering notes &nbsp; / &nbsp; 20 Dec 2026</div>
+<h1>Source <em>Atlas</em></h1>
+<p class="lead">How do you fit nine Chinese characters into a two-second opening?</p>
+<p class="medium">We traced this question through 16 chapter overlay projects and three related tools. The first decision is what the width of a chapter should mean.</p>
+<p class="medium">Start with <a href="#r3">time mapping</a>, <a href="#r2">chapter evidence</a>, <a href="#r1">narrow-strip rendering</a> or <a href="#r4">the editor’s handoff</a>.</p></div>
+<figure aria-label="Synchronized comparison of three chapter layouts">
+<h3>One film, three clocks</h3>
+<p>Drag through the same 120-second film. Each block shows its measured width in pixels where space allows.</p>
+<div id="plots">
+<div class="rowhead"><span>By duration</span><span>Opening · 29 px</span></div>
+<div class="track" aria-label="29, 442, 1001, 221, 74 pixels"><i style="--v:29;--c:#ed947d" title="Chapter 1 · 29 px"></i><i style="--v:442;--c:#ecc17d" title="Chapter 2 · 442 px">442</i><i style="--v:1001;--c:#9fc5b2" title="Chapter 3 · 1001 px">1001</i><i style="--v:221;--c:#b4bfd5" title="Chapter 4 · 221 px">221</i><i style="--v:74;--c:#d1abc1" title="Chapter 5 · 74 px"></i><b></b></div>
+<div class="rowhead"><span>Equal widths</span><span>Opening · 353 px</span></div>
+<div class="track" aria-label="353, 353, 353, 353, 353 pixels"><i style="--v:353;--c:#ed947d" title="Chapter 1 · 353 px">353</i><i style="--v:353;--c:#ecc17d" title="Chapter 2 · 353 px">353</i><i style="--v:353;--c:#9fc5b2" title="Chapter 3 · 353 px">353</i><i style="--v:353;--c:#b4bfd5" title="Chapter 4 · 353 px">353</i><i style="--v:353;--c:#d1abc1" title="Chapter 5 · 353 px">353</i><b></b></div>
+<div class="rowhead"><span>By title width</span><span>Opening · 507 px</span></div>
+<div class="track" aria-label="507, 267, 315, 315, 363 pixels"><i style="--v:507;--c:#ed947d" title="Chapter 1 · 507 px">507</i><i style="--v:267;--c:#ecc17d" title="Chapter 2 · 267 px">267</i><i style="--v:315;--c:#9fc5b2" title="Chapter 3 · 315 px">315</i><i style="--v:315;--c:#b4bfd5" title="Chapter 4 · 315 px">315</i><i style="--v:363;--c:#d1abc1" title="Chapter 5 · 363 px">363</i><b></b></div>
+</div>
+<input id="time" aria-label="Time in seconds" type="range" min="0" max="120" step="0.1" value="2">
+<figcaption class="caption"><output for="time">2.0 s · 1.7%</output><span id="active">Chapter 2 · Equipment</span></figcaption>
+</figure></header>
+<details><summary>Why the opening gets 29, 353 or 507 pixels</summary>
+<p>The original test used a nine-character Traditional Chinese title meaning “Why run this experiment?” on a 1,920 × 1,080 frame. Chromium 138 and Noto CJK measured the original text. With 4% margins on each side, the track spans about 1,766 pixels. The marks above use rounded distances between boundaries before decorative gaps. Rounding can move a total by one pixel.</p>
+<p>Cuts occur at 0, 2, 32, 100 and 115 seconds. At the two-second cut, only 1.67% of the film has elapsed. The equal-width track has already crossed 20% of its length. The title-weighted track has crossed about 29%. Always take the elapsed percentage from the clock.</p>
+<p>The first and last labels need a fallback in the proportional layout. Even the two-character opening label is too wide. Keep the cut, use a number or tick, then show the full name above the active segment. Both other treatments accommodate all five original titles.</p>
+<p>For a chapter with time bounds <code>[start, end)</code> and screen bounds <code>[left, right]</code>, use <code>x = left + (t − start) / (end − start) × (right − left)</code>. Clamp the final instant to the right edge. For 30000/1001 fps, sample <code>frame × 1001 / 30000</code> seconds to avoid accumulating rounded milliseconds.</p>
+</details>
+<section id="catalog"><h2>Repository index</h2>
+<p class="medium">Each entry pairs an implementation detail with a design recommendation. The short hash opens the reviewed snapshot. Filenames open the corresponding source lines.</p>
+<div class="actions"><div id="filters" role="group" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Layout</button><button aria-pressed="false">Segmentation</button><button aria-pressed="false">Design</button><button aria-pressed="false">Workflow</button><button aria-pressed="false">Export</button></div><input type="search" id="query" placeholder="Search projects, codecs, licenses…" aria-label="Search sources"><span id="count" role="status">19 of 19</span></div>
+<div id="empty" hidden><p>No sources match this selection.</p><button id="clear">Clear filters</button></div>
+<div class="grid">
+<article id="r1" data-group="Export" data-rev="86156e84ee5526c98a85f55e02e9edb45645e6ba">
+<div class="by"><a href="#r1" aria-label="Link to weilaie/video-progress-bar">01 / Export</a><span>MIT</span></div>
+<h3>Render a strip, deliver a full frame</h3>
+<a class="repo" href="https://github.com/weilaie/video-progress-bar">weilaie/video-progress-bar ↗</a>
+<p>Canvas measures letter spacing and finds a truncation point by binary search. Node pipes PNGs to FFmpeg, which can pad the strip with transparent pixels for QuickTime Animation, ProRes or PNG output.</p>
+<p class="tip">Keep the transfer region small while preserving the editor’s full-frame origin. Leave room for shadows, moving markers and ascenders.</p>
+<div class="links"><a class="rev" href="https://github.com/weilaie/video-progress-bar/tree/86156e84ee5526c98a85f55e02e9edb45645e6ba">86156e84</a>
+<a href="https://github.com/weilaie/video-progress-bar/blob/86156e84ee5526c98a85f55e02e9edb45645e6ba/app/public/scene.js#L254-L296">scene.js · 254–296</a>
+<a href="https://github.com/weilaie/video-progress-bar/blob/86156e84ee5526c98a85f55e02e9edb45645e6ba/app/lib/jobs.js#L59-L111">jobs.js · 59–111</a>
+<a href="https://github.com/weilaie/video-progress-bar/blob/86156e84ee5526c98a85f55e02e9edb45645e6ba/LICENSE">LICENSE</a>
+</div></article>
+<article id="r2" data-group="Workflow" data-rev="97cfb840a07ff4ca60917d9c3cebf40a562db0ec">
+<div class="by"><a href="#r2" aria-label="Link to hututu-ai/progress-bar-studio">02 / Workflow</a><span>MIT</span></div>
+<h3>Check how every chapter starts</h3>
+<a class="repo" href="https://github.com/hututu-ai/progress-bar-studio">hututu-ai/progress-bar-studio ↗</a>
+<p>A four-frame walking character accompanies eight bar designs. The validators compare a video fingerprint, cue IDs, opening words and times. A second pass decodes ProRes alpha frame by frame.</p>
+<p class="tip">Keep the source evidence with each cut. A test requiring an opaque pixel in every frame can reject deliberately translucent artwork.</p>
+<div class="links"><a class="rev" href="https://github.com/hututu-ai/progress-bar-studio/tree/97cfb840a07ff4ca60917d9c3cebf40a562db0ec">97cfb840</a>
+<a href="https://github.com/hututu-ai/progress-bar-studio/blob/97cfb840a07ff4ca60917d9c3cebf40a562db0ec/skill/progress-bar-studio/scripts/validate_chapters.py#L75-L146">validate_chapters.py · 75–146</a>
+<a href="https://github.com/hututu-ai/progress-bar-studio/blob/97cfb840a07ff4ca60917d9c3cebf40a562db0ec/skill/progress-bar-studio/scripts/verify_alpha_portable.py#L10-L62">verify_alpha_portable.py · 10–62</a>
+<a href="https://github.com/hututu-ai/progress-bar-studio/blob/97cfb840a07ff4ca60917d9c3cebf40a562db0ec/skill/progress-bar-studio/scripts/font_validation.py#L39-L48">font_validation.py · 39–48</a>
+<a href="https://github.com/hututu-ai/progress-bar-studio/blob/97cfb840a07ff4ca60917d9c3cebf40a562db0ec/LICENSE">LICENSE</a>
+</div></article>
+<article id="r3" data-group="Layout" data-rev="1923654679d99058ffa2c72ed1ffdae6eeb18e5a">
+<div class="by"><a href="#r3" aria-label="Link to omri-il/chapter-bar-web">03 / Layout</a><span>No root license found</span></div>
+<h3>Give the playhead two coordinates</h3>
+<a class="repo" href="https://github.com/omri-il/chapter-bar-web">omri-il/chapter-bar-web ↗</a>
+<p>The engine stores time and screen bounds separately. It interpolates inside each segment, even with equal widths. A shared font size shrinks to fit the tightest label, then labels that still overflow disappear. MediaRecorder captures WebM in real time.</p>
+<p class="tip">Shorten the one stubborn title locally. Sample exported frames by index so a stuttering preview cannot change the timing.</p>
+<div class="links"><a class="rev" href="https://github.com/omri-il/chapter-bar-web/tree/1923654679d99058ffa2c72ed1ffdae6eeb18e5a">19236546</a>
+<a href="https://github.com/omri-il/chapter-bar-web/blob/1923654679d99058ffa2c72ed1ffdae6eeb18e5a/js/bar-engine.js#L112-L156">bar-engine.js · 112–156</a>
+<a href="https://github.com/omri-il/chapter-bar-web/blob/1923654679d99058ffa2c72ed1ffdae6eeb18e5a/js/bar-engine.js#L485-L505">bar-engine.js · 485–505</a>
+<a href="https://github.com/omri-il/chapter-bar-web/blob/1923654679d99058ffa2c72ed1ffdae6eeb18e5a/js/export-overlay.js">export-overlay.js</a>
+</div></article>
+<article id="r4" data-group="Workflow" data-rev="86ab2057300837523a8c2f9fcbee7135365ce6d3">
+<div class="by"><a href="#r4" aria-label="Link to lovstudio/video-chapter-skill">04 / Workflow</a><span>MIT</span></div>
+<h3>Hand a project to an editor</h3>
+<a class="repo" href="https://github.com/lovstudio/video-chapter-skill">lovstudio/video-chapter-skill ↗</a>
+<p>React and Python share one project file. Pillow prepares static layers and title cards. A grayscale FFmpeg mask reveals the fill. The package includes the overlay, project, plain-text chapters and a CSV.</p>
+<p class="tip">Check cuts on both sides of a gap. The mask moves across the entire track while the segment calculation subtracts gaps first.</p>
+<div class="links"><a class="rev" href="https://github.com/lovstudio/video-chapter-skill/tree/86ab2057300837523a8c2f9fcbee7135365ce6d3">86ab2057</a>
+<a href="https://github.com/lovstudio/video-chapter-skill/blob/86ab2057300837523a8c2f9fcbee7135365ce6d3/scripts/render_chapter_bar.py#L76-L120">render_chapter_bar.py · 76–120</a>
+<a href="https://github.com/lovstudio/video-chapter-skill/blob/86ab2057300837523a8c2f9fcbee7135365ce6d3/scripts/render_chapter_bar.py#L258-L316">render_chapter_bar.py · 258–316</a>
+<a href="https://github.com/lovstudio/video-chapter-skill/blob/86ab2057300837523a8c2f9fcbee7135365ce6d3/scripts/render_chapter_bar.py#L373-L414">render_chapter_bar.py · 373–414</a>
+<a href="https://github.com/lovstudio/video-chapter-skill/blob/86ab2057300837523a8c2f9fcbee7135365ce6d3/LICENSE">LICENSE</a>
+</div></article>
+<article id="r5" data-group="Segmentation" data-rev="501dc0a36e4bac75808f35c34d5db9750fb3a159">
+<div class="by"><a href="#r5" aria-label="Link to ApeCodeAI/vmarker">05 / Segmentation</a><span>Apache-2.0</span></div>
+<h3>Find the missing end of an interview</h3>
+<a class="repo" href="https://github.com/ApeCodeAI/vmarker">ApeCodeAI/vmarker ↗</a>
+<p>The project offers timed and model-assisted segmentation, gap repair, drawing and parallel composition. The reviewed model path cuts the timestamped transcript at 15,000 characters before sending it.</p>
+<p class="tip">Use overlapping windows and cue IDs. Merge repeated suggestions and confirm the final cue was inspected. Extending the last chapter to the end cannot restore missing context.</p>
+<div class="links"><a class="rev" href="https://github.com/ApeCodeAI/vmarker/tree/501dc0a36e4bac75808f35c34d5db9750fb3a159">501dc0a3</a>
+<a href="https://github.com/ApeCodeAI/vmarker/blob/501dc0a36e4bac75808f35c34d5db9750fb3a159/backend/src/vmarker/chapter_bar.py#L99-L147">chapter_bar.py · 99–147</a>
+<a href="https://github.com/ApeCodeAI/vmarker/blob/501dc0a36e4bac75808f35c34d5db9750fb3a159/backend/src/vmarker/chapter_bar.py#L222-L260">chapter_bar.py · 222–260</a>
+<a href="https://github.com/ApeCodeAI/vmarker/blob/501dc0a36e4bac75808f35c34d5db9750fb3a159/backend/src/vmarker/video_composer_parallel.py#L229-L287">video_composer_parallel.py · 229–287</a>
+<a href="https://github.com/ApeCodeAI/vmarker/blob/501dc0a36e4bac75808f35c34d5db9750fb3a159/LICENSE">LICENSE</a>
+</div></article>
+<article id="r6" data-group="Segmentation" data-rev="5e1be4d89ca74d059146a17b3bc4e719c94d341c">
+<div class="by"><a href="#r6" aria-label="Link to kekeradish/video-chapter-progressbar">06 / Segmentation</a><span>MIT</span></div>
+<h3>Keep a short name in reserve</h3>
+<a class="repo" href="https://github.com/kekeradish/video-chapter-progressbar">kekeradish/video-chapter-progressbar ↗</a>
+<p>The layout subtracts gaps before dividing the track by duration. Font measurements decide when to switch to a tag or number. Keyword cuts have an eight-second minimum separation. Sparse cues in a longer film trigger equal intervals.</p>
+<p class="tip">Preserve the full title for export. Label the source of each suggestion so editors can distinguish a keyword match from an evenly timed fallback. Published speed claims remain untested.</p>
+<div class="links"><a class="rev" href="https://github.com/kekeradish/video-chapter-progressbar/tree/5e1be4d89ca74d059146a17b3bc4e719c94d341c">5e1be4d8</a>
+<a href="https://github.com/kekeradish/video-chapter-progressbar/blob/5e1be4d89ca74d059146a17b3bc4e719c94d341c/scripts/geometry.py#L36-L80">geometry.py · 36–80</a>
+<a href="https://github.com/kekeradish/video-chapter-progressbar/blob/5e1be4d89ca74d059146a17b3bc4e719c94d341c/scripts/chapter_segmenter.py#L32-L89">chapter_segmenter.py · 32–89</a>
+<a href="https://github.com/kekeradish/video-chapter-progressbar/blob/5e1be4d89ca74d059146a17b3bc4e719c94d341c/scripts/encoder.py">encoder.py</a>
+<a href="https://github.com/kekeradish/video-chapter-progressbar/blob/5e1be4d89ca74d059146a17b3bc4e719c94d341c/LICENSE">LICENSE</a>
+</div></article>
+<article id="r7" data-group="Design" data-rev="7d5de1d7b6f536c28805fa430abbcd47ed86c943">
+<div class="by"><a href="#r7" aria-label="Link to cxhzzb/motionkit">07 / Design</a><span>MIT</span></div>
+<h3>Let each treatment describe its controls</h3>
+<a class="repo" href="https://github.com/cxhzzb/motionkit">cxhzzb/motionkit ↗</a>
+<p>The chapter object declares parameter names, types, bounds and defaults alongside a Canvas draw function. It reads time, dimensions and labels, then handles the entrance and exit.</p>
+<p class="tip">Use those declarations to build an editing panel. Keep time mapping and label fitting shared across designs so two treatments agree at a cut.</p>
+<div class="links"><a class="rev" href="https://github.com/cxhzzb/motionkit/tree/7d5de1d7b6f536c28805fa430abbcd47ed86c943">7d5de1d7</a>
+<a href="https://github.com/cxhzzb/motionkit/blob/7d5de1d7b6f536c28805fa430abbcd47ed86c943/templates/mark.js#L370-L469">mark.js · 370–469</a>
+<a href="https://github.com/cxhzzb/motionkit/blob/7d5de1d7b6f536c28805fa430abbcd47ed86c943/LICENSE">LICENSE</a>
+</div></article>
+<article id="r8" data-group="Export" data-rev="8464a605fa2b42bb5210aabce764c6b0827cf18b">
+<div class="by"><a href="#r8" aria-label="Link to liuliu-66-create/ll-video-progress">08 / Export</a><span>No root license found</span></div>
+<h3>Protect the edges of small type</h3>
+<a class="repo" href="https://github.com/liuliu-66-create/ll-video-progress">liuliu-66-create/ll-video-progress ↗</a>
+<p>One text treatment rasterizes a mask at four times the target resolution. The export script creates a QuickTime Animation reference, converts to ProRes 4444 and checks alpha at chapter starts, the midpoint and the final frame.</p>
+<p class="tip">Cache static glyph coverage once. Budget disk space for the intermediate file and review character artwork separately before reuse.</p>
+<div class="links"><a class="rev" href="https://github.com/liuliu-66-create/ll-video-progress/tree/8464a605fa2b42bb5210aabce764c6b0827cf18b">8464a605</a>
+<a href="https://github.com/liuliu-66-create/ll-video-progress/blob/8464a605fa2b42bb5210aabce764c6b0827cf18b/scripts/chapter_styles.py#L37-L63">chapter_styles.py · 37–63</a>
+<a href="https://github.com/liuliu-66-create/ll-video-progress/blob/8464a605fa2b42bb5210aabce764c6b0827cf18b/scripts/export_progress.py#L8-L66">export_progress.py · 8–66</a>
+</div></article>
+<article id="r9" data-group="Workflow" data-rev="1c422223b038d4ef4d8cd6fcc99f8b6426597ede">
+<div class="by"><a href="#r9" aria-label="Link to ChecheChat/video-progress-bar-skill">09 / Workflow</a><span>MIT</span></div>
+<h3>Catch an oversized label early</h3>
+<a class="repo" href="https://github.com/ChecheChat/video-progress-bar-skill">ChecheChat/video-progress-bar-skill ↗</a>
+<p>Node probes the footage, validates the order and bounds of the timeline and warns about long labels. It estimates 1 em per Han character and 0.58 em for others. It has separate paths for SVG, HTML and video.</p>
+<p class="tip">Use estimates for quick warnings. After the chosen font loads, measure mixed scripts, punctuation and emoji. Compare every output path against the same test material.</p>
+<div class="links"><a class="rev" href="https://github.com/ChecheChat/video-progress-bar-skill/tree/1c422223b038d4ef4d8cd6fcc99f8b6426597ede">1c422223</a>
+<a href="https://github.com/ChecheChat/video-progress-bar-skill/blob/1c422223b038d4ef4d8cd6fcc99f8b6426597ede/scripts/generate-progress-bar.js#L163-L196">generate-progress-bar.js · 163–196</a>
+<a href="https://github.com/ChecheChat/video-progress-bar-skill/blob/1c422223b038d4ef4d8cd6fcc99f8b6426597ede/scripts/generate-progress-bar.js#L389-L459">generate-progress-bar.js · 389–459</a>
+<a href="https://github.com/ChecheChat/video-progress-bar-skill/blob/1c422223b038d4ef4d8cd6fcc99f8b6426597ede/scripts/generate-progress-bar.js#L480-L528">generate-progress-bar.js · 480–528</a>
+<a href="https://github.com/ChecheChat/video-progress-bar-skill/blob/1c422223b038d4ef4d8cd6fcc99f8b6426597ede/LICENSE">LICENSE</a>
+</div></article>
+<article id="r10" data-group="Design" data-rev="a5f2fe3a543adbf0a25b1c7935272e3d91e21719">
+<div class="by"><a href="#r10" aria-label="Link to DrBanshan/chapter-progress-bar-plus">10 / Design</a><span>Apache-2.0</span></div>
+<h3>Expose chapter controls in Remotion</h3>
+<a class="repo" href="https://github.com/DrBanshan/chapter-progress-bar-plus">DrBanshan/chapter-progress-bar-plus ↗</a>
+<p>The schema exposes start, end and style properties. Frame number divided by frame rate gives playback time. Segment width equals its duration divided by the latest end time. Each interval excludes its end.</p>
+<p class="tip">Gaps and overlaps can make the widths miss 100%. Store ordered starts, derive each end from the next start and close the last chapter at the film duration.</p>
+<div class="links"><a class="rev" href="https://github.com/DrBanshan/chapter-progress-bar-plus/tree/a5f2fe3a543adbf0a25b1c7935272e3d91e21719">a5f2fe3a</a>
+<a href="https://github.com/DrBanshan/chapter-progress-bar-plus/blob/a5f2fe3a543adbf0a25b1c7935272e3d91e21719/src/schema.ts">schema.ts</a>
+<a href="https://github.com/DrBanshan/chapter-progress-bar-plus/blob/a5f2fe3a543adbf0a25b1c7935272e3d91e21719/src/ChapterProgressBar.tsx#L24-L97">ChapterProgressBar.tsx · 24–97</a>
+<a href="https://github.com/DrBanshan/chapter-progress-bar-plus/blob/a5f2fe3a543adbf0a25b1c7935272e3d91e21719/LICENSE">LICENSE</a>
+</div></article>
+<article id="r11" data-group="Export" data-rev="6f15f21c281ed07156ea3db955a374a0a2bdaf48">
+<div class="by"><a href="#r11" aria-label="Link to serenawangCU/chapter-progress-bar">11 / Export</a><span>No root license found</span></div>
+<h3>Trace a Mac export to its final codec</h3>
+<a class="repo" href="https://github.com/serenawangCU/chapter-progress-bar">serenawangCU/chapter-progress-bar ↗</a>
+<p>Version 3 describes a HyperFrames workflow. The script renders a MOV, runs avconvert and checks for alpha through AVFoundation. Earlier Remotion components remain in the source tree.</p>
+<p class="tip">Trace the command used by the selected release. Windows needs a different encoder. Also decode actual pixels to test what the alpha channel contains.</p>
+<div class="links"><a class="rev" href="https://github.com/serenawangCU/chapter-progress-bar/tree/6f15f21c281ed07156ea3db955a374a0a2bdaf48">6f15f21c</a>
+<a href="https://github.com/serenawangCU/chapter-progress-bar/blob/6f15f21c281ed07156ea3db955a374a0a2bdaf48/README.md">README.md</a>
+<a href="https://github.com/serenawangCU/chapter-progress-bar/blob/6f15f21c281ed07156ea3db955a374a0a2bdaf48/scripts/export_alpha_mov.sh">export_alpha_mov.sh</a>
+<a href="https://github.com/serenawangCU/chapter-progress-bar/blob/6f15f21c281ed07156ea3db955a374a0a2bdaf48/src/progress-bars/ChapterProgressBar.tsx#L53-L90">ChapterProgressBar.tsx · 53–90</a>
+</div></article>
+<article id="r12" data-group="Layout" data-rev="2a6d4e8fb080714e319e93e41914b32a880a7d2e">
+<div class="by"><a href="#r12" aria-label="Link to quexiaoqi/progress-bar-maker">12 / Layout</a><span>PolyForm Noncommercial 1.0.0</span></div>
+<h3>Size segments to their words</h3>
+<a class="repo" href="https://github.com/quexiaoqi/progress-bar-maker">quexiaoqi/progress-bar-maker ↗</a>
+<p>The maker offers equal widths or weights based on measured text plus padding. It stores end times, interpolates inside each segment and joins empty and filled images at the current position.</p>
+<p class="tip">This suits ranked lists and lessons. Show elapsed time separately because a long title can move the playhead a long way in seconds. Reviewed for design only.</p>
+<div class="links"><a class="rev" href="https://github.com/quexiaoqi/progress-bar-maker/tree/2a6d4e8fb080714e319e93e41914b32a880a7d2e">2a6d4e8f</a>
+<a href="https://github.com/quexiaoqi/progress-bar-maker/blob/2a6d4e8fb080714e319e93e41914b32a880a7d2e/make_bar.py#L46-L120">make_bar.py · 46–120</a>
+<a href="https://github.com/quexiaoqi/progress-bar-maker/blob/2a6d4e8fb080714e319e93e41914b32a880a7d2e/LICENSE.md">LICENSE.md</a>
+</div></article>
+<article id="r13" data-group="Design" data-rev="990c824b19ffb770b889f74ff23ff0f369a86d94">
+<div class="by"><a href="#r13" aria-label="Link to ReneRemsik/Claude-Video-Editing-Effects">13 / Design</a><span>MIT for code</span></div>
+<h3>Show one name on a phone</h3>
+<a class="repo" href="https://github.com/ReneRemsik/Claude-Video-Editing-Effects">ReneRemsik/Claude-Video-Editing-Effects ↗</a>
+<p>A row of equal tracks fills against the actual chapter times. A translucent label below shows the active number and title. A brief scale animation marks each change.</p>
+<p class="tip">One large label is easy to scan but removes the preview of later chapters. Test against the film’s captions before settling on placement.</p>
+<div class="links"><a class="rev" href="https://github.com/ReneRemsik/Claude-Video-Editing-Effects/tree/990c824b19ffb770b889f74ff23ff0f369a86d94">990c824b</a>
+<a href="https://github.com/ReneRemsik/Claude-Video-Editing-Effects/blob/990c824b19ffb770b889f74ff23ff0f369a86d94/scripts/fx.py#L1947-L1964">fx.py · 1947–1964</a>
+<a href="https://github.com/ReneRemsik/Claude-Video-Editing-Effects/blob/990c824b19ffb770b889f74ff23ff0f369a86d94/LICENSE">LICENSE</a>
+</div></article>
+<article id="r14" data-group="Segmentation" data-rev="51a1c7a29c4ee4af65c3b61e72f04c792d017d63">
+<div class="by"><a href="#r14" aria-label="Link to gokuscraper/vpbar">14 / Segmentation</a><span>README says MIT · No root license found</span></div>
+<h3>Trace the update interval</h3>
+<a class="repo" href="https://github.com/gokuscraper/vpbar">gokuscraper/vpbar ↗</a>
+<p>Speech recognition, subtitles and chapter parsing live in separate modules. The reviewed progress path estimates an update interval from duration, creates PNGs at successive widths and schedules them in FFmpeg. It can add a GIF marker.</p>
+<p class="tip">Wide time steps can make the fill jump. Use frame sampling for a slow, smooth move. This finding applies to the inspected path only.</p>
+<div class="links"><a class="rev" href="https://github.com/gokuscraper/vpbar/tree/51a1c7a29c4ee4af65c3b61e72f04c792d017d63">51a1c7a2</a>
+<a href="https://github.com/gokuscraper/vpbar/blob/51a1c7a29c4ee4af65c3b61e72f04c792d017d63/vpbar/progress.py#L11-L49">progress.py · 11–49</a>
+<a href="https://github.com/gokuscraper/vpbar/blob/51a1c7a29c4ee4af65c3b61e72f04c792d017d63/vpbar/ffmpeg.py#L32-L95">ffmpeg.py · 32–95</a>
+<a href="https://github.com/gokuscraper/vpbar/blob/51a1c7a29c4ee4af65c3b61e72f04c792d017d63/vpbar/chapters.py">chapters.py</a>
+</div></article>
+<article id="r15" data-group="Export" data-rev="922408df541fb4dea04785fd41339ed308e7be1e">
+<div class="by"><a href="#r15" aria-label="Link to muximxc/xhs-video-package-skill">15 / Export</a><span>MIT</span></div>
+<h3>Test that the fill moves</h3>
+<a class="repo" href="https://github.com/muximxc/xhs-video-package-skill">muximxc/xhs-video-package-skill ↗</a>
+<p>At 5%, 50% and 95% of the runtime, the script crops the upper strip and reduces it to one RGB pixel. The test expects brightness to fall at each sample.</p>
+<p class="tip">This works for one color direction and placement. Equal-brightness colors, a bottom bar or a tiny moving character need a position or mask comparison instead.</p>
+<div class="links"><a class="rev" href="https://github.com/muximxc/xhs-video-package-skill/tree/922408df541fb4dea04785fd41339ed308e7be1e">922408df</a>
+<a href="https://github.com/muximxc/xhs-video-package-skill/blob/922408df541fb4dea04785fd41339ed308e7be1e/skills/make-xhs-video-package/scripts/verify_progress_animation.py#L28-L70">verify_progress_animation.py · 28–70</a>
+<a href="https://github.com/muximxc/xhs-video-package-skill/blob/922408df541fb4dea04785fd41339ed308e7be1e/LICENSE">LICENSE</a>
+</div></article>
+<article id="r16" data-group="Layout" data-rev="c40cfdf5015a9c392c068753f5d429270a8ab222">
+<div class="by"><a href="#r16" aria-label="Link to ZhengMingpei/VideoProgressBarTool-Windows">16 / Layout</a><span>MIT</span></div>
+<h3>Leave the keyframes to the editor</h3>
+<a class="repo" href="https://github.com/ZhengMingpei/VideoProgressBarTool-Windows">ZhengMingpei/VideoProgressBarTool-Windows ↗</a>
+<p>An early Windows tool writes three separate PNGs for the text, foreground and background. The 2021 Bilibili example linked below references this workflow.</p>
+<p class="tip">Independent layers let an editor time the reveal by hand. A flattened still is convenient for review but limits the changes an editor can make.</p>
+<div class="links"><a class="rev" href="https://github.com/ZhengMingpei/VideoProgressBarTool-Windows/tree/c40cfdf5015a9c392c068753f5d429270a8ab222">c40cfdf5</a>
+<a href="https://github.com/ZhengMingpei/VideoProgressBarTool-Windows/blob/c40cfdf5015a9c392c068753f5d429270a8ab222/main.py#L108-L113">main.py · 108–113</a>
+<a href="https://github.com/ZhengMingpei/VideoProgressBarTool-Windows/blob/c40cfdf5015a9c392c068753f5d429270a8ab222/LICENSE">LICENSE</a>
+</div></article>
+<h3 id="supp" class="supp">Supplementary studies</h3>
+<article id="r17" data-group="Workflow" data-rev="167aed46b52fd712cbf8b5f1edfca0dec8846b57">
+<div class="by"><a href="#r17" aria-label="Link to Stareven233/vanilla-pbar">17 / Workflow</a><span>MIT</span></div>
+<h3>Move a boundary on the canvas</h3>
+<a class="repo" href="https://github.com/Stareven233/vanilla-pbar">Stareven233/vanilla-pbar ↗</a>
+<p>Dragging a divider edits its timestamp. Holding Shift rounds it to a second. A cached canvas carries the glow, and a separate export surface produces a transparent PNG.</p>
+<p class="tip">Make precision explicit at the pointer. Keep the original time until the editor requests snapping. A still export also gives designers a quick way to inspect edge quality.</p>
+<div class="links"><a class="rev" href="https://github.com/Stareven233/vanilla-pbar/tree/167aed46b52fd712cbf8b5f1edfca0dec8846b57">167aed46</a>
+<a href="https://github.com/Stareven233/vanilla-pbar/blob/167aed46b52fd712cbf8b5f1edfca0dec8846b57/script.js#L431-L481">script.js · 431–481</a>
+<a href="https://github.com/Stareven233/vanilla-pbar/blob/167aed46b52fd712cbf8b5f1edfca0dec8846b57/script.js#L671-L721">script.js · 671–721</a>
+<a href="https://github.com/Stareven233/vanilla-pbar/blob/167aed46b52fd712cbf8b5f1edfca0dec8846b57/script.js#L996-L1016">script.js · 996–1016</a>
+<a href="https://github.com/Stareven233/vanilla-pbar/blob/167aed46b52fd712cbf8b5f1edfca0dec8846b57/LICENSE">LICENSE</a>
+</div></article>
+<article id="r18" data-group="Layout" data-rev="3bb0679f550e5ae1f3802112223c83268ef04e5e">
+<div class="by"><a href="#r18" aria-label="Link to Vincentwei1021/anything2explainer">18 / Layout</a><span>PolyForm Noncommercial 1.0.0</span></div>
+<h3>Treat the title card as a cut</h3>
+<a class="repo" href="https://github.com/Vincentwei1021/anything2explainer">Vincentwei1021/anything2explainer ↗</a>
+<p>The progress bar switches when a chapter card appears, which can precede the first spoken word. Its label helper reserves 30 pixels, tries the full title then a hand-written short title, and omits text below 17 pixels.</p>
+<p class="tip">Compare the actual title card with the subtitle cue. Test the full, shortened and hidden states separately. These pixel limits belong to this particular design.</p>
+<div class="links"><a class="rev" href="https://github.com/Vincentwei1021/anything2explainer/tree/3bb0679f550e5ae1f3802112223c83268ef04e5e">3bb0679f</a>
+<a href="https://github.com/Vincentwei1021/anything2explainer/blob/3bb0679f550e5ae1f3802112223c83268ef04e5e/template/src/common/textfit.ts#L56-L66">textfit.ts · 56–66</a>
+<a href="https://github.com/Vincentwei1021/anything2explainer/blob/3bb0679f550e5ae1f3802112223c83268ef04e5e/template/src/common/ProgressBar.tsx#L20-L39">ProgressBar.tsx · 20–39</a>
+<a href="https://github.com/Vincentwei1021/anything2explainer/blob/3bb0679f550e5ae1f3802112223c83268ef04e5e/template/scripts/test_chapter_labels.mjs#L13-L30">test_chapter_labels.mjs · 13–30</a>
+<a href="https://github.com/Vincentwei1021/anything2explainer/blob/3bb0679f550e5ae1f3802112223c83268ef04e5e/LICENSE">LICENSE</a>
+</div></article>
+<article id="r19" data-group="Segmentation" data-rev="30337dd07c3ae399def2d685e3bff3c5c26518b8">
+<div class="by"><a href="#r19" aria-label="Link to Breakthrough/PySceneDetect">19 / Segmentation</a><span>BSD-3-Clause</span></div>
+<h3>Separate a camera cut from a topic change</h3>
+<a class="repo" href="https://github.com/Breakthrough/PySceneDetect">Breakthrough/PySceneDetect ↗</a>
+<p>The adaptive detector compares a frame’s visual change with neighboring frames. It checks a minimum score and shot length, then reports the center frame of the analysis window.</p>
+<p class="tip">Use these cuts to select representative frames or refine a nearby editorial boundary. A change of camera angle can happen in the middle of a sentence.</p>
+<div class="links"><a class="rev" href="https://github.com/Breakthrough/PySceneDetect/tree/30337dd07c3ae399def2d685e3bff3c5c26518b8">30337dd0</a>
+<a href="https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/scenedetect/detectors/adaptive_detector.py#L102-L146">adaptive_detector.py · 102–146</a>
+<a href="https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/LICENSE">LICENSE</a>
+</div></article>
+</div></section>
+<section id="notes" class="notes"><h2>Field notes</h2>
+<div class="endnotes">
+<div><h3>Keep the opening words</h3><p>Store cue IDs and source times. Ask a chapter planner for a title, short label, opening quotation and starting cue ID. Resolve the time from that ID, flag a missing quotation and check for overlapping cuts and omitted endings. A local subtitle heuristic can supply the first draft.</p></div>
+<div><h3>Watch the surrounding image</h3><p>A lecture can benefit from a complete outline. A travel essay might use station marks, a game review a moving character, and a vertical short one active title. Compare top and bottom against representative frames, captions and changes in light. Keep placement stable across cuts.</p></div>
+<div><h3>Measure the cost of a frame</h3><p>Cache the track and glyph masks. Redraw the fill, cursor and moving artwork. A 3,840 × 2,160 frame at 30 fps and four bytes per pixel moves about 949 MiB/s uncompressed. A 320-row strip moves about 141 MiB/s. These are data volumes. Actual render time also depends on drawing, transfer and encoding.</p></div>
+<div><h3>Inspect the delivered overlay</h3><p>Place it over black, white and real footage. Inspect the first and last frames, both sides of every cut and the narrowest chapter. Test short qtrle and ProRes 4444 files in the target editor. Import into Jianying, Premiere Pro and DaVinci Resolve remains unverified in this review.</p></div>
+</div></section>
+<section id="scope"><h2>Method &amp; scope</h2>
+<p class="scope">We searched English and Chinese sources for graphics that become part of a finished film. We excluded playback controls and viewing-history extensions. Two Bilibili references illustrate how Chinese editors describe the effect as a subtitle progress bar or a segmented timeline with chapter names. See the <a href="https://www.bilibili.com/video/BV1864y1h7mo/">finished example</a> and the <a href="https://www.bilibili.com/video/BV1Cj411R7PX/">Jianying desktop tutorial</a>. Neither establishes adoption or a change in viewer retention.</p>
+<p class="scope">The original review examined 16 GitHub snapshots. We checked the linked files and added three related studies on direct editing, typography and shot detection. This is a source review. We did not run or benchmark the third-party projects. The layout measurements come from the original Progress Bard prototype. License notes describe the cited revision only. Dependencies, models, fonts and illustrations may have separate terms.</p>
+<p class="scope">Search, filters and the timeline comparison work offline. External references require a connection.</p></section>
+<footer><div><a href="https://developer.apple.com/documentation/quicktime-file-format">QuickTime file format</a><a href="https://wiki.multimedia.cx/index.php/Apple_QuickTime_RLE">QuickTime RLE</a><a href="https://ffmpeg.org/ffmpeg-codecs.html">FFmpeg codecs</a></div><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const time=byId('time'),tracks=[...document.querySelectorAll('.track')];
+const bounds=[0,2,32,100,115,120],titles=['Why run this experiment?','Equipment','First measurement','Repeat the control','Conclusion and next steps'];
+function seek(){
+ const t=Number(time.value);
+ const k=Math.max(0,Math.min(4,bounds.findLastIndex(v=>v<=t)));
+ const fraction=(t-bounds[k])/(bounds[k+1]-bounds[k]);
+ for(const row of tracks){
+  const cell=row.querySelectorAll('i')[k].getBoundingClientRect(), track=row.getBoundingClientRect();
+  row.querySelector('b').style.left=(cell.left-track.left+cell.width*fraction)+'px';
+ }
+ document.querySelector('output').textContent=t.toFixed(1)+' s · '+(t/1.2).toFixed(1)+'%';
+ byId('active').textContent='Chapter '+(k+1)+' · '+titles[k];
+}
+time.oninput=seek;
+window.addEventListener('resize',seek);
+seek();
+const filterButtons=[...document.querySelectorAll('#filters button')],query=byId('query'),cards=[...document.querySelectorAll('article')];
+let group='All';
+function update(){
+ let total=0;
+ const terms=query.value.trim().toLowerCase().split(/\s+/);
+ filterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
+ cards.forEach(c=>{
+  const words=c.textContent.toLowerCase()+' '+c.dataset.rev;
+  c.hidden=!(group==='All'||group===c.dataset.group)||!terms.every(s=>words.includes(s));
+  if(!c.hidden)total++;
+ });
+ byId('count').textContent=total+' of '+cards.length;
+ byId('empty').hidden=total>0;
+ byId('supp').hidden=cards.slice(16).every(c=>c.hidden);
+}
+function reset(){group='All';query.value='';update()}
+filterButtons.forEach(b=>b.onclick=()=>{group=b.textContent;update()});
+query.oninput=update;
+byId('clear').onclick=()=>{reset();query.focus()};
+document.querySelectorAll('a[href^="#r"]').forEach(a=>a.addEventListener('click',()=>{if(byId(a.hash.slice(1)).hidden)reset()}));
+window.addEventListener('hashchange',()=>{const el=byId(location.hash.slice(1));if(el&&el.hidden&&el.matches('article')){reset();el.scrollIntoView()}});
+update();
+</script>
+</body></html>
+

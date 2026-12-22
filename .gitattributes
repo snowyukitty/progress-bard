@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.mp4 binary
+*.mov binary
+*.png binary
+# Prepared jobs are hashed byte for byte: never convert their line endings
+trials/**/job/** -text
