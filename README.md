@@ -26,9 +26,11 @@ Choose three things when you make one:
 
 ![The rider family](docs/media/title-strip-0.9-riders.png)
 
-Every combination keeps the **progress contract**, measured on rendered frames rather than trusted:
-a whole-film track, the played part at t/d, chapter boundaries at their true places, the new chapter
-shown within two frames of the cut, and a bar at least 2 px thick on a 390 px wide phone.
+Every design is checked against the **progress contract**, measured on rendered frames rather than
+trusted: a whole-film track, the played part at t/d, chapter boundaries at their true places, the new
+chapter shown within two frames of the cut, and a bar at least 2 px thick on a 390 px wide phone. The
+gallery's default set (241 combinations: the picks, every skin with every palette, every rider on the
+classic strip) passes; check your own take with `commission/contract.py` (below).
 
 ### Try it
 
@@ -41,7 +43,7 @@ font file with the glyphs you need wherever it says `FONT`, for example
 python -m pip install "Pillow>=10.1" numpy regex
 
 # The gallery: one player, every skin, colour and rider on three synthetic films
-python scripts/strip_gallery.py --font FONT -o out/gallery
+python scripts/strip_gallery.py --font FONT -o out/gallery   # add --contract to measure the default set
 # open out/gallery/index.html
 
 # Make a strip for a film and watch it over the footage
@@ -109,6 +111,12 @@ python tests/desk_parity.py --font FONT     # needs Playwright and Chromium (set
 All of these pass on Windows 11 with Python 3.12, except one known issue: `desk_parity.py`, which
 compares the browser renderer with the Python one, measures an alpha overlap of 0.866 for the narrow
 strip without names at two moments, under its 0.9 threshold. The cause is not yet found. [CHANGELOG.md](CHANGELOG.md) summarises each version.
+
+## Contributing
+
+Issues and pull requests are welcome. In a report, give your OS, Python and FFmpeg versions and the
+exact command; reproduce with the synthetic films in `examples/films/` or a film you may share, never
+private footage. In a pull request, say which of the tests above you ran.
 
 ## Status
 
