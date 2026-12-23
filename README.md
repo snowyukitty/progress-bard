@@ -16,7 +16,7 @@ python make.py my-film.mp4 chapters.txt --skin paper       # the film with its b
 …). Out come `with-bar.mp4`, the film with its bar and its own sound (the picture is re-encoded with
 H.264 at high quality; keep your original), `overlay.mov`, the bar alone as QuickTime Animation with an
 alpha channel, to lay over your edit in an editor that reads it, `preview.png`, one frame to check the
-look (`preview-closeup.png` enlarges its bar), and a receipt of what was checked. A title too long for its segment shows a shorter word; choose
+look (`preview-closeup.png` draws its bar again at a larger size), and a receipt of what was checked. A title too long for its segment shows a shorter word; choose
 the word yourself with `1:05 The kitchen at dawn | Kitchen`. Before rendering, `make.py` lists every
 chapter that will not show its full title.
 

@@ -220,19 +220,26 @@ def preview_time(project):
     return mid
 
 
-def closeup(preview, target, fraction, place):
-    """The bar around the playhead in the preview frame, enlarged by whole pixels (nearest neighbour,
-    nothing redrawn or smoothed): what a viewer's eye sees at the edge, at a readable size."""
+def closeup(out, at, place, font, face):
+    """The bar around the playhead in the preview frame, drawn again by the same renderer at a larger
+    size over the frame enlarged by whole pixels: the design itself at a readable size, not an upscale
+    of a few video pixels."""
     from PIL import Image
-    with Image.open(preview) as im:
-        w, h = im.size
-        band = max(12, round(w * 0.06))
-        span = max(band * 4, round(w * 0.34))
-        x0 = min(max(0, round(fraction * w) - span // 2), w - span)
-        box = (x0, 0, x0 + span, band) if place == "top" else (x0, h - band, x0 + span, h)
-        part = im.convert("RGB").crop(box)
-    k = max(2, -(-1200 // span))
-    part.resize((part.width * k, part.height * k), Image.NEAREST).save(target)
+    sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "commission")]
+    from score import Score
+    project = json.loads((out / "job" / "project.json").read_text(encoding="utf-8"))
+    scene = json.loads((out / "scene.json").read_text(encoding="utf-8"))
+    with Image.open(out / "frame-clean.png") as clean:   # the film's own frame at the preview time
+        w, h = clean.size
+        k = max(1, min(4, -(-2400 // w)))
+        big = clean.convert("RGBA").resize((w * k, h * k), Image.NEAREST)
+    big.alpha_composite(Score(project, scene, str(font), face).frame(at, w * k, h * k)[0])
+    W, H = big.size
+    band = round(W * 0.06)
+    span = round(W * 0.45)
+    x0 = min(max(0, round(at / float(project["duration"]) * W) - span // 2), W - span)
+    box = (x0, 0, x0 + span, band) if place == "top" else (x0, H - band, x0 + span, H)
+    big.crop(box).convert("RGB").save(out / "preview-closeup.png")
 
 
 def free_folder(out):
@@ -365,7 +372,10 @@ def main(argv=None):
             at = preview_time(project)
             step("saving a preview frame", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", out / "with-bar.mp4",
                                             "-frames:v", "1", out / "preview.png"], log)
-            closeup(out / "preview.png", out / "preview-closeup.png", at / float(project["duration"]), a.place)
+            step("taking the same frame without the bar", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", film,
+                                                           "-frames:v", "1", out / "frame-clean.png"], log)
+            closeup(out, at, a.place, font, a.face)
+            (out / "frame-clean.png").unlink()
 
     receipt = json.loads((out / "delivery" / "receipt.json").read_text(encoding="utf-8"))
     checks = receipt["frame_checks"]
@@ -377,7 +387,7 @@ def main(argv=None):
     if not a.no_film:
         print(f"  {out / 'with-bar.mp4'}   the film with its bar")
         print(f"  {out / 'preview.png'}   one frame of it, to check the look or share")
-        print(f"  {out / 'preview-closeup.png'}   the bar in that frame, enlarged")
+        print(f"  {out / 'preview-closeup.png'}   the bar in that frame, drawn large")
     print(f"  {out / 'overlay.mov'}   the bar alone, with alpha, for an editor")
     print(f"  {out / 'receipt.md'}   what was checked")
     print(f"Change the look: python commission/bard.py desk {out / 'job'} {out / 'scene.json'} -o {out / 'desk.html'}"

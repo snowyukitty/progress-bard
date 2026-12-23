@@ -13,7 +13,7 @@ what each one added.
 - **Chapter names that fit**: `0:29 Scoring the crust | Scoring` gives a chapter a word of your own for
   the bar; without one, a title too long for its segment falls back to its first real word instead of
   a blank segment. Before the long render, `make.py` lists every chapter that will not show its title.
-- **`preview-closeup.png`**: the bar in the preview frame around the playhead, enlarged by whole pixels.
+- **`preview-closeup.png`**: the bar around the playhead in the preview frame, drawn again by the same renderer at up to four times the size, crisp enough to read and share.
 - **`make.py --looks`**: every skin on a frame of your own film, in the palette and rider you chose,
   in about half a minute, before you commit to a full render.
 - **A `paper` skin**: each chapter a scissor-cut slip laid over the last with a soft shadow; the current
