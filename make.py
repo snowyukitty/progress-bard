@@ -235,10 +235,11 @@ def frame_at(film, t):
     return Image.open(io.BytesIO(png)).convert("RGB")
 
 
-def preview_time(project, film=None):
-    """The moment to show: the middle of a chapter in the body of the film (a fifth to 85% through, so
-    the bar is well under way) whose picture is the most colourful and detailed. Without the film, the
-    middle of the chapter that holds the film's midpoint."""
+def preview_time(project, film=None, moments=None):
+    """The moment to show: in a chapter in the body of the film (a fifth to 85% through, so the bar is
+    well under way), the one whose picture is the most colourful and detailed. With `moments`, only
+    those clear of each chapter's name are considered. Without the film, the middle of the chapter that
+    holds the film's midpoint."""
     if film is None:
         return middle_time(project)
     import numpy as np
@@ -246,6 +247,9 @@ def preview_time(project, film=None):
     duration = float(project["duration"])
     starts = [float(c["start"]) for c in project["chapters"]] + [duration]
     candidates = [(a + b) / 2 for a, b in zip(starts, starts[1:]) if 0.2 * duration <= (a + b) / 2 <= 0.85 * duration]
+    if moments:   # the moments clear of the chapter names, in the same chapters
+        keep = [k for k, (a, b) in enumerate(zip(starts, starts[1:])) if 0.2 * duration <= (a + b) / 2 <= 0.85 * duration]
+        candidates = [t for k in keep for t in moments[k]] or candidates
     best, best_score = middle_time(project), -1.0
     for t in candidates:
         try:
@@ -261,22 +265,32 @@ def preview_time(project, film=None):
     return best
 
 
-def clear_of_title(project_file, skin, width, font, at):
-    """Move the moment within its chapter until the playhead clears the chapter's centred name, so a
-    preview shows the played and unplayed parts beside the name instead of a line through it."""
+def clear_moments(project_file, skin, width, font):
+    """For each chapter, the two moments at which the playhead stands just clear of its centred name,
+    one on each side, so a preview shows the played and unplayed parts beside the name, not a line
+    through it."""
     sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "commission")]
     import bar_labels
     from strip_parts import skins
     project = json.loads(Path(project_file).read_text(encoding="utf-8"))
     duration = float(project["duration"])
     starts = [float(c["start"]) for c in project["chapters"]] + [duration]
-    k = max(i for i, s in enumerate(starts[:-1]) if s <= at)
-    a, b = starts[k], starts[k + 1]
-    row = bar_labels.audit(project_file, "blocks", skins.DEFAULT_TALL.get(skin, 16), width, font)[k]
-    segment = (b - a) / duration * width
-    text = len(row["text"]) * row["room"] / row["chars"] if row["chars"] and row["text"] else 0
-    f = min(0.92, max(0.7, 0.5 + text / segment / 2 + 0.05)) if segment else 0.5
-    return a + f * (b - a)
+    rows = bar_labels.audit(project_file, "blocks", skins.DEFAULT_TALL.get(skin, 16), width, font)
+    moments = []
+    for (a, b), row in zip(zip(starts, starts[1:]), rows):
+        segment = (b - a) / duration * width
+        text = len(row["text"]) * row["room"] / row["chars"] if row["chars"] and row["text"] else 0
+        off = min(0.42, max(0.2, text / segment / 2 + 0.05)) if segment else 0.2
+        moments.append((a + (0.5 - off) * (b - a), a + (0.5 + off) * (b - a)))
+    return moments
+
+
+def clear_of_title(project_file, skin, width, font, at):
+    """The later clear moment of the chapter that holds `at`."""
+    project = json.loads(Path(project_file).read_text(encoding="utf-8"))
+    starts = [float(c["start"]) for c in project["chapters"]]
+    k = max(i for i, s in enumerate(starts) if s <= at)
+    return clear_moments(project_file, skin, width, font)[k][1]
 
 
 def bar_window(project, at, width):
@@ -337,7 +351,7 @@ def looks(film, out, project, font, a, width, height):
     from PIL import Image, ImageDraw, ImageFont
     sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "commission")]
     from score import Score
-    at = clear_of_title(out / "project.json", a.skin, width, font, preview_time(project, film))
+    at = preview_time(project, film, clear_moments(out / "project.json", a.skin, width, font))
     with open(out / "make.log", "w", encoding="utf-8") as log:
         step("sampling the film", [PY, "commission/bard.py", "prepare", film, out / "project.json", "-o", out / "job"], log)
         frame_png = out / "frame.png"
@@ -466,7 +480,7 @@ def main(argv=None):
                                                    "-shortest", "-movflags", "+faststart", out / "with-bar.mp4"], log)
             else:
                 shutil.copyfile(proof, out / "with-bar.mp4")
-            at = clear_of_title(out / "project.json", a.skin, width, font, preview_time(project, film))
+            at = preview_time(project, film, clear_moments(out / "project.json", a.skin, width, font))
             step("saving a preview frame", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", out / "with-bar.mp4",
                                             "-frames:v", "1", out / "preview.png"], log)
             closeup(out, film, at, a.place, font, a.face)
