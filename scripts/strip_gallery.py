@@ -261,26 +261,26 @@ PAGE = r"""<!DOCTYPE html>
   h2 { font-size: 18px; margin: 44px 0 4px; font-weight: 650; }
   .lede, .sub { color: var(--mute); margin: 0; max-width: 760px; }
   .sub { margin-bottom: 14px; }
-  .stage { background: #000; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; }
+  .stage { background: #000; overflow: hidden; display: flex; justify-content: center; }
   .stage canvas { display: block; max-width: 100%; }
   .loupe-cap { color: var(--mute); font-size: 12px; margin: 12px 0 4px; }
-  canvas.band { display: block; width: 100%; border-radius: 4px; background: #000; }
+  canvas.band { display: block; width: 100%; background: #000; }
   .transport { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; }
-  .transport button { width: 38px; height: 34px; border-radius: 6px; border: 1px solid var(--line);
+  .transport button { width: 38px; height: 34px; border: 1px solid var(--line);
                       background: var(--panel); color: var(--ink); font-size: 15px; cursor: pointer; }
   .transport input[type=range] { flex: 1; accent-color: var(--ink); }
   .transport .time { font-variant-numeric: tabular-nums; color: var(--mute); font-size: 13px; min-width: 96px; text-align: right; }
-  .transport select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px; }
+  .transport select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: 5px; }
   .now { color: var(--mute); font-size: 13px; min-height: 20px; }
   .pickers { display: grid; grid-template-columns: 92px 1fr; gap: 10px 14px; margin-top: 18px; align-items: start; }
   .pickers .k { color: var(--mute); font-size: 13px; padding-top: 6px; }
   .opts { display: flex; flex-wrap: wrap; gap: 6px; }
-  .opts button { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+  .opts button { background: var(--panel); color: var(--ink); border: 1px solid var(--line);
                  padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
   .opts button:hover { border-color: #55565e; }
   .opts button[aria-pressed=true] { background: var(--ink); color: #141518; border-color: var(--ink); }
   .sw { display: inline-flex; } .sw i { width: 7px; height: 12px; display: inline-block; }
-  .about { margin-top: 16px; padding: 12px 14px; background: var(--panel); border-radius: 8px; font-size: 13px; color: var(--mute); }
+  .about { margin-top: 16px; padding: 12px 14px; background: var(--panel); font-size: 13px; color: var(--mute); }
   .about b { color: var(--ink); font-weight: 600; }
   .badge { display: inline-block; margin-top: 6px; font-size: 12px; }
   .pass { color: var(--ok); } .fail { color: var(--bad); }
@@ -290,8 +290,8 @@ PAGE = r"""<!DOCTYPE html>
   .row .lab { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
   .row .lab span:last-child { color: var(--mute); }
   .row.current .lab span:first-child::before { content: "● "; }
-  .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 16px; }
-  .pick { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+  .pick { background: var(--panel); border: 1px solid var(--line); padding: 10px; cursor: pointer; text-align: left; color: inherit; font: inherit; }
   .pick:hover { border-color: #55565e; }
   .pick .t { font-weight: 600; font-size: 13px; margin-top: 8px; }
   .pick .w { color: var(--mute); font-size: 13px; }
