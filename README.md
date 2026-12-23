@@ -47,8 +47,8 @@ and names each shortened chapter with the line to write instead.
 | `--names` | `auto` | `inside` (names in the bar), `none` (a narrow strip without text), `auto` decides from the room each chapter has |
 | `-o` | `out/FILM` | any new folder; `make.py` never writes into a folder that holds results |
 
-Rendering takes real time: it grows with the film's length and resolution, and a 1080p film takes a
-few times its own length on a laptop.
+Rendering is not instant: the time grows with the film's length and resolution, and a 1080p film takes
+about two to a few times its own length on a laptop.
 
 **On a phone held upright** the bar, its colours and the playhead stay visible, but the chapter names
 become too small to read; they are for larger screens and full-screen viewing. If your audience
@@ -85,9 +85,20 @@ Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprob
 ffmpeg.org or your package manager (`winget install Gyan.FFmpeg`, `brew install ffmpeg`, `sudo apt install ffmpeg`).
 
 ```sh
-git clone https://github.com/snowyukitty/progress-bard && cd progress-bard
-# macOS and Linux: work in a virtual environment (many system Pythons refuse a global pip install)
+git clone https://github.com/snowyukitty/progress-bard
+cd progress-bard
+```
+
+On macOS and Linux only, work in a virtual environment first (many system Pythons refuse a global
+`pip install`):
+
+```sh
 python3 -m venv .venv && source .venv/bin/activate
+```
+
+Then, on any system:
+
+```sh
 python -m pip install "Pillow>=10.1" numpy regex
 
 # On the bundled 46-second example film: first every look, then the film with its bar
@@ -95,8 +106,8 @@ python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof
 python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt --skin paper --palette kiln
 ```
 
-The first command writes `out/overnight-proof-looks/looks.png`, the second `out/overnight-proof/with-bar.mp4`
-and the rest. Run one again and its results go to a new folder (`out/overnight-proof-2`, …) unless you
+The first command writes `out/overnight-proof-looks/looks-closeup.png` and `looks.png`, the second
+`out/overnight-proof/with-bar.mp4` and the rest. Run one again and its results go to a new folder (`out/overnight-proof-2`, …) unless you
 name one with `-o`. For your own film, put your film and its timestamp list in place of the example's.
 
 `make.py` finds a font that can write your chapter titles (Latin, Chinese, Japanese or Korean) and
