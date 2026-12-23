@@ -47,7 +47,7 @@ FILMS = {
     "low-tide-survey": {"title": "Low Tide Survey", "rider": "boat", "about": "a coast at low tide, upright"},
     "night-market": {"title": "Night Market", "rider": "lantern", "about": "forty chapters of a night market"},
 }
-SKINS = ["classic", "tape", "sprocket", "ink", "pixel", "tabs"]
+SKINS = ["classic", "tape", "sprocket", "ink", "pixel", "tabs", "paper"]
 SKIN_NOTES = {
     "classic": "Title Strip 0.8.1: flat chapter blocks, names inside.",
     "tape": "Washi tape strips with stitched seams and a sewing-pin playhead.",
@@ -55,9 +55,12 @@ SKIN_NOTES = {
     "ink": "Watercolour wash with a hand-ruled edge and an ink nib.",
     "pixel": "An 8-bit strip: stepped corners and bevelled played cells.",
     "tabs": "Index tabs; the current chapter's tab steps out toward the picture.",
+    "paper": "Cut paper: scissor-cut slips laid one over the next, each with a soft shadow.",
 }
 PICKS = [
     # film, skin, palette, rider, names ("auto" = what the film's labels allow, or "none"), why
+    ("overnight-proof", "paper", "kiln", "loaf", "auto", "Cut paper in kiln colours, and a loaf that springs at every cut."),
+    ("night-market", "paper", "transit", "tram", "none", "Forty paper slips like confetti, a tram riding the cuts."),
     ("overnight-proof", "tape", "kiln", "loaf", "auto", "Warm washi tape and a loaf that springs at every cut."),
     ("low-tide-survey", "pixel", "pastel", "crab", "auto", "The crab walks on a strip drawn in its own pixels."),
     ("night-market", "sprocket", "neon", "lantern", "none", "Forty chapters on lit film stock, a lantern swinging."),

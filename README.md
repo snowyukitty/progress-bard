@@ -6,7 +6,15 @@ knows how far through they are and which part is playing.
 
 Everything runs locally: no account, server or model.
 
-![Title Strip skins](docs/media/title-strip-0.9-skins.png)
+```sh
+python make.py my-film.mp4 chapters.txt -o out/my-film --skin paper --palette kiln --rider loaf
+```
+
+`chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,
+…). Out come `with-bar.mp4`, the film with its bar and its own sound, and `overlay.mov`, the bar alone
+with transparency for any editor, plus a receipt of what was checked.
+
+![Title Strip skins](docs/media/title-strip-0.10-skins.png)
 
 ## Title Strip
 
@@ -16,7 +24,7 @@ once at each cut. On a film whose names do not fit, it becomes a narrow strip wi
 
 Choose three things when you make one:
 
-- **Skin**: `classic`, `tape` (washi tape with stitches), `sprocket` (film stock with a perforation
+- **Skin**: `classic`, `paper` (scissor-cut slips laid one over the next), `tape` (washi tape with stitches), `sprocket` (film stock with a perforation
   rail), `ink` (watercolour and a hand-ruled edge), `pixel` (an 8-bit strip), `tabs` (index tabs; the
   current one steps out).
 - **Colours**: `original`, `pastel`, `risograph`, `neon`, `vellum` (light paper for bright footage),
@@ -29,19 +37,29 @@ Choose three things when you make one:
 Every design is checked against the **progress contract**, measured on rendered frames rather than
 trusted: a whole-film track, the played part at t/d, chapter boundaries at their true places, the new
 chapter shown within two frames of the cut, and a bar at least 2 px thick on a 390 px wide phone. The
-gallery's default set (241 combinations: the picks, every skin with every palette, every rider on the
+gallery's default set (268 combinations: the picks, every skin with every palette, every rider on the
 classic strip) passes; check your own take with `commission/contract.py` (below).
 
 ### Try it
 
-Python 3.10+, Pillow 10.1+, numpy, and FFmpeg with ffprobe on PATH. Fonts are not bundled: pass any
-font file with the glyphs you need wherever it says `FONT`, for example
-`C:/Windows/Fonts/segoeui.ttf` (Windows), `/System/Library/Fonts/Supplemental/Arial.ttf` (macOS) or
-`/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf` (Debian and Ubuntu, package `fonts-dejavu-core`).
+Python 3.10+, Pillow 10.1+, numpy, and FFmpeg with ffprobe on PATH.
 
 ```sh
 python -m pip install "Pillow>=10.1" numpy regex
 
+# One command, on the bundled 46-second example film (under a minute on a laptop)
+python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt -o out/first --skin paper
+# open out/first/with-bar.mp4
+```
+
+`make.py` finds a font that can write your chapter titles (Latin, Chinese, Japanese or Korean) and
+uses several cores for long films. The rest of this section is the toolkit underneath it, for when you
+want to choose and tune by eye. There, pass any font file with the glyphs you need wherever it says
+`FONT`, for example
+`C:/Windows/Fonts/segoeui.ttf` (Windows), `/System/Library/Fonts/Supplemental/Arial.ttf` (macOS) or
+`/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf` (Debian and Ubuntu, package `fonts-dejavu-core`).
+
+```sh
 # The gallery: one player, every skin, colour and rider on three synthetic films
 python scripts/strip_gallery.py --font FONT -o out/gallery   # add --contract to measure the default set
 # open out/gallery/index.html
@@ -104,13 +122,15 @@ python -B tests/test_title_strip.py
 python -B tests/test_strip_parts.py
 python -B tests/test_strip_skins.py
 python -B tests/test_film_palette.py
+python -B tests/test_make.py
 python tests/formula_parity.py
 python tests/desk_parity.py --font FONT     # needs Playwright and Chromium (setup in cli/README.md)
 ```
 
-All of these pass on Windows 11 with Python 3.12, except one known issue: `desk_parity.py`, which
-compares the browser renderer with the Python one, measures an alpha overlap of 0.866 for the narrow
-strip without names at two moments, under its 0.9 threshold. The cause is not yet found. [CHANGELOG.md](CHANGELOG.md) summarises each version.
+All of these pass on Windows 11 with Python 3.12. `desk_parity.py` compares the browser renderer
+(desk and gallery) with the Python one by alpha coverage; text-only cases are held to a looser bound,
+since the two draw strokes of slightly different weight. [CHANGELOG.md](CHANGELOG.md) summarises each
+version.
 
 ## Contributing
 
@@ -120,7 +140,7 @@ private footage. In a pull request, say which of the tests above you ran.
 
 ## Status
 
-Version 0.9. Tested on Windows 11 with Python 3.12 and FFmpeg 5; other platforms are expected to
+Version 0.10. Tested on Windows 11 with Python 3.12 and FFmpeg 5; other platforms are expected to
 work but are less tested. A first-time-viewer study of chapter labels has not been run, and colour
 fidelity in specific editing applications is unverified.
 

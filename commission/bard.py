@@ -19,7 +19,7 @@ import tempfile
 import time
 from fractions import Fraction
 from PIL import Image, ImageDraw, ImageFont, ImageOps, __version__ as PIL_VERSION
-from score import Score, check_project, num, require
+from score import Score, check_project, num, require, start_worker, worker_frame
 
 HERE = Path(__file__).resolve().parent
 VERSION = "0.3.0"
@@ -204,8 +204,11 @@ def prepare(a, out):
     (out/"frames").mkdir()
     plan = sample_plan(project, fps, num(a.samples,5,BUDGET,"samples"))
     sheet = []
-    for j, row in enumerate(plan):
-        img, at = sample(a.video,row["time"],1/fps)
+    # Each sample is its own FFmpeg seek; run them side by side, keep the plan's order.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as threads:
+        grabbed = list(threads.map(lambda row: sample(a.video, row["time"], 1/fps), plan))
+    for j, (row, (img, at)) in enumerate(zip(plan, grabbed)):
         frame = out/"frames"/f"{j:03d}.png"
         img.save(frame)
         row.update(file=frame.relative_to(out).as_posix(), sha256=digest(frame), seek=at)
@@ -277,19 +280,68 @@ def review(a, out, manifest, score):
         "samples":report,"warnings":sorted({w for x in report for w in x["warnings"]})})
 
 
-def render(a,out,manifest,score):
+def frame_stream(score, times, width, height, workers=None):
+    """RGBA bytes of each requested frame, in order. Long renders use several cores: each worker
+    builds its own Score from the same project, scene and font, so the bytes are the ones a single
+    process would draw. At most three frames per worker wait in memory. If worker processes cannot
+    start (some embedded or frozen interpreters), the rest is drawn here, one frame at a time."""
+    cores = os.cpu_count() or 1
+    workers = workers or int(os.environ.get("PROGRESS_BARD_WORKERS", 0)) or min(max(1, cores-1), 12, len(times)//48)
+    # A spawned worker re-imports the main script; a main read from stdin or a string cannot be.
+    main = getattr(sys.modules.get("__main__"), "__file__", None)
+    if main is not None and not Path(main).is_file():
+        workers = 1
+    done = 0
+    if workers >= 2:
+        import collections
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor, TimeoutError as FutureTimeout
+        from concurrent.futures.process import BrokenProcessPool
+        pool = ProcessPoolExecutor(workers, multiprocessing.get_context("spawn"), start_worker, (score.args,))
+        pending = collections.deque()
+        try:
+            upcoming = iter(enumerate(times))
+            def submit():
+                for _, t in upcoming:
+                    pending.append(pool.submit(worker_frame, (t, width, height)))
+                    return
+            for _ in range(3*workers):
+                submit()
+            first = True
+            while pending:
+                # A worker that dies while starting can leave the pool waiting forever on Windows.
+                data = pending.popleft().result(timeout=300 if first else None)
+                first = False
+                submit()
+                done += 1
+                yield data
+        except (BrokenProcessPool, FutureTimeout, TimeoutError):
+            print("Progress Bard: parallel rendering unavailable here; continuing in one process.", file=sys.stderr)
+            for proc in list(getattr(pool, "_processes", {}).values()):
+                proc.kill()
+        finally:
+            for f in pending:
+                f.cancel()
+            pool.shutdown(wait=not pending, cancel_futures=True)
+    for t in times[done:]:
+        yield score.frame(t, width, height)[0].tobytes()
+
+
+def render(a,out,manifest,score,also=()):
+    """Write one output; `also` names more movie outputs encoded from the same rendered frames."""
     src = manifest["source"]
     kind = out.suffix.lower()
     require(kind in (".png",".mov",".mp4"), "use a .png, .mov or .mp4 output path")
     width,height = (src["width"],src["height"]) if not a.size else map(int,a.size.lower().split("x"))
     require(16<=width<=4096 and 16<=height<=4096 and width*height<=9000000, "use 16 to 4096 px per side and up to 9 megapixels")
     at = float(num(a.at,0,score.duration,"start time"))
-    image,k,warnings = score.frame(at,width,height)
     if kind==".png":
+        image,k,warnings = score.frame(at,width,height)
         image.save(out)
         if warnings:
             print(" / ".join(warnings),file=sys.stderr)
         return
+    score.frame(at,width,height)  # validates the scene at the first frame before any encoder starts
     rate = Fraction(a.fps or src["fps"]).limit_denominator(1001000)
     fps = num(float(rate),.1,120,"fps")
     length = score.duration-at if a.length is None else num(a.length,.000001,score.duration,"length")
@@ -297,45 +349,59 @@ def render(a,out,manifest,score):
     frames = max(1,math.ceil(fps*length-1e-7))
     require(frames<=500000, "limit each render to 500000 frames")
     raw = ["-f","rawvideo","-pix_fmt","rgba","-s",f"{width}x{height}","-framerate",str(rate),"-i","pipe:0"]
-    if kind==".mov":
-        cmd = FF+raw+["-an","-c:v","qtrle","-pix_fmt","argb"]
-    else:
+    def command(target):
+        if target.suffix.lower()==".mov":
+            return FF+raw+["-an","-c:v","qtrle","-pix_fmt","argb"]
+        require(target.suffix.lower()==".mp4", "use a .mov or .mp4 output path")
         require(a.video and digest(a.video)==src["sha256"],"a proof requires --video matching the prepared original")
         require(width%2==0 and height%2==0,"MP4 proof requires even dimensions")
         require(abs(width/height-src["width"]/src["height"])<=.005,"match the source aspect ratio for MP4 proof")
         graph = (f"[0:V:0]fps={rate},scale={width}:{height},setsar=1,setpts=PTS-STARTPTS[bg];"
                  "[bg][1:v]overlay=shortest=1:format=auto,format=yuv420p[proof]")
-        cmd = FF+["-ss",str(at),*LOCAL,"-i",str(a.video.resolve()),*raw,"-filter_complex",graph,
+        return FF+["-ss",str(at),*LOCAL,"-i",str(a.video.resolve()),*raw,"-filter_complex",graph,
                    "-map","[proof]","-an","-c:v","libx264","-crf","16","-preset","fast","-movflags","+faststart"]
-    with tempfile.TemporaryFile() as err:
-        p = subprocess.Popen([*cmd,"-frames:v",str(frames),str(out.resolve())],stdin=subprocess.PIPE,stderr=err)
+    targets = [out, *also]
+    times = [at+i/fps for i in range(frames)]
+    with contextlib.ExitStack() as stack:
+        procs = []
+        for target in targets:
+            err = stack.enter_context(tempfile.TemporaryFile())
+            procs.append((subprocess.Popen([*command(target),"-frames:v",str(frames),str(target.resolve())],
+                                           stdin=subprocess.PIPE,stderr=err), err))
         try:
-            try:
-                for i in range(frames):
-                    if i:
-                        image, _, _ = score.frame(at+i/fps,width,height)
-                    p.stdin.write(image.tobytes())
-                p.stdin.close()
-            except BrokenPipeError:
-                pass
-            status = p.wait(timeout=120)
-            err.seek(0)
-            require(status==0,err.read(3000).decode(errors="replace") or "encoder failed")
+            open_ = [p for p, _ in procs]
+            for data in frame_stream(score, times, width, height):
+                for p in list(open_):
+                    try:
+                        p.stdin.write(data)
+                    except BrokenPipeError:
+                        open_.remove(p)
+                if not open_:
+                    break
+            for p, err in procs:
+                with contextlib.suppress(BrokenPipeError):
+                    p.stdin.close()
+            for p, err in procs:
+                status = p.wait(timeout=300)
+                err.seek(0)
+                require(status==0,err.read(3000).decode(errors="replace") or "encoder failed")
         finally:
-            if p.poll() is None:
-                p.kill()
-                p.wait()
-            with contextlib.suppress(BrokenPipeError):
-                p.stdin.close()
-    result=json.loads(run(["ffprobe","-v","error","-select_streams","v:0","-of","json",
-                  "-show_entries","stream=codec_name,pix_fmt,width,height,nb_frames",str(out.resolve())]))["streams"][0]
-    actual = int(result["nb_frames"])
-    require((result["width"],result["height"])==(width,height), "encoder changed frame geometry")
-    if kind==".mov":
-        require(result["codec_name"]=="qtrle" and result["pix_fmt"]=="argb" and actual==frames,
-                "master verification failed: expected qtrle ARGB and exact frame count")
-    elif actual != frames:
-        print(f"Proof has {actual} of {frames} requested frames. Inspect source timing.",file=sys.stderr)
+            for p, _ in procs:
+                if p.poll() is None:
+                    p.kill()
+                    p.wait()
+                with contextlib.suppress(BrokenPipeError):
+                    p.stdin.close()
+    for target in targets:
+        result=json.loads(run(["ffprobe","-v","error","-select_streams","v:0","-of","json",
+                      "-show_entries","stream=codec_name,pix_fmt,width,height,nb_frames",str(target.resolve())]))["streams"][0]
+        actual = int(result["nb_frames"])
+        require((result["width"],result["height"])==(width,height), "encoder changed frame geometry")
+        if target.suffix.lower()==".mov":
+            require(result["codec_name"]=="qtrle" and result["pix_fmt"]=="argb" and actual==frames,
+                    "master verification failed: expected qtrle ARGB and exact frame count")
+        elif actual != frames:
+            print(f"Proof has {actual} of {frames} requested frames. Inspect source timing.",file=sys.stderr)
 
 
 def host_identity():
@@ -420,11 +486,11 @@ def deliver(a, out, manifest, score):
     review_dir.mkdir()
     review(_ap.Namespace(**base), review_dir, manifest, score)
     master = out/"master.mov"
-    render(_ap.Namespace(**base), master, manifest, score)
+    # The master and the proof are encoded from one pass of rendered frames.
+    render(_ap.Namespace(**dict(base, video=a.video)), master, manifest, score,
+           also=[out/"proof.mp4"] if a.video else [])
     still = out/"terminal.png"
     render(_ap.Namespace(**dict(base, at=score.duration)), still, manifest, score)
-    if a.video:
-        render(_ap.Namespace(**dict(base, video=a.video)), out/"proof.mp4", manifest, score)
     frames = max(1, math.ceil(float(rate)*score.duration-1e-7))
     checks = {0: ["first frame"], frames-1: ["last frame"]}
     for j, ch in enumerate(score.chapters[1:], 2):
@@ -436,10 +502,15 @@ def deliver(a, out, manifest, score):
     for _ in range(3):
         checks.setdefault(rnd.randrange(frames), []).append("random seek")
     rows, ok = [], True
+    # Decoding is one FFmpeg seek per checked frame; run them side by side.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as threads:
+        decoded = dict(zip(sorted(checks), threads.map(lambda n: decoded_frame(master, n, rate, (width, height)),
+                                                       sorted(checks))))
     for n in sorted(checks):
         t = float(Fraction(n)/rate)
         image, k, _ = score.frame(min(t, score.duration), width, height)
-        got = decoded_frame(master, n, rate, (width, height))
+        got = decoded[n]
         same = got == image.tobytes()
         expected_k = max(i for i, s in enumerate(score.starts[:-1]) if s <= t)
         ok &= same and k == expected_k

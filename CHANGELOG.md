@@ -1,7 +1,24 @@
 # Changelog
 
-The first public release is 0.9. Earlier versions were developed privately; this is a summary of
+The first public release was 0.9. Earlier versions were developed privately; this is a summary of
 what each one added.
+
+## 0.10 — one command, cut paper, and faster
+
+- **`make.py`**: a film and the chapter list a creator already writes for YouTube (`0:00 Intro` …) in;
+  `with-bar.mp4` (the film with its bar, original sound kept), `overlay.mov` (the bar alone, with
+  alpha) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
+  Japanese, Korean), accepts a project `.json` too, and never writes into a folder that holds results.
+- **A `paper` skin**: each chapter a scissor-cut slip laid over the last with a soft shadow; the current
+  slip lifts off the page on its cut. Square-cornered like every skin; it keeps the progress contract
+  on all three example films in every palette.
+- **Faster delivery, same bytes**: frames are drawn on several cores and the transparent master and
+  the composited proof are encoded from one pass; sampling and the decoded-frame checks run their
+  FFmpeg seeks side by side. On one laptop the whole `make.py` run on the 46 s example went from
+  about 120 s to about 40 s; masters and proofs are byte-identical to the single-process render.
+- **desk_parity** now judges shapes by alpha coverage. The narrow strip's old 0.866 came from a
+  half-covered edge row thresholded into a full disagreement, not from a drawing difference (#1).
+- `commission/contract.py` no longer fails on a Windows console that cannot print `≥`.
 
 ## 0.9 — skins, palettes, riders and a gallery
 

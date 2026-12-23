@@ -1,4 +1,4 @@
-"""Five Title Strip skins for scene language v2.
+"""Six Title Strip skins for scene language v2.
 
 All skins keep square corners (rounded capsules were tried in 0.9 and removed: they read as
 buttons, not as a strip of film). Coordinates are thousandths of frame width. The time wash is always clipped
@@ -14,6 +14,7 @@ DEFAULT_TALL = {
     'ink': 17,
     'pixel': 16.5,
     'tabs': 16,
+    'paper': 17,
 }
 
 
@@ -230,5 +231,44 @@ def tabs(spec, names, tall, thin):
                    needle_h='bh+rise', needle_w='1.5*scale')
 
 
+def paper(spec, names, tall, thin):
+    """Cut paper: each chapter a scissor-cut slip laid over the last, with a soft cast shadow.
+
+    The cuts are straight lines at a small fixed slant per chapter (no rounded corner anywhere); the
+    slant never moves the time map, since sx and sw stay the true span and the wash is clipped at px.
+    """
+    base = c.lets(c.frame(), inward='1-2*up', drop='mix(1.3,0.8,names==1)*scale')
+    # Deterministic per-chapter slants: top and bottom edges tilt a little, ends are cut on a bias.
+    seg = _segment(base, cut='min(1.5*scale,0.16*bh)', ta='cut*sin(i*2.39+0.6)', tb='cut*sin(i*1.73+2.1)',
+                   ea='min(1.8*scale,0.2*sw)*((i%3)-1)', eb='min(1.8*scale,0.2*sw)*(((i+1)%3)-1)')
+    outline = [['sx+ea', 'by+ta'], ['sx+sw', 'by-ta'], ['sx+sw+eb', 'by+bh+tb'], ['sx', 'by+bh-tb']]
+    # The current slip lifts off the page on its cut: its shadow falls longer and darker.
+    seg['hover'] = 'drop*(1+1.1*active)'
+    shadow = {'draw': 'polygon', 'each': 'chapter', 'let': seg, 'color': '#120E0B',
+              'opacity': 'mix(0.42,0.3,names==1)+0.2*active',
+              'points': [[x, f'{y}+inward*hover'] for x, y in [['sx+ea+hover', 'by+ta'], ['sx+sw+hover', 'by-ta'],
+                                                              ['sx+sw+eb+hover', 'by+bh+tb'], ['sx+hover', 'by+bh-tb']]]}
+    shape = {'draw': 'polygon', 'each': 'chapter', 'let': seg, 'points': outline}
+    layers = [shadow] + _wash(spec, shape)
+    layers += [
+        _accent(spec, seg),
+        # The cut edge of each slip, so a cut shows even between two chapters of the same colour.
+        _seam(spec, seg, [['sx+ea', 'by+ta'], ['sx', 'by+bh-tb']], weight='1.1*scale', opacity=0.7,
+              color='#120E0B'),
+        # Paper grain: fixed fibres scattered along the strip, lighter where it is played.
+        {'draw': 'box', 'each': 90, 'let': c.lets(base, gx='(i*83.17+31)%1000', gy='((i*37.3)%10)/10'),
+         'x': 'gx', 'w': '0.55*scale', 'y': 'by+bh*(0.15+0.7*gy)', 'h': '0.3*scale',
+         'color': spec['paper'], 'when': '(names==0)*(bh>=10)',
+         'opacity': 'mix(0.10,0.22,gx<1000*p)'},
+    ]
+    flag = 'mix(by,by+bh,up)'
+    tip = {'draw': 'polygon', 'let': base, 'color': spec['needle'],
+           'points': [['1000*p-0.8*scale', flag], ['1000*p+2.6*scale', f'{flag}+inward*1.3*scale'],
+                      ['1000*p-0.8*scale', f'{flag}+inward*2.6*scale']]}
+    return _finish(spec, names, tall, thin, base, seg, layers,
+                   'Scissor-cut paper slips laid one over the next, each with a soft shadow, and a paper pennant playhead.',
+                   text=0.5, label_size='min(text,0.54)*bh', label_width='sw-5*scale', tip=tip)
+
+
 SKINS = {'tape': tape, 'sprocket': sprocket,
-         'ink': ink, 'pixel': pixel, 'tabs': tabs}
+         'ink': ink, 'pixel': pixel, 'tabs': tabs, 'paper': paper}

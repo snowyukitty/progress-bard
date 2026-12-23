@@ -5,6 +5,7 @@ reserved regions, a master opacity, a reduced-motion switch, revision lineage
 and colour emoji. A version 1 scene renders exactly as it did before."""
 import ast
 import hashlib
+import json
 import math
 import os
 import operator as op
@@ -446,6 +447,8 @@ ROOT[2] = ROOT[1] | {"controls", "reserve", "opacity", "reducedMotion", "revisio
 class Score:
     def __init__(self, project, scene, font=None, face=0, emoji_font=None):
         check_project(project)
+        # What a worker process needs to build an identical Score (bard.frame_stream).
+        self.args = (json.loads(json.dumps(project)), json.loads(json.dumps(scene)), font, face, emoji_font)
         require(isinstance(scene, dict) and scene.get("version") in ROOT, "expected a version 1 or 2 scene")
         self.version = scene["version"]
         extra = set(scene) - ROOT[self.version]
@@ -696,3 +699,18 @@ class Score:
         x1 = max(b[2] for b in boxes); y1 = max(b[3] for b in boxes)
         if min(x0, y0) < 0 or x1 > px(1000) or y1 > px(env["H"]):
             warnings.append(f"chapter {ci+1} text crosses band edge")
+
+
+# Worker processes for bard.frame_stream. They live here, in an importable module, so a spawned
+# process can find them whatever script started the render.
+_WORKER = None
+
+
+def start_worker(args):
+    global _WORKER
+    _WORKER = Score(*args)
+
+
+def worker_frame(job):
+    t, width, height = job
+    return _WORKER.frame(t, width, height)[0].tobytes()

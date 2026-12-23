@@ -49,7 +49,7 @@ class StripSkins(unittest.TestCase):
         cls.train = json.loads(LAST_TRAIN.read_text(encoding='utf8'))
 
     def test_registry_and_controls(self):
-        expected = {'tape', 'sprocket', 'ink', 'pixel', 'tabs'}
+        expected = {'tape', 'sprocket', 'ink', 'pixel', 'tabs', 'paper'}
         self.assertEqual(set(skins.SKINS), expected)
         self.assertEqual(set(skins.DEFAULT_TALL), expected)
         for key in skins.SKINS:

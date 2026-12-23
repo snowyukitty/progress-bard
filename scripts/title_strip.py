@@ -2,7 +2,7 @@
 """Generate Title Strip: a chapter progress bar whose chapter names are written on the bar itself.
 
     python scripts/title_strip.py [-o commission/baseline/title-strip.json]
-        [--style blocks|plate] [--skin classic|tape|sprocket|ink|pixel|tabs]
+        [--style blocks|plate] [--skin classic|tape|sprocket|ink|pixel|tabs|paper]
         [--names inside|none|current] [--rider crab|loaf|tram|lantern|boat|sprout|bot|runner|none|FILE]
         [--palette original|pastel|risograph|neon|vellum|kiln|transit|film | --palette "#E0A458,..."]
         [--place top|bottom] [--tall N]
@@ -29,9 +29,10 @@ Names, in either style, are only worth writing when a viewer understands them at
   * --film JOB measures that for the film and picks inside or none (plate: inside or current).
 
 0.9 adds families that compose at generation time (scripts/strip_parts/), one of each per scene:
-  skins    classic (the blocks above) and five more characters for the same bar, all square-cornered: tape
+  skins    classic (the blocks above) and six more characters for the same bar, all square-cornered: tape
            (washi tape with stitches), sprocket (a film strip), ink (a hand-drawn line and wash),
-           pixel (an 8-bit bevelled strip), tabs (index tabs, the current one stepping out);
+           pixel (an 8-bit bevelled strip), tabs (index tabs, the current one stepping out),
+           paper (0.10: scissor-cut slips laid one over the next, with soft shadows);
   palettes named families with their own ground, needle and label inks (strip_parts/palettes.py);
   riders   the crab and seven more pixel companions (strip_parts/riders.py), or a creator's own
            rider drawn in a small text file (examples/riders/).
@@ -278,7 +279,7 @@ def main():
     ap.add_argument("--names", choices=["inside", "none", "current"])
     ap.add_argument("--palette", help=f'a family ({", ".join(palettes.NAMES)}), or comma-separated #RRGGBB '
                     'one per chapter (cycled)')
-    ap.add_argument("--skin", default="classic", help="classic, tape, sprocket, ink, pixel or tabs")
+    ap.add_argument("--skin", default="classic", help="classic, tape, sprocket, ink, pixel, tabs or paper")
     ap.add_argument("--plate", help="plate style: plate colour")
     ap.add_argument("--rest", help="plate style: colour of the unplayed track")
     ap.add_argument("--place", default="top", choices=["top", "bottom"])

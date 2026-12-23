@@ -217,6 +217,10 @@ def main(argv=None):
     src = manifest["source"]
     width, height = map(int, a.size.lower().split("x")) if a.size else (src["width"], src["height"])
     report = check(Score(project, scene, a.font, a.face), width, height, a.fps or src["fps"])
+    for stream in (sys.stdout, sys.stderr):  # the summary uses ≥ and ×; a Windows pipe defaults to cp1252
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace") if stream.isatty() else \
+                stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     if a.json:
         a.json.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf8", newline="\n")
     print(summary(report))

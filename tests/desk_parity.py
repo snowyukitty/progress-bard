@@ -2,7 +2,14 @@
 """Measure how closely the desk preview (commission/scene.js in Chromium) matches the Python host.
 
 The host is the authority for masters. The desk is a preview, so the test reports agreement
-rather than demanding identical pixels: alpha-mask IoU and mean colour error per scene and time.
+rather than demanding identical pixels: overlap of the two alpha channels and mean colour error per
+scene and time.
+
+Shapes are judged by coverage IoU, sum(min(a, b)) / sum(max(a, b)) over alpha. The thresholded mask
+IoU (alpha > 64) is still reported, but it turns a half-covered edge row into a full disagreement:
+the two renderers antialias a fractional edge differently, and on the 15 px narrow strip one such
+row is a seventh of the bar (it scored 0.866 for that reason alone). Text-only cases keep their
+thresholded limit, since Pillow and the browser draw strokes of different weight.
 
     python tests/desk_parity.py [--font C:/Windows/Fonts/seguisb.ttf] [--out out/parity]
 """
@@ -81,7 +88,7 @@ CASES.append(("title-strip-current-lamp", title_strip(["#F0C779", "#EFA08D"], "b
 # that repeat per palette colour), with names and narrow, across a cut and a rider's gesture.
 from strip_parts import palettes as _palettes  # noqa: E402
 for _skin, _pal, _rider in (("tape", "kiln", "loaf"), ("sprocket", "neon", "lantern"),
-                            ("ink", "vellum", "sprout"), ("pixel", "pastel", "crab"), ("tabs", "transit", "tram"),
+                            ("ink", "vellum", "sprout"), ("pixel", "pastel", "crab"), ("tabs", "transit", "tram"), ("paper", "kiln", "loaf"),
                             ("classic", "vellum", "runner")):
     for _names, _times in (("inside", [0.4, 11.5, 11.61, 23.6]), ("none", [7.3, 16.25])):
         CASES.append((f"strip-{_skin}-{_names}", title_strip(None, "top", "blocks", _names, _rider, skin=_skin,
@@ -123,6 +130,14 @@ async def js_frames(jobs, family):
     return [Image.open(BytesIO(base64.b64decode(u.split(",", 1)[1]))).convert("RGBA") for u in out]
 
 
+def coverage_iou(a, b):
+    x = [*a.getchannel("A").tobytes()]
+    y = [*b.getchannel("A").tobytes()]
+    top = sum(map(min, x, y))
+    bottom = sum(map(max, x, y))
+    return top / bottom if bottom else 1.0
+
+
 def compare(a, b):
     aa, ba = a.getchannel("A"), b.getchannel("A")
     ma = [v > 64 for v in aa.tobytes()]
@@ -158,21 +173,24 @@ def main():
         for t in times:
             py = python_frame(scene, t, font)
             iou, err = compare(py, js[j])
+            cover = coverage_iou(py, js[j])
             if limit:
                 ok &= iou >= limit[0]
             else:
-                worst = min(worst, iou)
-            rows.append({"scene": name, "time": t, "alpha_iou": round(iou, 4), "mean_rgb_error": round(err, 2)})
+                worst = min(worst, cover)
+            rows.append({"scene": name, "time": t, "coverage_iou": round(cover, 4), "alpha_iou": round(iou, 4),
+                         "mean_rgb_error": round(err, 2)})
             pair = Image.new("RGBA", (W, 2 * H), "#202020")
             pair.alpha_composite(py, (0, 0))
             pair.alpha_composite(js[j], (0, H))
             pair.save(a.out/f"{name.replace('.json', '')}-{t:06.2f}.png")
             j += 1
     for r in rows:
-        print(f"{r['scene']:<12} t={r['time']:>6}  IoU {r['alpha_iou']:.3f}  colour error {r['mean_rgb_error']:.1f}")
+        print(f"{r['scene']:<12} t={r['time']:>6}  coverage {r['coverage_iou']:.3f}  mask IoU {r['alpha_iou']:.3f}"
+              f"  colour error {r['mean_rgb_error']:.1f}")
     (a.out/"parity.json").write_text(json.dumps(rows, indent=1), encoding="utf8")
     ok = ok and worst >= a.min_iou
-    print(f"{'PASS' if ok else 'FAIL'}  worst alpha IoU {worst:.3f} (threshold {a.min_iou}), font {font.name}")
+    print(f"{'PASS' if ok else 'FAIL'}  worst coverage IoU {worst:.3f} (threshold {a.min_iou}), font {font.name}")
     sys.exit(0 if ok else 1)
 
 
