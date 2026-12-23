@@ -186,8 +186,15 @@ def report_names(project_file, skin, width, font):
     rows = bar_labels.audit(project_file, "blocks", skins.DEFAULT_TALL.get(skin, 16), width, font)
     chapters = json.loads(Path(project_file).read_text(encoding="utf-8"))["chapters"]
     misses = [(r, c) for r, c in zip(rows, chapters) if r["shows"] not in ("title", "bar")]
-    print(f"  names: {len(rows) - len(misses)} of {len(rows)} chapters show their title"
-          + ("" if misses else " in full"))
+    full = sum(r["shows"] == "title" for r in rows)
+    yours = sum(r["shows"] == "bar" for r in rows)
+    shorter = sum(r["shows"] == "short" for r in rows)
+    blank = len(misses) - shorter
+    parts = [f"{full} of {len(rows)} chapters show their full title"]
+    parts += [f"{yours} the short name you gave"] if yours else []
+    parts += [f"{shorter} a shorter word"] if shorter else []
+    parts += [f"{blank} no name (too narrow)"] if blank else []
+    print("  names: " + ", ".join(parts))
     for r, c in misses:
         stamp = f"{int(c['start'] // 60)}:{int(c['start'] % 60):02d}"
         shown = f"shows {r['text']!r}" if r["shows"] == "short" else ("shows its number" if r["shows"] == "number"
@@ -254,6 +261,24 @@ def preview_time(project, film=None):
     return best
 
 
+def clear_of_title(project_file, skin, width, font, at):
+    """Move the moment within its chapter until the playhead clears the chapter's centred name, so a
+    preview shows the played and unplayed parts beside the name instead of a line through it."""
+    sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "commission")]
+    import bar_labels
+    from strip_parts import skins
+    project = json.loads(Path(project_file).read_text(encoding="utf-8"))
+    duration = float(project["duration"])
+    starts = [float(c["start"]) for c in project["chapters"]] + [duration]
+    k = max(i for i, s in enumerate(starts[:-1]) if s <= at)
+    a, b = starts[k], starts[k + 1]
+    row = bar_labels.audit(project_file, "blocks", skins.DEFAULT_TALL.get(skin, 16), width, font)[k]
+    segment = (b - a) / duration * width
+    text = len(row["text"]) * row["room"] / row["chars"] if row["chars"] and row["text"] else 0
+    f = min(0.92, max(0.7, 0.5 + text / segment / 2 + 0.05)) if segment else 0.5
+    return a + f * (b - a)
+
+
 def bar_window(project, at, width):
     """The stretch of the bar around the playhead: from the start of the chapter before the current one
     to the end of the one after, so it starts and ends on a cut; between 20% and 60% of the width."""
@@ -281,8 +306,10 @@ def draw_closeup(clean, project, scene, at, font, face, place):
     big = clean.convert("RGBA").resize((w * k, h * k), Image.NEAREST)
     big.alpha_composite(Score(project, scene, str(font), face).frame(at, w * k, h * k)[0])
     W, H = big.size
-    band = round(W * 0.046)   # the bar, its rider and a little of the picture
+    band = round(W * 0.031)   # the bar, its rider and a sliver of the picture
     x0, x1 = bar_window(project, at, W)
+    trim = round(W * 0.0015)  # inside the cuts, so no corner of a neighbouring slip shows
+    x0, x1 = (x0 + trim if x0 > 0 else 0), (x1 - trim if x1 < W else W)
     box = (x0, 0, x1, band) if place == "top" else (x0, H - band, x1, H)
     return big.crop(box).convert("RGB")
 
@@ -310,7 +337,7 @@ def looks(film, out, project, font, a, width, height):
     from PIL import Image, ImageDraw, ImageFont
     sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "commission")]
     from score import Score
-    at = preview_time(project, film)
+    at = clear_of_title(out / "project.json", a.skin, width, font, preview_time(project, film))
     with open(out / "make.log", "w", encoding="utf-8") as log:
         step("sampling the film", [PY, "commission/bard.py", "prepare", film, out / "project.json", "-o", out / "job"], log)
         frame_png = out / "frame.png"
@@ -439,7 +466,7 @@ def main(argv=None):
                                                    "-shortest", "-movflags", "+faststart", out / "with-bar.mp4"], log)
             else:
                 shutil.copyfile(proof, out / "with-bar.mp4")
-            at = preview_time(project, film)
+            at = clear_of_title(out / "project.json", a.skin, width, font, preview_time(project, film))
             step("saving a preview frame", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", out / "with-bar.mp4",
                                             "-frames:v", "1", out / "preview.png"], log)
             closeup(out, film, at, a.place, font, a.face)

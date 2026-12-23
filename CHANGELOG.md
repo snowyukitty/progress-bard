@@ -7,13 +7,13 @@ what each one added.
 
 - **`make.py`**: a film and the chapter list a creator already writes for YouTube (`0:00 Intro` …) in;
   `with-bar.mp4` (the film with its bar, original sound kept), `overlay.mov` (the bar alone, with
-  alpha), `preview.png` (a colourful, detailed frame from the middle of a chapter in the body of the film) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
+  alpha), `preview.png` (a colourful, detailed chapter in the body of the film, at a moment when the playhead clears its name) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
   Japanese, Korean), accepts a project `.json` too, and never writes into a folder that holds results
   (without `-o` it picks `out/FILM`, then `out/FILM-2`, …).
 - **Chapter names that fit**: `0:29 Scoring the crust | Scoring` gives a chapter a word of your own for
   the bar; without one, a title too long for its segment falls back to its first real word instead of
-  a blank segment. Before the long render, `make.py` lists every chapter that will not show its title.
-- **`preview-closeup.png`**: the bar around the playhead in the preview frame, drawn again by the same renderer at up to four times the size, crisp enough to read and share.
+  a blank segment. Before the long render, `make.py` counts full titles, your short names and shortened ones, and gives the line to write for each shortened chapter.
+- **`preview-closeup.png`**: the bar around the playhead in the preview frame, drawn again by the same renderer at up to four times the size, crisp enough to read and share. It starts and ends on chapter cuts and holds the bar, its rider and a sliver of the picture.
 - **`make.py --looks`**: every skin on a frame of your own film, in the palette and rider you chose,
   in seconds, before you commit to a full render; `looks-closeup.png` shows each skin's bar close up.
 - **A `paper` skin**: each chapter a scissor-cut slip laid over the last with a soft shadow; the current
@@ -21,8 +21,8 @@ what each one added.
   on all three example films in every palette.
 - **Faster delivery, same bytes**: frames are drawn on several cores and the transparent master and
   the composited proof are encoded from one pass; sampling and the decoded-frame checks run their
-  FFmpeg seeks side by side. On one laptop the whole `make.py` run on the 46 s example went from
-  about 120 s to about 40 s; masters and proofs are byte-identical to the single-process render.
+  FFmpeg seeks side by side. On one laptop the whole `make.py` run on the 46 s example became about
+  three times faster (times vary with the machine and the resolution); masters and proofs are byte-identical to the single-process render.
 - **desk_parity** now judges shapes by alpha coverage. The narrow strip's old 0.866 came from a
   half-covered edge row thresholded into a full disagreement, not from a drawing difference (#1).
 - `commission/contract.py` no longer fails on a Windows console that cannot print `≥`.

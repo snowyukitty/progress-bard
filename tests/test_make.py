@@ -40,6 +40,16 @@ thanks for watching!""")
         self.assertEqual([make.short_word(t) for t in ("The crust sings", "Into the oven", "Morning", "夜の市場")],
                          ["Crust", "Oven", "", ""])
 
+    def test_preview_moment_clears_the_title(self):
+        project = {"duration": 40.0, "chapters": [{"start": 0.0, "title": "Intro"},
+                                                   {"start": 10.0, "title": "Into the oven"},
+                                                   {"start": 30.0, "title": "End"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "project.json"
+            f.write_text(json.dumps(project), encoding="utf-8")
+            at = make.clear_of_title(f, "paper", 1280, make.find_font("en"), 20.0)
+        self.assertTrue(10.0 + 0.7 * 20.0 <= at <= 10.0 + 0.92 * 20.0, at)
+
     def test_refusals(self):
         with self.assertRaises(SystemExit):
             make.parse_timestamps("no times here")

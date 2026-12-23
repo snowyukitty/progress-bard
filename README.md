@@ -4,8 +4,8 @@
 film, every chapter at its true length and where you are now, so a viewer who glances at any frame
 knows how far through they are and, where the names fit, which part is playing.
 
-**Why not the player's own chapters?** Player chapters belong to one player and appear only while its
-controls are showing. This bar is part of the picture: it stays when the controls hide, and it travels
+**Why not the player's own chapters?** Player chapters belong to one player, and how and when they
+show depends on that player and its controls. This bar is part of the picture: it stays when the controls hide, and it travels
 with the file into embeds, reposts, downloads and projectors. Everything runs locally: no account,
 server or model.
 
@@ -16,8 +16,15 @@ python make.py my-film.mp4 chapters.txt --skin paper    # the film with its bar,
 
 `chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,
 …). A title too long for its segment shows its first real word; choose the words yourself with
-`1:05 The kitchen at dawn | Kitchen`. Before rendering, `make.py` lists every chapter that will not
-show its full title.
+`1:05 The kitchen at dawn | Kitchen`. Before rendering, `make.py` counts what each chapter will show,
+for example `names: 8 of 10 chapters show their full title, 1 the short name you gave, 1 a shorter word`,
+and names each shortened chapter with the line to write instead.
+
+```text
+0:00 Intro
+1:05 The kitchen at dawn | Kitchen
+4:30 Kneading
+```
 
 | Out | What it is |
 |---|---|
@@ -40,7 +47,8 @@ Rendering takes real time: it grows with the film's length and resolution, and a
 few times its own length on a laptop.
 
 **On a phone held upright** the bar, its colours and the playhead stay visible, but the chapter names
-become too small to read; they are for larger screens and full-screen viewing.
+become too small to read; they are for larger screens and full-screen viewing. If your audience
+watches mostly on phones, compare `--names none` (a narrow strip without text) in `--looks`.
 
 ![Title Strip skins](docs/media/title-strip-0.10-skins.png)
 
@@ -70,7 +78,9 @@ classic strip) passes; check your own take with `commission/contract.py` (below)
 
 ### Try it
 
-Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprobe on PATH.
+Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprobe on PATH. Check with
+`python --version`, `ffmpeg -version` and `ffprobe -version`; if FFmpeg is missing, install it from
+ffmpeg.org or your package manager (`winget install Gyan.FFmpeg`, `brew install ffmpeg`, `sudo apt install ffmpeg`).
 
 ```sh
 git clone https://github.com/snowyukitty/progress-bard && cd progress-bard
