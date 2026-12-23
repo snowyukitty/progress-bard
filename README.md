@@ -9,10 +9,14 @@ show depends on that player and its controls. This bar is part of the picture: i
 with the file into embeds, reposts, downloads and projectors. Everything runs locally: no account,
 server or model.
 
+![Title Strip skins](docs/media/title-strip-0.10-skins.png)
+
 ```sh
 python make.py my-film.mp4 chapters.txt --looks         # looks.png: every skin on a frame of your film, in seconds
 python make.py my-film.mp4 chapters.txt --skin paper    # the film with its bar, in out/my-film
 ```
+
+Choose a skin from the comparison and pass its name to `--skin`; without it you get `classic`.
 
 `chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,
 …). A title too long for its segment shows its first real word; choose the words yourself with
@@ -50,8 +54,6 @@ few times its own length on a laptop.
 become too small to read; they are for larger screens and full-screen viewing. If your audience
 watches mostly on phones, compare `--names none` (a narrow strip without text) in `--looks`.
 
-![Title Strip skins](docs/media/title-strip-0.10-skins.png)
-
 ## Title Strip
 
 The main design. One segment per chapter, each in its own colour; the chapter names sit inside the
@@ -84,6 +86,8 @@ ffmpeg.org or your package manager (`winget install Gyan.FFmpeg`, `brew install 
 
 ```sh
 git clone https://github.com/snowyukitty/progress-bard && cd progress-bard
+# macOS and Linux: work in a virtual environment (many system Pythons refuse a global pip install)
+python3 -m venv .venv && source .venv/bin/activate
 python -m pip install "Pillow>=10.1" numpy regex
 
 # On the bundled 46-second example film: first every look, then the film with its bar
