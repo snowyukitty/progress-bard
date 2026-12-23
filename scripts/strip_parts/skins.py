@@ -29,7 +29,7 @@ def _box(seg, x='sx', y='by', w='sw', h='bh', **extra):
             'x': x, 'y': y, 'w': w, 'h': h, **extra}
 
 
-def _wash(spec, shape, bridge=False):
+def _wash(spec, shape, bridge=False, ground_floor=None):
     """Ground, chapter tint and a vertically clipped copy of the full shape.
 
     The faint bridge beneath capsules keeps progress visible through their
@@ -37,6 +37,8 @@ def _wash(spec, shape, bridge=False):
     """
     boost = '0.24' if spec['light'] else '0.16'
     ground = '0.72*ground' if bridge else 'ground'
+    if ground_floor:
+        ground = f'max({ground},{ground_floor})'
     tint = '0.65*dim' if bridge else f'dim+{boost}*active'
     played = '0.66*played' if bridge else 'played'
     return [
@@ -249,7 +251,9 @@ def paper(spec, names, tall, thin):
               'points': [[x, f'{y}+inward*hover'] for x, y in [['sx+ea+hover', 'by+ta'], ['sx+sw+hover', 'by-ta'],
                                                               ['sx+sw+eb+hover', 'by+bh+tb'], ['sx+hover', 'by+bh-tb']]]}
     shape = {'draw': 'polygon', 'each': 'chapter', 'let': seg, 'points': outline}
-    layers = [shadow] + _wash(spec, shape)
+    # Paper is nearly opaque: with names, the ground under each slip is at least 0.78 opaque, so footage
+    # does not show through (the narrow strip keeps its light wash, where the alpha itself carries progress).
+    layers = [shadow] + _wash(spec, shape, ground_floor='0.78*(names==0)')
     layers += [
         _accent(spec, seg),
         # The cut edge of each slip, so a cut shows even between two chapters of the same colour.

@@ -55,20 +55,36 @@ def parse_timestamps(text):
             continue
         m = LEAD.match(line) or TAIL.match(line)
         if m and m.group("title").strip():
-            rows.append((seconds(m.group("t")), m.group("title").strip()))
+            title, _, label = m.group("title").partition(" | ")
+            rows.append((seconds(m.group("t")), title.strip(), label.strip()))
     if not rows:
         raise SystemExit("no chapter lines found: write one per line, like '0:00 Intro' or '1:02:15 Baking'")
     rows.sort()
     if rows[0][0] > 0:
-        rows.insert(0, (0.0, "Intro"))
+        rows.insert(0, (0.0, "Intro", ""))
         print("note: the list did not start at 0:00, so a chapter 'Intro' was added at 0:00")
     out, seen = [], set()
-    for t, title in rows:
+    for t, title, label in rows:
         if t in seen:
             raise SystemExit(f"two chapters start at {t:g}s")
         seen.add(t)
-        out.append((t, title))
+        out.append((t, title, label))
     return out
+
+
+SMALL_WORDS = {"a", "an", "the", "of", "and", "or", "to", "in", "on", "at", "for", "with", "into", "from", "by", "my", "our", "your"}
+
+
+def short_word(title):
+    """A one-word name for a segment too narrow for the title: the first word that is not a small one,
+    for titles written with spaces. Scripts written without spaces get none."""
+    words = [w.strip(".,:;!?\"'()[]") for w in title.split()]
+    if len(words) < 2:
+        return ""
+    for w in words:
+        if w and w.lower() not in SMALL_WORDS:
+            return w[:1].upper() + w[1:]
+    return ""
 
 
 def language(titles):
@@ -137,16 +153,47 @@ def project_from(chapters, film):
         project["duration"] = round(duration, 6)
         return project
     rows = parse_timestamps(chapters.read_text(encoding="utf-8-sig"))
-    late = [title for t, title in rows if t >= duration]
+    late = [title for t, title, _ in rows if t >= duration]
     if late:
         raise SystemExit(f"{len(late)} chapter(s) start after the film ends ({duration:.1f}s): {late[0]!r}")
-    titles = [unicodedata.normalize("NFC", title) for _, title in rows]
+    chapters = []
+    for i, (t, title, label) in enumerate(rows):
+        title = unicodedata.normalize("NFC", title)
+        c = {"id": f"ch-{i + 1:02d}", "start": round(t, 6), "title": title}
+        if label:
+            c["bar"] = unicodedata.normalize("NFC", label)
+        elif short_word(title):
+            c["short"] = short_word(title)
+        chapters.append(c)
     return {
-        "version": 2, "language": language(titles), "compact": "auto", "reducedMotion": False,
-        "duration": round(duration, 6),
-        "chapters": [{"id": f"ch-{i + 1:02d}", "start": round(t, 6), "title": title}
-                     for i, ((t, _), title) in enumerate(zip(rows, titles))],
+        "version": 2, "language": language([c["title"] for c in chapters]), "compact": "auto",
+        "reducedMotion": False, "duration": round(duration, 6), "chapters": chapters,
     }
+
+
+def film_size(film):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "V:0", "-show_entries", "stream=width,height",
+                          "-of", "json", str(film)], capture_output=True, text=True)
+    s = (json.loads(out.stdout or "{}").get("streams") or [{}])[0]
+    return int(s.get("width", 1920)), int(s.get("height", 1080))
+
+
+def report_names(project_file, skin, width, font):
+    """Before the long render: say which chapters will not show their title, and how to choose."""
+    sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "commission")]
+    import bar_labels
+    from strip_parts import skins
+    rows = bar_labels.audit(project_file, "blocks", skins.DEFAULT_TALL.get(skin, 16), width, font)
+    chapters = json.loads(Path(project_file).read_text(encoding="utf-8"))["chapters"]
+    misses = [(r, c) for r, c in zip(rows, chapters) if r["shows"] not in ("title", "bar")]
+    print(f"  names: {len(rows) - len(misses)} of {len(rows)} chapters show their title"
+          + ("" if misses else " in full"))
+    for r, c in misses:
+        stamp = f"{int(c['start'] // 60)}:{int(c['start'] % 60):02d}"
+        shown = f"shows {r['text']!r}" if r["shows"] == "short" else ("shows its number" if r["shows"] == "number"
+                                                                      else "has room for colour only")
+        print(f"    {c['title']!r} {shown}; about {r['chars']} characters fit. To choose the words, write"
+              f" '{stamp} {c['title']} | Your words'")
 
 
 def step(label, args, log):
@@ -173,6 +220,82 @@ def preview_time(project):
     return mid
 
 
+def closeup(preview, target, fraction, place):
+    """The bar around the playhead in the preview frame, enlarged by whole pixels (nearest neighbour,
+    nothing redrawn or smoothed): what a viewer's eye sees at the edge, at a readable size."""
+    from PIL import Image
+    with Image.open(preview) as im:
+        w, h = im.size
+        band = max(12, round(w * 0.06))
+        span = max(band * 4, round(w * 0.34))
+        x0 = min(max(0, round(fraction * w) - span // 2), w - span)
+        box = (x0, 0, x0 + span, band) if place == "top" else (x0, h - band, x0 + span, h)
+        part = im.convert("RGB").crop(box)
+    k = max(2, -(-1200 // span))
+    part.resize((part.width * k, part.height * k), Image.NEAREST).save(target)
+
+
+def free_folder(out):
+    """The first of OUT-2, OUT-3, … that does not hold results."""
+    k = 2
+    while (out.parent / f"{out.name}-{k}").exists() and any((out.parent / f"{out.name}-{k}").iterdir()):
+        k += 1
+    return out.parent / f"{out.name}-{k}"
+
+
+LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
+
+
+def looks(film, out, project, font, a, width, height):
+    """Every skin on one frame of the creator's own film, in the chosen palette and rider: a sheet
+    to choose from before the full render. Nothing here is checked or delivered."""
+    from PIL import Image, ImageDraw, ImageFont
+    sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "commission")]
+    from score import Score
+    at = preview_time(project)
+    with open(out / "make.log", "w", encoding="utf-8") as log:
+        step("sampling the film", [PY, "commission/bard.py", "prepare", film, out / "project.json", "-o", out / "job"], log)
+        frame_png = out / "frame.png"
+        step("taking one frame", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", film, "-frames:v", "1",
+                                  frame_png], log)
+        names = [] if a.names == "auto" else ["--names", a.names]
+        rows = []
+        print(f"  drawing {len(LOOKS)} skins …", flush=True)
+        for skin in LOOKS:
+            scene_file = out / f"scene-{skin}.json"
+            p = subprocess.run([PY, "scripts/title_strip.py", "--film", out / "job", "--skin", skin, "--palette", a.palette,
+                                "--rider", a.rider, "--place", a.place, "--font", font, *names, "-o", scene_file],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+            log.write(p.stdout + p.stderr)
+            if p.returncode:
+                raise SystemExit(f"skin {skin} failed: {(p.stderr or p.stdout).strip()[-300:]}")
+            scene = json.loads(scene_file.read_text(encoding="utf-8"))
+            job_project = json.loads((out / "job" / "project.json").read_text(encoding="utf-8"))
+            picture = Image.open(frame_png).convert("RGBA").resize((width, height))
+            picture.alpha_composite(Score(job_project, scene, font, a.face).frame(at, width, height)[0])
+            band = max(40, round(width * 0.056))
+            box = (0, 0, width, band) if a.place == "top" else (0, height - band, width, height)
+            rows.append((skin, picture.crop(box)))
+    W = max(1280, min(1600, width))
+    caption = ImageFont.truetype(str(font), 22, index=a.face)
+    tiles = []
+    for skin, img in rows:
+        img = img.resize((W, round(img.height * W / img.width)), Image.LANCZOS)
+        tile = Image.new("RGB", (W, img.height + 40), "#FFFCF6")
+        tile.paste(img.convert("RGB"), (0, 40))
+        ImageDraw.Draw(tile).text((14, 8), f"--skin {skin}", font=caption, fill="#221B15")
+        tiles.append(tile)
+    sheet = Image.new("RGB", (W, sum(t.height + 6 for t in tiles)), "#D7C9B4")
+    y = 0
+    for tile in tiles:
+        sheet.paste(tile, (0, y))
+        y += tile.height + 6
+    sheet.save(out / "looks.png")
+    print(f"\n  {out / 'looks.png'}   every skin at {at:.1f}s, palette {a.palette}, rider {a.rider}")
+    print(f"Then: python make.py {a.film} {a.chapters} --skin paper   (or any skin above)")
+    return 0
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -181,8 +304,9 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split("\n\n", 1)[1])
     ap.add_argument("film", type=Path, help="the finished film")
     ap.add_argument("chapters", type=Path, help="YouTube-style timestamps (.txt) or a project (.json)")
-    ap.add_argument("-o", "--out", type=Path, required=True, help="a new folder for the results")
-    ap.add_argument("--skin", default="classic", help="classic, tape, sprocket, ink, pixel or tabs")
+    ap.add_argument("-o", "--out", type=Path,
+                    help="a new folder for the results (default out/FILM-NAME, then out/FILM-NAME-2, …)")
+    ap.add_argument("--skin", default="classic", help="classic, paper, tape, sprocket, ink, pixel or tabs")
     ap.add_argument("--palette", default="original",
                     help="original, pastel, risograph, neon, vellum, kiln, transit, film (from the frames), or #RRGGBB,…")
     ap.add_argument("--rider", default="crab", help="crab, loaf, tram, lantern, boat, sprout, bot, runner, none, or a rider file")
@@ -192,6 +316,8 @@ def main(argv=None):
     ap.add_argument("--font", type=Path, help="font file for the names (found automatically when omitted)")
     ap.add_argument("--face", type=int, default=0, help="face index inside a .ttc collection")
     ap.add_argument("--no-film", action="store_true", help="make the overlay only, skip with-bar.mp4")
+    ap.add_argument("--looks", action="store_true",
+                    help="in a few seconds, write looks.png: every skin on a frame of your film, then stop")
     a = ap.parse_args(argv)
 
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
@@ -200,9 +326,11 @@ def main(argv=None):
     for p in (film, chapters):
         if not p.is_file():
             raise SystemExit(f"not found: {p}")
-    out = a.out.resolve()
+    out = (a.out or Path("out") / (film.stem + ("-looks" if a.looks else ""))).resolve()
     if out.exists() and any(out.iterdir()):
-        raise SystemExit(f"{out} is not empty; choose a new folder")
+        if a.out:
+            raise SystemExit(f"{out} already holds results; nothing was overwritten. Try -o {free_folder(out)}")
+        out = free_folder(out)
     out.mkdir(parents=True, exist_ok=True)
 
     project = project_from(chapters, film)
@@ -210,6 +338,10 @@ def main(argv=None):
     font = a.font.resolve() if a.font else find_font(project.get("language", "en"))
     n = len(project["chapters"])
     print(f"Progress Bard · {film.name}: {n} chapters over {project['duration']:.1f}s · font {font.name}")
+    width, height = film_size(film)
+    if a.looks:
+        return looks(film, out, project, font, a, width, height)
+    report_names(out / "project.json", a.skin, width, font)
 
     with open(out / "make.log", "w", encoding="utf-8") as log:
         step("sampling the film", [PY, "commission/bard.py", "prepare", film, out / "project.json", "-o", out / "job"], log)
@@ -233,6 +365,7 @@ def main(argv=None):
             at = preview_time(project)
             step("saving a preview frame", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", out / "with-bar.mp4",
                                             "-frames:v", "1", out / "preview.png"], log)
+            closeup(out / "preview.png", out / "preview-closeup.png", at / float(project["duration"]), a.place)
 
     receipt = json.loads((out / "delivery" / "receipt.json").read_text(encoding="utf-8"))
     checks = receipt["frame_checks"]
@@ -244,6 +377,7 @@ def main(argv=None):
     if not a.no_film:
         print(f"  {out / 'with-bar.mp4'}   the film with its bar")
         print(f"  {out / 'preview.png'}   one frame of it, to check the look or share")
+        print(f"  {out / 'preview-closeup.png'}   the bar in that frame, enlarged")
     print(f"  {out / 'overlay.mov'}   the bar alone, with alpha, for an editor")
     print(f"  {out / 'receipt.md'}   what was checked")
     print(f"Change the look: python commission/bard.py desk {out / 'job'} {out / 'scene.json'} -o {out / 'desk.html'}"

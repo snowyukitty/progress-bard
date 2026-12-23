@@ -4,16 +4,21 @@
 film, every chapter at its true length and where you are now, so a viewer who glances at any frame
 knows how far through they are and which part is playing.
 
-Everything runs locally: no account, server or model.
+The bar is part of the picture, so it stays when a player hides its controls and travels with the
+file wherever it is posted. Everything runs locally: no account, server or model.
 
 ```sh
-python make.py my-film.mp4 chapters.txt -o out/my-film --skin paper --palette kiln --rider loaf
+python make.py my-film.mp4 chapters.txt --looks            # every skin on a frame of your film, in seconds
+python make.py my-film.mp4 chapters.txt --skin paper       # the film with its bar, in out/my-film
 ```
 
 `chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,
-…). Out come `with-bar.mp4`, the film with its bar and its own sound, and `overlay.mov`, the bar alone
-with transparency for any editor, plus `preview.png` (one frame, to check the look) and a receipt of
-what was checked.
+…). Out come `with-bar.mp4`, the film with its bar and its own sound (the picture is re-encoded with
+H.264 at high quality; keep your original), `overlay.mov`, the bar alone as QuickTime Animation with an
+alpha channel, to lay over your edit in an editor that reads it, `preview.png`, one frame to check the
+look (`preview-closeup.png` enlarges its bar), and a receipt of what was checked. A title too long for its segment shows a shorter word; choose
+the word yourself with `1:05 The kitchen at dawn | Kitchen`. Before rendering, `make.py` lists every
+chapter that will not show its full title.
 
 ![Title Strip skins](docs/media/title-strip-0.10-skins.png)
 
@@ -43,14 +48,15 @@ classic strip) passes; check your own take with `commission/contract.py` (below)
 
 ### Try it
 
-Python 3.10+, Pillow 10.1+, numpy, and FFmpeg with ffprobe on PATH.
+Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprobe on PATH.
 
 ```sh
+git clone https://github.com/snowyukitty/progress-bard && cd progress-bard
 python -m pip install "Pillow>=10.1" numpy regex
 
 # One command, on the bundled 46-second example film (under a minute on a laptop)
 python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt -o out/first --skin paper
-# open out/first/with-bar.mp4
+# open out/first/with-bar.mp4; run it again and the results go to a new folder unless you name one
 ```
 
 `make.py` finds a font that can write your chapter titles (Latin, Chinese, Japanese or Korean) and

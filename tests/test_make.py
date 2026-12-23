@@ -21,18 +21,24 @@ class Timestamps(unittest.TestCase):
 1:02:15 Morning
 
 thanks for watching!""")
-        self.assertEqual(rows, [(0.0, "Intro"), (65.0, "The kitchen"), (750.0, "Baking"), (3735.0, "Morning")])
+        self.assertEqual(rows, [(0.0, "Intro", ""), (65.0, "The kitchen", ""), (750.0, "Baking", ""), (3735.0, "Morning", "")])
 
     def test_time_last_and_cjk(self):
         rows = make.parse_timestamps("開場 0:00\n市場の朝 — 0:42\n夜市 (3:10)")
-        self.assertEqual(rows, [(0.0, "開場"), (42.0, "市場の朝"), (190.0, "夜市")])
-        self.assertEqual(make.language([t for _, t in rows]), "ja")
+        self.assertEqual(rows, [(0.0, "開場", ""), (42.0, "市場の朝", ""), (190.0, "夜市", "")])
+        self.assertEqual(make.language([t for _, t, _ in rows]), "ja")
         self.assertEqual(make.language(["開場", "夜市"]), "zh")
         self.assertEqual(make.language(["Intro"]), "en")
 
     def test_missing_zero_gets_an_intro(self):
         rows = make.parse_timestamps("0:10 First\n0:20 Second")
-        self.assertEqual(rows[0], (0.0, "Intro"))
+        self.assertEqual(rows[0], (0.0, "Intro", ""))
+
+    def test_bar_labels_and_short_words(self):
+        rows = make.parse_timestamps("0:00 Intro\n0:29 Scoring the crust | Scoring\n0:40 The crust sings")
+        self.assertEqual(rows[1], (29.0, "Scoring the crust", "Scoring"))
+        self.assertEqual([make.short_word(t) for t in ("The crust sings", "Into the oven", "Morning", "夜の市場")],
+                         ["Crust", "Oven", "", ""])
 
     def test_refusals(self):
         with self.assertRaises(SystemExit):
@@ -55,7 +61,8 @@ class EndToEnd(unittest.TestCase):
                               "--palette", "kiln", "--rider", "loaf"])
             self.assertEqual(code, 0)
             out = tmp / "out"
-            for name in ("with-bar.mp4", "overlay.mov", "receipt.md", "preview.png", "scene.json", "project.json"):
+            for name in ("with-bar.mp4", "overlay.mov", "receipt.md", "preview.png", "preview-closeup.png", "scene.json",
+                         "project.json"):
                 self.assertTrue((out / name).is_file(), name)
             receipt = json.loads((out / "delivery" / "receipt.json").read_text(encoding="utf-8"))
             self.assertTrue(receipt["passed"])
@@ -68,6 +75,22 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual([c["title"] for c in project["chapters"]], ["Opening", "Middle", "Ending"])
             with self.assertRaises(SystemExit):   # never writes into a folder that holds results
                 make.main([str(film), str(tmp / "chapters.txt"), "-o", str(out)])
+            self.assertEqual(make.free_folder(out), tmp / "out-2")
+
+    def test_looks_sheet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            film = tmp / "clip.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=24:duration=4",
+                            "-c:v", "libx264", "-pix_fmt", "yuv420p", str(film)], check=True)
+            (tmp / "chapters.txt").write_text("0:00 Opening\n0:02 Ending | End\n", encoding="utf-8")
+            self.assertEqual(make.main([str(film), str(tmp / "chapters.txt"), "-o", str(tmp / "looks"), "--looks"]), 0)
+            from PIL import Image
+            with Image.open(tmp / "looks" / "looks.png") as im:
+                self.assertGreaterEqual(im.width, 1280)
+            self.assertFalse((tmp / "looks" / "with-bar.mp4").exists())
+            project = json.loads((tmp / "looks" / "project.json").read_text(encoding="utf-8"))
+            self.assertEqual(project["chapters"][1]["bar"], "End")
 
 
 if __name__ == "__main__":

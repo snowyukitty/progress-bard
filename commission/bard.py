@@ -404,6 +404,21 @@ def render(a,out,manifest,score,also=()):
             print(f"Proof has {actual} of {frames} requested frames. Inspect source timing.",file=sys.stderr)
 
 
+def shown(path):
+    """A path as a receipt prints it: relative to the working directory the replay runs from when it
+    lies inside it, otherwise with the home directory written as ~, so a receipt never carries the
+    user's name or a temporary folder's."""
+    path = Path(path).absolute()
+    try:
+        return path.relative_to(Path.cwd()).as_posix()
+    except ValueError:
+        pass
+    try:
+        return "~/" + path.relative_to(Path.home()).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
 def host_identity():
     return {"progress_bard": VERSION, "bard.py": digest(HERE/"bard.py"), "score.py": digest(HERE/"score.py"),
             "Pillow": PIL_VERSION, "ffmpeg": run(["ffmpeg","-version"]).decode(errors="replace").splitlines()[0]}
@@ -523,15 +538,15 @@ def deliver(a, out, manifest, score):
     (out/"progress-contract.txt").write_text(progress_summary(contract) + "\n", encoding="utf8", newline="\n")
     bar_ok = contract["passed"] or bool(getattr(a, "allow_non_bar", False))
     ok &= bar_ok
-    command = ["python", "commission/bard.py", "render", a.job.as_posix(), a.scene.as_posix(), "-o", "NEW.mov",
-               "--font", score.font.as_posix(), "--face", str(score.face), "--size", f"{width}x{height}", "--fps", str(rate)]
+    command = ["python", "commission/bard.py", "render", shown(a.job), shown(a.scene), "-o", "NEW.mov",
+               "--font", shown(score.font), "--face", str(score.face), "--size", f"{width}x{height}", "--fps", str(rate)]
     if score.emoji and a.emoji_font:
-        command += ["--emoji-font", score.emoji.as_posix()]
+        command += ["--emoji-font", shown(score.emoji)]
     receipt = {
-        "passed": bool(ok), "host": host_identity(), "scene": a.scene.as_posix(), "scene_sha256": digest(a.scene),
+        "passed": bool(ok), "host": host_identity(), "scene": shown(a.scene), "scene_sha256": digest(a.scene),
         "scene_version": score.version, "project_sha256": manifest["project_sha256"], "source": src,
-        "font": score.font.as_posix(), "face": score.face, "font_sha256": score.font_hash,
-        "emoji_font": score.emoji.as_posix() if score.emoji else None, "emoji_font_sha256": score.emoji_hash,
+        "font": shown(score.font), "face": score.face, "font_sha256": score.font_hash,
+        "emoji_font": shown(score.emoji) if score.emoji else None, "emoji_font_sha256": score.emoji_hash,
         "master": {"file": "master.mov", "codec": "qtrle", "pix_fmt": "argb", "width": width, "height": height,
                    "fps": str(rate), "frames": frames, "sha256": digest(master)},
         "terminal_still_matches": terminal_ok, "frame_checks": rows,
@@ -543,7 +558,7 @@ def deliver(a, out, manifest, score):
     }
     save(out/"receipt.json", receipt)
     lines = [f"# Delivery receipt · {'PASS' if ok else 'FAIL'}", "",
-             f"- Scene: `{a.scene.as_posix()}` (v{score.version}, sha256 {receipt['scene_sha256'][:16]}…)",
+             f"- Scene: `{shown(a.scene)}` (v{score.version}, sha256 {receipt['scene_sha256'][:16]}…)",
              f"- Master: `master.mov`, QuickTime Animation ARGB, {width}×{height}, {rate} fps, {frames} frames",
              f"- Font: {score.font.name} face {score.face} (sha256 {score.font_hash[:16]}…)" +
              (f"; emoji {score.emoji.name}" if score.emoji else ""),
