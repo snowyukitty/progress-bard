@@ -55,7 +55,7 @@ class EndToEnd(unittest.TestCase):
                               "--palette", "kiln", "--rider", "loaf"])
             self.assertEqual(code, 0)
             out = tmp / "out"
-            for name in ("with-bar.mp4", "overlay.mov", "receipt.md", "scene.json", "project.json"):
+            for name in ("with-bar.mp4", "overlay.mov", "receipt.md", "preview.png", "scene.json", "project.json"):
                 self.assertTrue((out / name).is_file(), name)
             receipt = json.loads((out / "delivery" / "receipt.json").read_text(encoding="utf-8"))
             self.assertTrue(receipt["passed"])

@@ -12,7 +12,8 @@ python make.py my-film.mp4 chapters.txt -o out/my-film --skin paper --palette ki
 
 `chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,
 …). Out come `with-bar.mp4`, the film with its bar and its own sound, and `overlay.mov`, the bar alone
-with transparency for any editor, plus a receipt of what was checked.
+with transparency for any editor, plus `preview.png` (one frame, to check the look) and a receipt of
+what was checked.
 
 ![Title Strip skins](docs/media/title-strip-0.10-skins.png)
 

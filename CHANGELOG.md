@@ -7,7 +7,7 @@ what each one added.
 
 - **`make.py`**: a film and the chapter list a creator already writes for YouTube (`0:00 Intro` …) in;
   `with-bar.mp4` (the film with its bar, original sound kept), `overlay.mov` (the bar alone, with
-  alpha) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
+  alpha), `preview.png` (one frame halfway through the middle chapter) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
   Japanese, Korean), accepts a project `.json` too, and never writes into a folder that holds results.
 - **A `paper` skin**: each chapter a scissor-cut slip laid over the last with a soft shadow; the current
   slip lifts off the page on its cut. Square-cornered like every skin; it keeps the progress contract
@@ -19,6 +19,8 @@ what each one added.
 - **desk_parity** now judges shapes by alpha coverage. The narrow strip's old 0.866 came from a
   half-covered edge row thresholded into a full disagreement, not from a drawing difference (#1).
 - `commission/contract.py` no longer fails on a Windows console that cannot print `≥`.
+- The gallery fits a 390 px phone (its picks grid asked for 520 px), and the gallery, the desk and the
+  edge preview have square corners like the bars they show.
 
 ## 0.9 — skins, palettes, riders and a gallery
 

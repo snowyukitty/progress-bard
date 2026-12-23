@@ -14,6 +14,7 @@ or a Progress Bard project (.json). OUT receives:
     with-bar.mp4     the film with the bar burned in, original audio kept
     overlay.mov      the bar alone: QuickTime Animation with alpha, for any editor
     receipt.md       what was checked: decoded frames against independent renders, the progress contract
+    preview.png      one frame of the film with its bar, halfway through the middle chapter
     scene.json       the bar as an editable scene (open it on the desk: commission/bard.py desk)
     project.json, job/, delivery/   the inputs and the full delivery record
 
@@ -160,6 +161,18 @@ def step(label, args, log):
     return p.stdout
 
 
+def preview_time(project):
+    """Halfway through the chapter that holds the film's midpoint: the bar is well under way and the
+    current title sits in the middle of its own chapter."""
+    duration = float(project["duration"])
+    starts = [float(c["start"]) for c in project["chapters"]] + [duration]
+    mid = duration / 2
+    for a, b in zip(starts, starts[1:]):
+        if a <= mid < b:
+            return (a + b) / 2
+    return mid
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -217,6 +230,9 @@ def main(argv=None):
                                                    "-shortest", "-movflags", "+faststart", out / "with-bar.mp4"], log)
             else:
                 shutil.copyfile(proof, out / "with-bar.mp4")
+            at = preview_time(project)
+            step("saving a preview frame", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", out / "with-bar.mp4",
+                                            "-frames:v", "1", out / "preview.png"], log)
 
     receipt = json.loads((out / "delivery" / "receipt.json").read_text(encoding="utf-8"))
     checks = receipt["frame_checks"]
@@ -227,6 +243,7 @@ def main(argv=None):
           f" · progress contract {'pass' if contract['passed'] else 'FAIL'}")
     if not a.no_film:
         print(f"  {out / 'with-bar.mp4'}   the film with its bar")
+        print(f"  {out / 'preview.png'}   one frame of it, to check the look or share")
     print(f"  {out / 'overlay.mov'}   the bar alone, with alpha, for an editor")
     print(f"  {out / 'receipt.md'}   what was checked")
     print(f"Change the look: python commission/bard.py desk {out / 'job'} {out / 'scene.json'} -o {out / 'desk.html'}"
