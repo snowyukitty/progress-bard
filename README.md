@@ -76,10 +76,14 @@ Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprob
 git clone https://github.com/snowyukitty/progress-bard && cd progress-bard
 python -m pip install "Pillow>=10.1" numpy regex
 
-# One command, on the bundled 46-second example film
-python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt -o out/first --skin paper
-# open out/first/with-bar.mp4; run it again and the results go to a new folder unless you name one
+# On the bundled 46-second example film: first every look, then the film with its bar
+python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt --looks --palette kiln
+python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt --skin paper --palette kiln
 ```
+
+The first command writes `out/overnight-proof-looks/looks.png`, the second `out/overnight-proof/with-bar.mp4`
+and the rest. Run one again and its results go to a new folder (`out/overnight-proof-2`, …) unless you
+name one with `-o`. For your own film, put your film and its timestamp list in place of the example's.
 
 `make.py` finds a font that can write your chapter titles (Latin, Chinese, Japanese or Korean) and
 uses several cores for long films. The rest of this section is the toolkit underneath it, for when you
