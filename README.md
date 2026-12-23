@@ -2,23 +2,45 @@
 
 **Chapter progress bars burned into a film.** A thin bar on the edge of the picture shows the whole
 film, every chapter at its true length and where you are now, so a viewer who glances at any frame
-knows how far through they are and which part is playing.
+knows how far through they are and, where the names fit, which part is playing.
 
-The bar is part of the picture, so it stays when a player hides its controls and travels with the
-file wherever it is posted. Everything runs locally: no account, server or model.
+**Why not the player's own chapters?** Player chapters belong to one player and appear only while its
+controls are showing. This bar is part of the picture: it stays when the controls hide, and it travels
+with the file into embeds, reposts, downloads and projectors. Everything runs locally: no account,
+server or model.
 
 ```sh
-python make.py my-film.mp4 chapters.txt --looks            # every skin on a frame of your film, in seconds
-python make.py my-film.mp4 chapters.txt --skin paper       # the film with its bar, in out/my-film
+python make.py my-film.mp4 chapters.txt --looks         # looks.png: every skin on a frame of your film, in seconds
+python make.py my-film.mp4 chapters.txt --skin paper    # the film with its bar, in out/my-film
 ```
 
 `chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,
-…). Out come `with-bar.mp4`, the film with its bar and its own sound (the picture is re-encoded with
-H.264 at high quality; keep your original), `overlay.mov`, the bar alone as QuickTime Animation with an
-alpha channel, to lay over your edit in an editor that reads it, `preview.png`, one frame to check the
-look (`preview-closeup.png` draws its bar again at a larger size), and a receipt of what was checked. A title too long for its segment shows a shorter word; choose
-the word yourself with `1:05 The kitchen at dawn | Kitchen`. Before rendering, `make.py` lists every
-chapter that will not show its full title.
+…). A title too long for its segment shows its first real word; choose the words yourself with
+`1:05 The kitchen at dawn | Kitchen`. Before rendering, `make.py` lists every chapter that will not
+show its full title.
+
+| Out | What it is |
+|---|---|
+| `with-bar.mp4` | your film with its bar and its own sound; the picture is re-encoded with H.264 at high quality, so keep your original |
+| `overlay.mov` | the bar alone, QuickTime Animation with an alpha channel, to lay over your edit in an editor that reads it |
+| `preview.png`, `preview-closeup.png` | one frame to check the look, and the bar in that frame drawn again at a larger size |
+| `receipt.md` | what was checked: decoded frames on both sides of every chapter start against independent renders |
+| `looks.png`, `looks-closeup.png` | with `--looks` only: every skin on the same frame, full width and close up (in `out/FILM-looks`) |
+
+| Option | Default | Choices |
+|---|---|---|
+| `--skin` | `classic` | `classic`, `paper`, `tape`, `sprocket`, `ink`, `pixel`, `tabs` |
+| `--palette` | `original` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln`, `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
+| `--rider` | `crab` | `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or a rider file |
+| `--place` | `top` | `top` (clear of subtitles) or `bottom` |
+| `--names` | `auto` | `inside` (names in the bar), `none` (a narrow strip without text), `auto` decides from the room each chapter has |
+| `-o` | `out/FILM` | any new folder; `make.py` never writes into a folder that holds results |
+
+Rendering takes real time: it grows with the film's length and resolution, and a 1080p film takes a
+few times its own length on a laptop.
+
+**On a phone held upright** the bar, its colours and the playhead stay visible, but the chapter names
+become too small to read; they are for larger screens and full-screen viewing.
 
 ![Title Strip skins](docs/media/title-strip-0.10-skins.png)
 
@@ -54,7 +76,7 @@ Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprob
 git clone https://github.com/snowyukitty/progress-bard && cd progress-bard
 python -m pip install "Pillow>=10.1" numpy regex
 
-# One command, on the bundled 46-second example film (under a minute on a laptop)
+# One command, on the bundled 46-second example film
 python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt -o out/first --skin paper
 # open out/first/with-bar.mp4; run it again and the results go to a new folder unless you name one
 ```

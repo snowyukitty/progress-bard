@@ -89,6 +89,7 @@ class EndToEnd(unittest.TestCase):
             with Image.open(tmp / "looks" / "looks.png") as im:
                 self.assertGreaterEqual(im.width, 1280)
             self.assertFalse((tmp / "looks" / "with-bar.mp4").exists())
+            self.assertTrue((tmp / "looks" / "looks-closeup.png").is_file())
             project = json.loads((tmp / "looks" / "project.json").read_text(encoding="utf-8"))
             self.assertEqual(project["chapters"][1]["bar"], "End")
 

@@ -208,9 +208,8 @@ def step(label, args, log):
     return p.stdout
 
 
-def preview_time(project):
-    """Halfway through the chapter that holds the film's midpoint: the bar is well under way and the
-    current title sits in the middle of its own chapter."""
+def middle_time(project):
+    """Halfway through the chapter that holds the film's midpoint."""
     duration = float(project["duration"])
     starts = [float(c["start"]) for c in project["chapters"]] + [duration]
     mid = duration / 2
@@ -220,26 +219,78 @@ def preview_time(project):
     return mid
 
 
-def closeup(out, at, place, font, face):
-    """The bar around the playhead in the preview frame, drawn again by the same renderer at a larger
-    size over the frame enlarged by whole pixels: the design itself at a readable size, not an upscale
-    of a few video pixels."""
+def frame_at(film, t):
+    """One frame of the film as a PIL image (RGB)."""
+    import io
+    from PIL import Image
+    png = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(film), "-frames:v", "1",
+                          "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True).stdout
+    return Image.open(io.BytesIO(png)).convert("RGB")
+
+
+def preview_time(project, film=None):
+    """The moment to show: the middle of a chapter in the body of the film (a fifth to 85% through, so
+    the bar is well under way) whose picture is the most colourful and detailed. Without the film, the
+    middle of the chapter that holds the film's midpoint."""
+    if film is None:
+        return middle_time(project)
+    import numpy as np
+    from PIL import ImageFilter
+    duration = float(project["duration"])
+    starts = [float(c["start"]) for c in project["chapters"]] + [duration]
+    candidates = [(a + b) / 2 for a, b in zip(starts, starts[1:]) if 0.2 * duration <= (a + b) / 2 <= 0.85 * duration]
+    best, best_score = middle_time(project), -1.0
+    for t in candidates:
+        try:
+            im = frame_at(film, t).resize((320, 180))
+        except Exception:
+            continue
+        x = np.asarray(im, float)
+        rg, yb = x[..., 0] - x[..., 1], 0.5 * (x[..., 0] + x[..., 1]) - x[..., 2]
+        colour = np.hypot(rg.std(), yb.std()) + 0.3 * np.hypot(rg.mean(), yb.mean())
+        edges = np.asarray(im.convert("L").filter(ImageFilter.FIND_EDGES), float).mean()
+        if colour + 4 * edges > best_score:
+            best, best_score = t, colour + 4 * edges
+    return best
+
+
+def bar_window(project, at, width):
+    """The stretch of the bar around the playhead: from the start of the chapter before the current one
+    to the end of the one after, so it starts and ends on a cut; between 20% and 60% of the width."""
+    duration = float(project["duration"])
+    starts = [float(c["start"]) for c in project["chapters"]] + [duration]
+    k = max(i for i, s in enumerate(starts[:-1]) if s <= at)
+    a, b = starts[max(0, k - 1)] / duration * width, starts[min(len(starts) - 1, k + 2)] / duration * width
+    lo, hi = 0.2 * width, 0.6 * width
+    if b - a < lo or b - a > hi:
+        span = min(max(b - a, lo), hi)
+        centre = at / duration * width if b - a > hi else (a + b) / 2
+        a = min(max(0, centre - span / 2), width - span)
+        b = a + span
+    return round(a), round(b)
+
+
+def draw_closeup(clean, project, scene, at, font, face, place):
+    """The bar around the playhead, drawn again by the same renderer at a larger size over the frame
+    enlarged by whole pixels: the design itself at a readable size, not an upscale of video pixels."""
     from PIL import Image
     sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "commission")]
     from score import Score
-    project = json.loads((out / "job" / "project.json").read_text(encoding="utf-8"))
-    scene = json.loads((out / "scene.json").read_text(encoding="utf-8"))
-    with Image.open(out / "frame-clean.png") as clean:   # the film's own frame at the preview time
-        w, h = clean.size
-        k = max(1, min(4, -(-2400 // w)))
-        big = clean.convert("RGBA").resize((w * k, h * k), Image.NEAREST)
+    w, h = clean.size
+    k = max(1, min(4, -(-2400 // w)))
+    big = clean.convert("RGBA").resize((w * k, h * k), Image.NEAREST)
     big.alpha_composite(Score(project, scene, str(font), face).frame(at, w * k, h * k)[0])
     W, H = big.size
-    band = round(W * 0.06)
-    span = round(W * 0.45)
-    x0 = min(max(0, round(at / float(project["duration"]) * W) - span // 2), W - span)
-    box = (x0, 0, x0 + span, band) if place == "top" else (x0, H - band, x0 + span, H)
-    big.crop(box).convert("RGB").save(out / "preview-closeup.png")
+    band = round(W * 0.046)   # the bar, its rider and a little of the picture
+    x0, x1 = bar_window(project, at, W)
+    box = (x0, 0, x1, band) if place == "top" else (x0, H - band, x1, H)
+    return big.crop(box).convert("RGB")
+
+
+def closeup(out, film, at, place, font, face):
+    project = json.loads((out / "job" / "project.json").read_text(encoding="utf-8"))
+    scene = json.loads((out / "scene.json").read_text(encoding="utf-8"))
+    draw_closeup(frame_at(film, at), project, scene, at, font, face, place).save(out / "preview-closeup.png")
 
 
 def free_folder(out):
@@ -259,7 +310,7 @@ def looks(film, out, project, font, a, width, height):
     from PIL import Image, ImageDraw, ImageFont
     sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "commission")]
     from score import Score
-    at = preview_time(project)
+    at = preview_time(project, film)
     with open(out / "make.log", "w", encoding="utf-8") as log:
         step("sampling the film", [PY, "commission/bard.py", "prepare", film, out / "project.json", "-o", out / "job"], log)
         frame_png = out / "frame.png"
@@ -282,11 +333,12 @@ def looks(film, out, project, font, a, width, height):
             picture.alpha_composite(Score(job_project, scene, font, a.face).frame(at, width, height)[0])
             band = max(40, round(width * 0.056))
             box = (0, 0, width, band) if a.place == "top" else (0, height - band, width, height)
-            rows.append((skin, picture.crop(box)))
+            rows.append((skin, picture.crop(box), draw_closeup(Image.open(frame_png), job_project, scene, at, font,
+                                                              a.face, a.place)))
     W = max(1280, min(1600, width))
     caption = ImageFont.truetype(str(font), 22, index=a.face)
     tiles = []
-    for skin, img in rows:
+    for skin, img, _ in rows:
         img = img.resize((W, round(img.height * W / img.width)), Image.LANCZOS)
         tile = Image.new("RGB", (W, img.height + 40), "#FFFCF6")
         tile.paste(img.convert("RGB"), (0, 40))
@@ -298,8 +350,26 @@ def looks(film, out, project, font, a, width, height):
         sheet.paste(tile, (0, y))
         y += tile.height + 6
     sheet.save(out / "looks.png")
+    # The same skins close up: the bar around the playhead, drawn large, one under the next.
+    CW = max(img.width for _, _, img in rows)
+    near = []
+    for skin, _, img in rows:
+        img = img.resize((CW, round(img.height * CW / img.width)), Image.LANCZOS) if img.width != CW else img
+        tile = Image.new("RGB", (CW, img.height + 48), "#FFFCF6")
+        tile.paste(img, (0, 48))
+        ImageDraw.Draw(tile).text((16, 10), f"--skin {skin}", font=ImageFont.truetype(str(font), 26, index=a.face),
+                                  fill="#221B15")
+        near.append(tile)
+    sheet = Image.new("RGB", (CW, sum(t.height + 8 for t in near) - 8), "#D7C9B4")
+    y = 0
+    for tile in near:
+        sheet.paste(tile, (0, y))
+        y += tile.height + 8
+    sheet.save(out / "looks-closeup.png")
+    extra = "".join(f" --{k} {v}" for k, v, d in (("palette", a.palette, "original"), ("rider", a.rider, "crab")) if v != d)
     print(f"\n  {out / 'looks.png'}   every skin at {at:.1f}s, palette {a.palette}, rider {a.rider}")
-    print(f"Then: python make.py {a.film} {a.chapters} --skin paper   (or any skin above)")
+    print(f"  {out / 'looks-closeup.png'}   the same, the bar around the playhead drawn large")
+    print(f"Then: python make.py {a.film} {a.chapters} --skin paper{extra}   (or any skin above)")
     return 0
 
 
@@ -369,13 +439,10 @@ def main(argv=None):
                                                    "-shortest", "-movflags", "+faststart", out / "with-bar.mp4"], log)
             else:
                 shutil.copyfile(proof, out / "with-bar.mp4")
-            at = preview_time(project)
+            at = preview_time(project, film)
             step("saving a preview frame", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", out / "with-bar.mp4",
                                             "-frames:v", "1", out / "preview.png"], log)
-            step("taking the same frame without the bar", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", film,
-                                                           "-frames:v", "1", out / "frame-clean.png"], log)
-            closeup(out, at, a.place, font, a.face)
-            (out / "frame-clean.png").unlink()
+            closeup(out, film, at, a.place, font, a.face)
 
     receipt = json.loads((out / "delivery" / "receipt.json").read_text(encoding="utf-8"))
     checks = receipt["frame_checks"]

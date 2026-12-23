@@ -7,7 +7,7 @@ what each one added.
 
 - **`make.py`**: a film and the chapter list a creator already writes for YouTube (`0:00 Intro` …) in;
   `with-bar.mp4` (the film with its bar, original sound kept), `overlay.mov` (the bar alone, with
-  alpha), `preview.png` (one frame halfway through the middle chapter) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
+  alpha), `preview.png` (a colourful, detailed frame from the middle of a chapter in the body of the film) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
   Japanese, Korean), accepts a project `.json` too, and never writes into a folder that holds results
   (without `-o` it picks `out/FILM`, then `out/FILM-2`, …).
 - **Chapter names that fit**: `0:29 Scoring the crust | Scoring` gives a chapter a word of your own for
@@ -15,7 +15,7 @@ what each one added.
   a blank segment. Before the long render, `make.py` lists every chapter that will not show its title.
 - **`preview-closeup.png`**: the bar around the playhead in the preview frame, drawn again by the same renderer at up to four times the size, crisp enough to read and share.
 - **`make.py --looks`**: every skin on a frame of your own film, in the palette and rider you chose,
-  in about half a minute, before you commit to a full render.
+  in seconds, before you commit to a full render; `looks-closeup.png` shows each skin's bar close up.
 - **A `paper` skin**: each chapter a scissor-cut slip laid over the last with a soft shadow; the current
   slip lifts off the page on its cut, and with names the slips are nearly opaque, like paper. Square-cornered like every skin; it keeps the progress contract
   on all three example films in every palette.
