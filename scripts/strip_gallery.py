@@ -268,7 +268,12 @@ PAGE = r"""<!DOCTYPE html>
   .transport { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; }
   .transport button { width: 38px; height: 34px; border: 1px solid var(--line);
                       background: var(--panel); color: var(--ink); font-size: 15px; cursor: pointer; }
-  .transport input[type=range] { flex: 1; accent-color: var(--ink); }
+  .transport input[type=range] { flex: 1; -webkit-appearance: none; appearance: none; height: 22px; background: transparent; }
+  .transport input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--mute); }
+  .transport input[type=range]::-moz-range-track { height: 4px; background: var(--mute); }
+  .transport input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 20px; margin-top: -8px; background: var(--ink); border: 0; border-radius: 0; }
+  .transport input[type=range]::-moz-range-thumb { width: 10px; height: 20px; background: var(--ink); border: 0; border-radius: 0; }
+  .transport input[type=range]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .transport .time { font-variant-numeric: tabular-nums; color: var(--mute); font-size: 13px; min-width: 96px; text-align: right; }
   .transport select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: 5px; }
   .now { color: var(--mute); font-size: 13px; min-height: 20px; }

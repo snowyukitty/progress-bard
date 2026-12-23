@@ -28,7 +28,7 @@ what each one added.
 - `commission/contract.py` no longer fails on a Windows console that cannot print `≥`.
 - Receipts print paths relative to where the replay runs, or under `~`, never a user or temporary folder name.
 - The gallery fits a 390 px phone (its picks grid asked for 520 px), and the gallery, the desk and the
-  edge preview have square corners like the bars they show.
+  edge preview have square corners like the bars they show, the time slider's handle included.
 
 ## 0.9 — skins, palettes, riders and a gallery
 
