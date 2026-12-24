@@ -373,7 +373,7 @@ def free_folder(out):
 
 
 LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
-HEAD = 90   # the label above each close-up: the flag, then what it is for, large enough to read on a phone
+HEAD_SHARE = 0.116   # the label above each close-up, as a share of the sheet width: readable on a phone at any width
 # The other two choices, each shown close up in the chosen skin by --looks.
 PALETTES = {"vellum": "light, for bright footage (the default)", "original": "smoky and dark, for mixed footage",
             "pastel": "soft and light, for gentle films", "risograph": "punchy print colours, for lively films",
@@ -483,15 +483,18 @@ def looks(film, out, project, font, a, width, height):
     sheet.save(out / "looks.png")
     # The same skins close up: the bar around the playhead, drawn large, one under the next.
     CW = max(img.width for _, _, img in rows)
+    HEAD = int(CW * HEAD_SHARE + 0.5)   # 90 px on a 775 px sheet; the film reads the sheets with the same rule
+    unit = CW / 775
 
     def head(tile, name, words):   # every close-up sheet's label: the flag, and below it what it is for
         draw = ImageDraw.Draw(tile)
-        draw.text((16, 8), name, font=ImageFont.truetype(str(font), 34, index=a.face), fill="#221B15")
-        small = ImageFont.truetype(str(font), 26, index=a.face)
-        while small.size > 14 and draw.textlength(words, font=small) > tile.width - 32:
+        pad = round(16 * unit)
+        draw.text((pad, round(8 * unit)), name, font=ImageFont.truetype(str(font), round(34 * unit), index=a.face), fill="#221B15")
+        small = ImageFont.truetype(str(font), round(26 * unit), index=a.face)
+        while small.size > 14 and draw.textlength(words, font=small) > tile.width - 2 * pad:
             small = small.font_variant(size=small.size - 1)
         if words:
-            draw.text((16, 54), words, font=small, fill="#7A6A58")
+            draw.text((pad, round(54 * unit)), words, font=small, fill="#7A6A58")
     near = []
     for skin, _, img in rows:
         img = img.resize((CW, round(img.height * CW / img.width)), Image.LANCZOS) if img.width != CW else img
@@ -530,7 +533,7 @@ def looks(film, out, project, font, a, width, height):
                 side = round(bar.height * 1.3)
                 x = min(max(0, round(ph * CW) - side // 2), CW - side)
                 # from the slip's lower edge (its name would only show cut off) down past the rider
-                top, keep = round(bar.height * 0.36), round(bar.height * 0.8)
+                top, keep = round(bar.height * 0.36), round(bar.height * 0.86)
                 side = round((keep - top) * 2.4)
                 x = min(max(0, round(ph * CW) - side // 2), CW - side)
                 big = bar.crop((x, top, x + side, keep)).resize((cell, round((keep - top) * cell / side)), Image.LANCZOS)
