@@ -190,6 +190,7 @@ python -B tests/test_strip_skins.py
 python -B tests/test_film_palette.py
 python -B tests/test_make.py
 python tests/formula_parity.py
+python tests/overlay_in_mlt.py --melt MELT FILM OUT   # overlay.mov in Shotcut's engine, see Status
 python tests/desk_parity.py --font FONT     # needs Playwright and Chromium (setup in cli/README.md)
 ```
 
@@ -207,9 +208,12 @@ private footage. In a pull request, say which of the tests above you ran.
 ## Status
 
 Version 0.10. Tested on Windows 11 with Python 3.12 and FFmpeg 5.0 and 9.1; other platforms are expected to
-work but are less tested. A first-time-viewer study of chapter labels has not been run. `overlay.mov` has
-not been tried in any editor yet, so import, scrubbing and colour there are unverified. The example films are
-drawn, not filmed: run `--looks` on your own footage to judge a skin on camera images.
+work but are less tested. A first-time-viewer study of chapter labels has not been run. `overlay.mov` has been
+laid over its film by MLT 7.43, the engine of Shotcut 26.11 and Kdenlive (`tests/overlay_in_mlt.py`, with the
+`melt` that Shotcut ships): from the start and after a seek into the middle, the bar lands where `make.py`
+burns it, within encoder noise. Shotcut's own window, other editors, and colour management there have not
+been tried. The example films are drawn, not filmed: run `--looks` on your own footage to judge a skin on
+camera images.
 
 ## Licence
 
