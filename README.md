@@ -82,9 +82,11 @@ classic strip) passes; check your own take with `commission/contract.py` (below)
 
 ### Try it
 
-Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprobe on PATH. Check with
-`python --version`, `ffmpeg -version` and `ffprobe -version`; if FFmpeg is missing, install it from
-ffmpeg.org or your package manager (`winget install Gyan.FFmpeg`, `brew install ffmpeg`, `sudo apt install ffmpeg python3-venv`).
+Git, Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprobe on PATH. Check with
+`python --version` (`python3 --version` on macOS and Linux), `ffmpeg -version` and `ffprobe -version`; if
+FFmpeg is missing, install it from ffmpeg.org or your package manager (`winget install Gyan.FFmpeg`, then open
+a new terminal; `brew install ffmpeg`; `sudo apt install ffmpeg python3-venv`). Without Git, use Code >
+Download ZIP on the GitHub page, unpack it and open a terminal in that folder.
 
 ```sh
 git clone https://github.com/snowyukitty/progress-bard
@@ -201,8 +203,9 @@ private footage. In a pull request, say which of the tests above you ran.
 ## Status
 
 Version 0.10. Tested on Windows 11 with Python 3.12 and FFmpeg 5.0 and 9.1; other platforms are expected to
-work but are less tested. A first-time-viewer study of chapter labels has not been run, and colour
-fidelity in specific editing applications is unverified.
+work but are less tested. A first-time-viewer study of chapter labels has not been run. `overlay.mov` has
+not been tried in any editor yet, so import, scrubbing and colour there are unverified. The example films are
+drawn, not filmed: run `--looks` on your own footage to judge a skin on camera images.
 
 ## Licence
 
