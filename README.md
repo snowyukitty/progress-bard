@@ -200,7 +200,7 @@ private footage. In a pull request, say which of the tests above you ran.
 
 ## Status
 
-Version 0.10. Tested on Windows 11 with Python 3.12 and FFmpeg 5; other platforms are expected to
+Version 0.10. Tested on Windows 11 with Python 3.12 and FFmpeg 5.0 and 9.1; other platforms are expected to
 work but are less tested. A first-time-viewer study of chapter labels has not been run, and colour
 fidelity in specific editing applications is unverified.
 
