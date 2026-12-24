@@ -310,7 +310,7 @@ def bar_window(project, at, width):
     return round(a), round(b)
 
 
-def draw_closeup(clean, project, scene, at, font, face, place):
+def draw_closeup(clean, project, scene, at, font, face, place, band=None):
     """The bar around the playhead, drawn again by the same renderer at a larger size over the frame
     enlarged by whole pixels: the design itself at a readable size, not an upscale of video pixels."""
     from PIL import Image
@@ -319,10 +319,19 @@ def draw_closeup(clean, project, scene, at, font, face, place):
     w, h = clean.size
     k = max(1, min(4, -(-2400 // w)))
     big = clean.convert("RGBA").resize((w * k, h * k), Image.NEAREST)
-    big.alpha_composite(Score(project, scene, str(font), face).frame(at, w * k, h * k)[0])
+    layer = Score(project, scene, str(font), face).frame(at, w * k, h * k)[0]
+    big.alpha_composite(layer)
     W, H = big.size
-    band = round(W * 0.031)   # the bar, its rider and a sliver of the picture
     x0, x1 = bar_window(project, at, W)
+    # the bar, its rider and a sliver of the picture: at least 3.1 % of the width, and always the whole
+    # drawing in this window (a skin whose current slip steps out carries its rider lower)
+    ink = layer.crop((x0, 0, x1, H)).getchannel("A").getbbox()
+    reach = (ink[3] if place == "top" else H - ink[1]) if ink else 0
+    need = min(H, max(round(W * 0.031), reach + round(W * 0.01)))
+    if band is None:
+        band = need
+    elif band == "measure":
+        return need
     trim = round(W * 0.0015)  # inside the cuts, so no corner of a neighbouring slip shows
     x0, x1 = (x0 + trim if x0 > 0 else 0), (x1 - trim if x1 < W else W)
     box = (x0, 0, x1, band) if place == "top" else (x0, H - band, x1, H)
@@ -380,8 +389,7 @@ def looks(film, out, project, font, a, width, height):
             picture.alpha_composite(Score(job_project, scene, font, a.face).frame(at, width, height)[0])
             band = max(40, round(width * 0.056))
             box = (0, 0, width, band) if a.place == "top" else (0, height - band, width, height)
-            rows.append((skin, picture.crop(box), draw_closeup(Image.open(frame_png), job_project, scene, at, font,
-                                                              a.face, a.place)))
+            rows.append((skin, picture.crop(box), (job_project, scene)))
     def label(draw, xy, skin, face):
         # The name, then what sets the skin apart, shrunk to fit the sheet. A strip without names keeps
         # only the edges, so its words would promise details it does not show: name only.
@@ -395,6 +403,10 @@ def looks(film, out, project, font, a, width, height):
         if words and draw.textlength(name + words, font=face) <= room:
             draw.text((xy[0] + draw.textlength(name, font=face), xy[1]), words, font=face, fill="#7A6A58")
 
+    # close-ups share one height, the most any skin needs, so the sheet's rows line up
+    common = max(draw_closeup(Image.open(frame_png), jp, sc, at, font, a.face, a.place, "measure") for _, _, (jp, sc) in rows)
+    rows = [(skin, crop, draw_closeup(Image.open(frame_png), jp, sc, at, font, a.face, a.place, common))
+            for skin, crop, (jp, sc) in rows]
     W = max(1280, min(1600, width))
     caption = ImageFont.truetype(str(font), 22, index=a.face)
     tiles = []
