@@ -14,8 +14,10 @@ server or model.
 First time? [Set it up and run the bundled example](#try-it). Then, on your own film:
 
 ```sh
-python make.py --looks my-film.mp4 chapters.txt         # looks.png: every skin on a frame of your film, in seconds
-python make.py --skin paper my-film.mp4 chapters.txt    # the film with its bar, in out/my-film
+# every skin on a frame of your film, in seconds: looks.png and looks-closeup.png in out/my-film-looks
+python make.py --looks --palette vellum my-film.mp4 chapters.txt
+# the film with its bar, in out/my-film (for a dark film, try --palette kiln)
+python make.py --skin paper --palette vellum my-film.mp4 chapters.txt
 ```
 
 Choose a skin from the comparison and pass its name to `--skin`; without it you get `classic`.
