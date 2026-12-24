@@ -373,7 +373,7 @@ def free_folder(out):
 
 
 LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
-HEAD_SHARE = 0.116   # the label above each close-up, as a share of the sheet width: readable on a phone at any width
+HEAD_SHARE = 0.13   # the label above each close-up, as a share of the sheet width: readable on a phone at any width
 # The other two choices, each shown close up in the chosen skin by --looks.
 PALETTES = {"vellum": "light, for bright footage (the default)", "original": "smoky and dark, for mixed footage",
             "pastel": "soft and light, for gentle films", "risograph": "punchy print colours, for lively films",
@@ -483,7 +483,7 @@ def looks(film, out, project, font, a, width, height):
     sheet.save(out / "looks.png")
     # The same skins close up: the bar around the playhead, drawn large, one under the next.
     CW = max(img.width for _, _, img in rows)
-    HEAD = int(CW * HEAD_SHARE + 0.5)   # 90 px on a 775 px sheet; the film reads the sheets with the same rule
+    HEAD = int(CW * HEAD_SHARE + 0.5)   # 101 px on a 775 px sheet; the film reads the sheets with the same rule
     unit = CW / 775
 
     def head(tile, name, words):   # every close-up sheet's label: the flag, and below it what it is for
