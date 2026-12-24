@@ -24,12 +24,14 @@ Everything runs locally with Python, Pillow, numpy and FFmpeg. A font is found a
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -328,14 +330,17 @@ def draw_closeup(clean, project, scene, at, font, face, place, band=None):
     ink = layer.crop((x0, 0, x1, H)).getchannel("A").getbbox()
     reach = (ink[3] if place == "top" else H - ink[1]) if ink else 0
     need = min(H, max(round(W * 0.031), reach + round(W * 0.01)))
-    if band is None:
-        band = need
-    elif band == "measure":
-        return need
     trim = round(W * 0.0015)  # inside the cuts, so no corner of a neighbouring slip shows
     x0, x1 = (x0 + trim if x0 > 0 else 0), (x1 - trim if x1 < W else W)
-    box = (x0, 0, x1, band) if place == "top" else (x0, H - band, x1, H)
-    return big.crop(box).convert("RGB")
+    window = big.crop((x0, 0, x1, H)).convert("RGB")
+    if band == "full":
+        return need, window
+    return to_band(window, need if band is None else band, place)
+
+
+def to_band(window, band, place):
+    """A close-up window cut to BAND rows at the bar's edge of the picture."""
+    return window.crop((0, 0, window.width, band) if place == "top" else (0, window.height - band, window.width, window.height))
 
 
 def closeup(out, film, at, place, font, face):
@@ -385,23 +390,53 @@ def looks(film, out, project, font, a, width, height):
         step("taking one frame", ["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-i", film, "-frames:v", "1",
                                   frame_png], log)
         names = [] if a.names == "auto" else ["--names", a.names]
-        rows = []
-        print(f"  drawing {len(LOOKS)} skins …", flush=True)
-        for skin in LOOKS:
-            scene_file = out / f"scene-{skin}.json"
-            p = subprocess.run([PY, "scripts/title_strip.py", "--film", out / "job", "--skin", skin, "--palette", a.palette,
-                                "--rider", a.rider, "--place", a.place, "--font", font, *names, "-o", scene_file],
-                               capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
-            log.write(p.stdout + p.stderr)
-            if p.returncode:
-                raise SystemExit(f"skin {skin} failed: {(p.stderr or p.stdout).strip()[-300:]}")
-            scene = json.loads(scene_file.read_text(encoding="utf-8"))
-            job_project = json.loads((out / "job" / "project.json").read_text(encoding="utf-8"))
-            picture = Image.open(frame_png).convert("RGBA").resize((width, height))
-            picture.alpha_composite(Score(job_project, scene, font, a.face).frame(at, width, height)[0])
+        jobs = ([("skin", s, s, a.palette, a.rider) for s in LOOKS] + [("palette", v, a.skin, v, a.rider) for v in PALETTES]
+                + [("rider", v, a.skin, a.palette, v) for v in RIDERS])
+
+        def make_scene(job):
+            kind, v, skin, palette, rider = job
+            scene_file = out / f"scene-{kind}-{v}.json"
+            return job, scene_file, subprocess.run(
+                [PY, "scripts/title_strip.py", "--film", out / "job", "--skin", skin, "--palette", palette, "--rider", rider,
+                 "--place", a.place, "--font", font, *names, "-o", scene_file],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+
+        print(f"  drawing {len(LOOKS)} skins, {len(PALETTES)} palettes and {len(RIDERS)} riders …", flush=True)
+        workers = min(8, os.cpu_count() or 4)
+        scenes = {}
+        with ThreadPoolExecutor(workers) as pool:
+            for (kind, v, *_), scene_file, p in pool.map(make_scene, jobs):
+                log.write(p.stdout + p.stderr)
+                if p.returncode:
+                    if kind == "skin":
+                        raise SystemExit(f"skin {v} failed: {(p.stderr or p.stdout).strip()[-300:]}")
+                    print(f"  ({kind} {v} skipped: {(p.stderr or p.stdout).strip()[-160:]})")
+                    continue
+                scenes[(kind, v)] = json.loads(scene_file.read_text(encoding="utf-8"))
+        job_project = json.loads((out / "job" / "project.json").read_text(encoding="utf-8"))
+        clean = Image.open(frame_png)
+        clean.load()
+
+        def full_width(skin):
+            picture = clean.convert("RGBA").resize((width, height))
+            picture.alpha_composite(Score(job_project, scenes[("skin", skin)], font, a.face).frame(at, width, height)[0])
             band = max(40, round(width * 0.056))
-            box = (0, 0, width, band) if a.place == "top" else (0, height - band, width, height)
-            rows.append((skin, picture.crop(box), (job_project, scene)))
+            return picture.crop((0, 0, width, band) if a.place == "top" else (0, height - band, width, height))
+
+        def close(key):
+            return key, draw_closeup(clean, job_project, scenes[key], at, font, a.face, a.place, "full")
+
+        with ThreadPoolExecutor(workers) as pool:
+            wide = list(pool.map(full_width, LOOKS))
+            closes = dict(pool.map(close, list(scenes)))
+
+        def shared(kind):   # the close-ups of one sheet, cut to one height, the most any of them needs
+            keys = [k for k in scenes if k[0] == kind]
+            common = max(closes[k][0] for k in keys)
+            return {k[1]: to_band(closes[k][1], common, a.place) for k in keys}
+
+        near_skin = shared("skin")
+        rows = [(skin, crop, near_skin[skin]) for skin, crop in zip(LOOKS, wide)]
     def label(draw, xy, skin, face):
         # The name, then what sets the skin apart, shrunk to fit the sheet. A strip without names keeps
         # only the edges, so its words would promise details it does not show: name only.
@@ -415,10 +450,6 @@ def looks(film, out, project, font, a, width, height):
         if words and draw.textlength(name + words, font=face) <= room:
             draw.text((xy[0] + draw.textlength(name, font=face), xy[1]), words, font=face, fill="#7A6A58")
 
-    # close-ups share one height, the most any skin needs, so the sheet's rows line up
-    common = max(draw_closeup(Image.open(frame_png), jp, sc, at, font, a.face, a.place, "measure") for _, _, (jp, sc) in rows)
-    rows = [(skin, crop, draw_closeup(Image.open(frame_png), jp, sc, at, font, a.face, a.place, common))
-            for skin, crop, (jp, sc) in rows]
     W = max(1280, min(1600, width))
     caption = ImageFont.truetype(str(font), 22, index=a.face)
     tiles = []
@@ -451,28 +482,16 @@ def looks(film, out, project, font, a, width, height):
     sheet.save(out / "looks-closeup.png")
 
     # Palettes and riders, each close up in the chosen skin: the other two choices, seen before the render.
-    job_project = json.loads((out / "job" / "project.json").read_text(encoding="utf-8"))
-    fw = Image.open(frame_png).size[0]
+    fw = clean.size[0]
     BW = fw * max(1, min(4, -(-2400 // fw)))   # the close-up's drawing width, as in draw_closeup
     x0, x1 = bar_window(job_project, at, BW)
     ph = (at / float(job_project["duration"]) * BW - x0) / (x1 - x0)   # the playhead, as a share of a close-up
     for kind, choices in (("palette", PALETTES), ("rider", RIDERS)):
-        print(f"  drawing {len(choices)} {kind}s …", flush=True)
-        drawn = []
-        for v in choices:
-            pick = {"palette": a.palette, "rider": a.rider, kind: v}
-            scene_file = out / f"scene-{kind}-{v}.json"
-            p = subprocess.run([PY, "scripts/title_strip.py", "--film", out / "job", "--skin", a.skin, "--palette",
-                                pick["palette"], "--rider", pick["rider"], "--place", a.place, "--font", font, *names,
-                                "-o", scene_file], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
-            if p.returncode:
-                print(f"  ({kind} {v} skipped: {(p.stderr or p.stdout).strip()[-160:]})")
-                continue
-            drawn.append((v, json.loads(scene_file.read_text(encoding="utf-8"))))
-        common = max(draw_closeup(Image.open(frame_png), job_project, sc, at, font, a.face, a.place, "measure") for _, sc in drawn)
+        near = shared(kind)
+        drawn = [(v, None) for v in choices if v in near]
         tiles = []
         for v, sc in drawn:
-            img = draw_closeup(Image.open(frame_png), job_project, sc, at, font, a.face, a.place, common)
+            img = near[v]
             img = img.resize((CW, round(img.height * CW / img.width)), Image.LANCZOS) if img.width != CW else img
             tile = Image.new("RGB", (CW, img.height + 48), "#FFFCF6")
             tile.paste(img, (0, 48))
@@ -495,8 +514,11 @@ def looks(film, out, project, font, a, width, height):
                 bar = tile.crop((0, 48, CW, tile.height))
                 side = round(bar.height * 1.3)
                 x = min(max(0, round(ph * CW) - side // 2), CW - side)
-                keep = round(bar.height * 0.8)   # the rider sits in the upper part; the rest is picture
-                big = bar.crop((x, 0, x + side, keep)).resize((cell, round(keep * cell / side)), Image.LANCZOS)
+                # from the slip's lower edge (its name would only show cut off) down past the rider
+                top, keep = round(bar.height * 0.36), round(bar.height * 0.8)
+                side = round((keep - top) * 1.6)
+                x = min(max(0, round(ph * CW) - side // 2), CW - side)
+                big = bar.crop((x, top, x + side, keep)).resize((cell, round((keep - top) * cell / side)), Image.LANCZOS)
                 c = Image.new("RGB", (cell, big.height + 48), "#FFFCF6")
                 c.paste(big, (0, 48))
                 d = ImageDraw.Draw(c)
