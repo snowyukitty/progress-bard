@@ -20,7 +20,7 @@ python make.py --looks my-film.mp4 chapters.txt
 python make.py my-film.mp4 chapters.txt
 ```
 
-Without options you get `paper` slips in the light, see-through `vellum` colours. To change the look, pass a
+Without options you get `paper` slips in the light `vellum` colours, nearly opaque under the names. To change the look, pass a
 name from the comparison to `--skin`, and a colour set to `--palette`.
 
 `chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,

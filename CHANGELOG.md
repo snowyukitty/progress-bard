@@ -5,24 +5,25 @@ what each one added.
 
 ## 0.10 — one command, cut paper, and faster
 
-- **`overlay.mov` in an editor's engine**: `tests/overlay_in_mlt.py` lays it over the film with MLT's `melt`
-  (Shotcut, Kdenlive), from the start and after a seek, and checks the bar lands where `make.py` burns it.
-- **`--overlay-all-key`**: `overlay.mov` with every frame a key frame, for editors that refuse delta frames;
-  `make.py` checks it decodes to the same pixels before delivering it.
-- **Defaults**: `make.py` draws `--skin paper` in `--palette vellum` (light and see-through) unless told
+- **Defaults**: `make.py` draws `--skin paper` in the light `--palette vellum` unless told
   otherwise; `classic` and `original` stay available by name.
 - **`make.py`**: a film and the chapter list a creator already writes for YouTube (`0:00 Intro` …) in;
   `with-bar.mp4` (the film with its bar, original sound kept), `overlay.mov` (the bar alone, with
   alpha), `preview.png` (a colourful, detailed chapter in the body of the film, at a moment when the playhead clears its name) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
   Japanese, Korean), accepts a project `.json` too, and never writes into a folder that holds results
   (without `-o` it picks `out/FILM`, then `out/FILM-2`, …).
+- **`overlay.mov` in an editor's engine**: `tests/overlay_in_mlt.py` lays it over the film with MLT's `melt`
+  (Shotcut, Kdenlive), from the start and after a seek, and checks the bar lands where `make.py` burns it.
+- **`--overlay-all-key`**: `overlay.mov` with every frame a key frame, for editors that refuse delta frames;
+  `make.py` checks it decodes to the same pixels before delivering it.
 - **Chapter names that fit**: `0:29 Scoring the crust | Scoring` gives a chapter a word of your own for
   the bar; without one, a title too long for its segment falls back to its first real word instead of
   a blank segment. Before the long render, `make.py` counts full titles, your short names and shortened ones, and gives the line to write for each shortened chapter.
 - **`preview-closeup.png`**: the bar around the playhead in the preview frame, drawn again by the same renderer at up to four times the size, crisp enough to read and share. It starts and ends on chapter cuts and holds the bar, its rider and a sliver of the picture.
 - **`make.py --looks`**: every skin on a frame of your own film, in the palette and rider you chose,
   in seconds, before you commit to a full render; `looks-closeup.png` shows each skin's bar close up; each
-  skin is labelled with what sets it apart (the narrow `--names none` strip shows names only).
+  skin is labelled with what sets it apart (in the narrow `--names none` strip, which has no room for
+  those words, by its name alone).
 - **`vellum`'s playhead is terracotta**, so on the light palette it no longer reads as one more ink cut.
 - **A `paper` skin**: each chapter a scissor-cut slip laid over the last with a soft shadow; the current
   slip lifts off the page on its cut, and with names the slips are nearly opaque, like paper. Square-cornered like every skin; it keeps the progress contract
