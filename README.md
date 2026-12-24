@@ -14,7 +14,8 @@ server or model.
 First time? [Set it up and run the bundled example](#try-it). Then, on your own film:
 
 ```sh
-# every skin, palette and rider on a frame of your film, in seconds: sheets in out/my-film-looks
+# every skin, palette and rider on a frame of your film, in seconds: looks.png, looks-closeup.png,
+# palettes-closeup.png and riders-closeup.png in out/my-film-looks
 python make.py --looks my-film.mp4 chapters.txt
 # the film with its bar, in out/my-film (for a dark film, add --palette kiln)
 python make.py my-film.mp4 chapters.txt

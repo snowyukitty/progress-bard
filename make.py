@@ -359,10 +359,10 @@ def free_folder(out):
 
 LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
 # The other two choices, each shown close up in the chosen skin by --looks.
-PALETTES = {"vellum": "light frosted paper and sumi ink, the default", "original": "dark smoked ground",
-            "pastel": "soft morning glaze", "risograph": "punchy soy-ink print colours",
-            "neon": "arcade and night market", "kiln": "earth, bread and glazes, for dark films",
-            "transit": "ten metro-line colours, for many chapters", "film": "each chapter's colour from its own frames"}
+PALETTES = {"vellum": "light, for bright footage (the default)", "original": "smoky and dark, for mixed footage",
+            "pastel": "soft and light, for gentle films", "risograph": "punchy print colours, for lively films",
+            "neon": "hot colours on midnight, for night scenes", "kiln": "earthy and warm, for dark films",
+            "transit": "ten far-apart colours, for many chapters", "film": "each chapter coloured from its own frames"}
 RIDERS = {"crab": "the default", "loaf": "baking, slow craft", "tram": "trains, city journeys",
           "lantern": "festivals, evening walks", "boat": "sea, rivers, coast", "sprout": "nature, gardens, seasons",
           "bot": "code, study, tech", "runner": "sport, challenges"}
@@ -506,25 +506,23 @@ def looks(film, out, project, font, a, width, height):
         if kind == "rider":   # riders are small: two to a row, each cropped around the playhead and drawn larger
             cell = (CW - 8) // 2
             cells = []
-            face = ImageFont.truetype(str(font), 24, index=a.face)   # one size for every cell
-            probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-            while face.size > 12 and max(probe.textlength(f"--rider {v}   {w}", font=face) for v, w in choices.items()) > cell - 28:
-                face = face.font_variant(size=face.size - 1)
+            face = ImageFont.truetype(str(font), 26, index=a.face)   # the same size as the other sheets' names
+            small = ImageFont.truetype(str(font), 22, index=a.face)
             for tile, (v, sc) in zip(tiles, drawn):
                 bar = tile.crop((0, 48, CW, tile.height))
                 side = round(bar.height * 1.3)
                 x = min(max(0, round(ph * CW) - side // 2), CW - side)
                 # from the slip's lower edge (its name would only show cut off) down past the rider
                 top, keep = round(bar.height * 0.36), round(bar.height * 0.8)
-                side = round((keep - top) * 1.6)
+                side = round((keep - top) * 2.4)
                 x = min(max(0, round(ph * CW) - side // 2), CW - side)
                 big = bar.crop((x, top, x + side, keep)).resize((cell, round((keep - top) * cell / side)), Image.LANCZOS)
-                c = Image.new("RGB", (cell, big.height + 48), "#FFFCF6")
-                c.paste(big, (0, 48))
+                c = Image.new("RGB", (cell, big.height + 80), "#FFFCF6")
+                c.paste(big, (0, 80))
                 d = ImageDraw.Draw(c)
                 name, words = f"--rider {v}", "   " + choices[v]
-                d.text((14, 11), name, font=face, fill="#221B15")
-                d.text((14 + d.textlength(name, font=face), 11), words, font=face, fill="#7A6A58")
+                d.text((16, 8), name, font=face, fill="#221B15")
+                d.text((16, 44), words.strip(), font=small, fill="#7A6A58")
                 cells.append(c)
             rows_h = [max(c.height for c in cells[i:i + 2]) for i in range(0, len(cells), 2)]
             sheet = Image.new("RGB", (CW, sum(rows_h) + 8 * (len(rows_h) - 1)), "#D7C9B4")
