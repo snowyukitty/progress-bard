@@ -376,7 +376,7 @@ LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
 HEAD_SHARE = 0.13   # the label above each close-up, as a share of the sheet width: readable on a phone at any width
 # The other two choices, each shown close up in the chosen skin by --looks.
 PALETTES = {"vellum": "light, for bright footage (the default)", "original": "smoky and dark, for mixed footage",
-            "pastel": "soft and light, for gentle films", "risograph": "punchy print colours, for lively films",
+            "pastel": "soft colours on a dark ground, for daylight films", "risograph": "punchy print colours, for lively films",
             "neon": "hot colours on midnight, for night scenes", "kiln": "earthy and warm, for dark films",
             "transit": "ten far-apart colours, for many chapters", "film": "each chapter coloured from its own frames"}
 RIDERS = {"crab": "the default", "loaf": "baking, slow craft", "tram": "trains, city journeys",
