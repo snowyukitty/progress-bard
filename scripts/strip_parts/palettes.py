@@ -52,7 +52,7 @@ FAMILIES = {
         "note": "Frosted warm paper with sumi ink and highlighter washes: for bright, white footage.",
         "colours": ["#E8C374", "#A7C7E7", "#A8D8B9", "#E7A9A9", "#CBB8E6", "#9CD6D6", "#EFE08B", "#D4D994",
                     "#F0B98C"],
-        "ground": "#F5EFE4", "ground_opacity": 0.56, "dim": 0.14, "played": 0.78, "needle": "#26211C",
+        "ground": "#F5EFE4", "ground_opacity": 0.56, "dim": 0.14, "played": 0.78, "needle": "#B8452B",   # terracotta: the playhead must not read as one more ink cut
         "ink": "#1B1713", "paper": "#2B251F", "halo": "#FFFDF8", "halo_opacity": 0.45, "light": True,
         "boost": 0.24,   # a light wash needs a stronger lift to mark the current chapter
     },

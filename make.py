@@ -347,7 +347,7 @@ LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
 LOOK_WORDS = {"paper": "cut-paper slips laid over each other", "classic": "plain slips, the default",
               "tape": "washi tape with stitches", "sprocket": "a film perforation rail",
               "ink": "watercolour with a hand-ruled edge", "pixel": "stepped pixel corners",
-              "tabs": "index tabs, the current one raised"}
+              "tabs": "index tabs, the current one steps out"}
 
 
 def looks(film, out, project, font, a, width, height):
@@ -382,9 +382,17 @@ def looks(film, out, project, font, a, width, height):
             rows.append((skin, picture.crop(box), draw_closeup(Image.open(frame_png), job_project, scene, at, font,
                                                               a.face, a.place)))
     def label(draw, xy, skin, face):
+        # The name, then what sets the skin apart, shrunk to fit the sheet. A strip without names keeps
+        # only the edges, so its words would promise details it does not show: name only.
         name = f"--skin {skin}"
+        words = "" if a.names == "none" else "   " + LOOK_WORDS[skin]
+        room = draw.im.size[0] - 2 * xy[0]
+        longest = "--skin sprocket" + ("" if a.names == "none" else "   " + max(LOOK_WORDS.values(), key=len))
+        while face.size > 13 and draw.textlength(longest, font=face) > room:   # one size for every row
+            face = face.font_variant(size=face.size - 1)
         draw.text(xy, name, font=face, fill="#221B15")
-        draw.text((xy[0] + draw.textlength(name + "   ", font=face), xy[1]), LOOK_WORDS[skin], font=face, fill="#7A6A58")
+        if words and draw.textlength(name + words, font=face) <= room:
+            draw.text((xy[0] + draw.textlength(name, font=face), xy[1]), words, font=face, fill="#7A6A58")
 
     W = max(1280, min(1600, width))
     caption = ImageFont.truetype(str(font), 22, index=a.face)

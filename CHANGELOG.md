@@ -16,7 +16,8 @@ what each one added.
 - **`preview-closeup.png`**: the bar around the playhead in the preview frame, drawn again by the same renderer at up to four times the size, crisp enough to read and share. It starts and ends on chapter cuts and holds the bar, its rider and a sliver of the picture.
 - **`make.py --looks`**: every skin on a frame of your own film, in the palette and rider you chose,
   in seconds, before you commit to a full render; `looks-closeup.png` shows each skin's bar close up; each
-  skin is labelled with what sets it apart.
+  skin is labelled with what sets it apart (the narrow `--names none` strip shows names only).
+- **`vellum`'s playhead is terracotta**, so on the light palette it no longer reads as one more ink cut.
 - **A `paper` skin**: each chapter a scissor-cut slip laid over the last with a soft shadow; the current
   slip lifts off the page on its cut, and with names the slips are nearly opaque, like paper. Square-cornered like every skin; it keeps the progress contract
   on all three example films in every palette.
