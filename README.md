@@ -11,15 +11,17 @@ server or model.
 
 ![Title Strip skins](docs/media/title-strip-0.10-skins.png)
 
+First time? [Set it up and run the bundled example](#try-it). Then, on your own film:
+
 ```sh
-python make.py my-film.mp4 chapters.txt --looks         # looks.png: every skin on a frame of your film, in seconds
-python make.py my-film.mp4 chapters.txt --skin paper    # the film with its bar, in out/my-film
+python make.py --looks my-film.mp4 chapters.txt         # looks.png: every skin on a frame of your film, in seconds
+python make.py --skin paper my-film.mp4 chapters.txt    # the film with its bar, in out/my-film
 ```
 
 Choose a skin from the comparison and pass its name to `--skin`; without it you get `classic`.
 
 `chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,
-…). A title too long for its segment shows its first real word; choose the words yourself with
+…; `[12:30] Baking` and `Title (3:10)` work too). A title too long for its segment shows its first real word; choose the words yourself with
 `1:05 The kitchen at dawn | Kitchen`. Before rendering, `make.py` counts what each chapter will show,
 for example `names: 8 of 10 chapters show their full title, 1 the short name you gave, 1 a shorter word`,
 and names each shortened chapter with the line to write instead.
@@ -102,8 +104,8 @@ Then, on any system:
 python -m pip install "Pillow>=10.1" numpy regex
 
 # On the bundled 46-second example film: first every look, then the film with its bar
-python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt --looks --palette kiln
-python make.py examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt --skin paper --palette kiln
+python make.py --looks --palette kiln examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt
+python make.py --skin paper --palette kiln examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt
 ```
 
 The first command writes `out/overnight-proof-looks/looks-closeup.png` and `looks.png`, the second

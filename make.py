@@ -343,6 +343,11 @@ def free_folder(out):
 
 
 LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
+# What sets each skin apart, printed beside its name on the comparison sheets.
+LOOK_WORDS = {"paper": "cut-paper slips laid over each other", "classic": "plain slips, the default",
+              "tape": "washi tape with stitches", "sprocket": "a film perforation rail",
+              "ink": "watercolour with a hand-ruled edge", "pixel": "stepped pixel corners",
+              "tabs": "index tabs, the current one raised"}
 
 
 def looks(film, out, project, font, a, width, height):
@@ -376,6 +381,11 @@ def looks(film, out, project, font, a, width, height):
             box = (0, 0, width, band) if a.place == "top" else (0, height - band, width, height)
             rows.append((skin, picture.crop(box), draw_closeup(Image.open(frame_png), job_project, scene, at, font,
                                                               a.face, a.place)))
+    def label(draw, xy, skin, face):
+        name = f"--skin {skin}"
+        draw.text(xy, name, font=face, fill="#221B15")
+        draw.text((xy[0] + draw.textlength(name + "   ", font=face), xy[1]), LOOK_WORDS[skin], font=face, fill="#7A6A58")
+
     W = max(1280, min(1600, width))
     caption = ImageFont.truetype(str(font), 22, index=a.face)
     tiles = []
@@ -383,7 +393,7 @@ def looks(film, out, project, font, a, width, height):
         img = img.resize((W, round(img.height * W / img.width)), Image.LANCZOS)
         tile = Image.new("RGB", (W, img.height + 40), "#FFFCF6")
         tile.paste(img.convert("RGB"), (0, 40))
-        ImageDraw.Draw(tile).text((14, 8), f"--skin {skin}", font=caption, fill="#221B15")
+        label(ImageDraw.Draw(tile), (14, 8), skin, caption)
         tiles.append(tile)
     sheet = Image.new("RGB", (W, sum(t.height + 6 for t in tiles)), "#D7C9B4")
     y = 0
@@ -398,8 +408,7 @@ def looks(film, out, project, font, a, width, height):
         img = img.resize((CW, round(img.height * CW / img.width)), Image.LANCZOS) if img.width != CW else img
         tile = Image.new("RGB", (CW, img.height + 48), "#FFFCF6")
         tile.paste(img, (0, 48))
-        ImageDraw.Draw(tile).text((16, 10), f"--skin {skin}", font=ImageFont.truetype(str(font), 26, index=a.face),
-                                  fill="#221B15")
+        label(ImageDraw.Draw(tile), (16, 10), skin, ImageFont.truetype(str(font), 26, index=a.face))
         near.append(tile)
     sheet = Image.new("RGB", (CW, sum(t.height + 8 for t in near) - 8), "#D7C9B4")
     y = 0
@@ -410,7 +419,7 @@ def looks(film, out, project, font, a, width, height):
     extra = "".join(f" --{k} {v}" for k, v, d in (("palette", a.palette, "original"), ("rider", a.rider, "crab")) if v != d)
     print(f"\n  {out / 'looks.png'}   every skin at {at:.1f}s, palette {a.palette}, rider {a.rider}")
     print(f"  {out / 'looks-closeup.png'}   the same, the bar around the playhead drawn large")
-    print(f"Then: python make.py {a.film} {a.chapters} --skin paper{extra}   (or any skin above)")
+    print(f"Then: python make.py --skin paper{extra} {a.film} {a.chapters}   (or any skin above)")
     return 0
 
 
