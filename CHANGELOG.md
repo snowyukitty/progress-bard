@@ -7,6 +7,8 @@ what each one added.
 
 - **`overlay.mov` in an editor's engine**: `tests/overlay_in_mlt.py` lays it over the film with MLT's `melt`
   (Shotcut, Kdenlive), from the start and after a seek, and checks the bar lands where `make.py` burns it.
+- **`--overlay-all-key`**: `overlay.mov` with every frame a key frame, for editors that refuse delta frames;
+  `make.py` checks it decodes to the same pixels before delivering it.
 - **Defaults**: `make.py` draws `--skin paper` in `--palette vellum` (light and see-through) unless told
   otherwise; `classic` and `original` stay available by name.
 - **`make.py`**: a film and the chapter list a creator already writes for YouTube (`0:00 Intro` …) in;

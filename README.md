@@ -49,6 +49,7 @@ and names each shortened chapter with the line to write instead.
 | `--palette` | `vellum` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln`, `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
 | `--rider` | `crab` | `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or a rider file |
 | `--place` | `top` | `top` (clear of subtitles) or `bottom` |
+| `--overlay-all-key` | off | write `overlay.mov` with every frame a key frame, for editors that refuse delta frames (Premiere lists "Animation (without delta frames)"); same pixels, about ten times larger |
 | `--names` | `auto` | `inside` (names in the bar), `none` (a narrow strip without text), `auto` decides from the room each chapter has |
 | `-o` | `out/FILM` | any new folder; `make.py` never writes into a folder that holds results |
 
@@ -211,8 +212,8 @@ Version 0.10. Tested on Windows 11 with Python 3.12 and FFmpeg 5.0 and 9.1; othe
 work but are less tested. A first-time-viewer study of chapter labels has not been run. `overlay.mov` has been
 laid over its film by MLT 7.43, the engine of Shotcut 26.11 and Kdenlive (`tests/overlay_in_mlt.py`, with the
 `melt` that Shotcut ships): from the start and after a seek into the middle, the bar lands where `make.py`
-burns it, within encoder noise. Shotcut's own window, other editors, and colour management there have not
-been tried. The example films are drawn, not filmed: run `--looks` on your own footage to judge a skin on
+burns it, within encoder noise; so does the `--overlay-all-key` version. Shotcut's own window, other editors,
+and colour management there have not been tried. The example films are drawn, not filmed: run `--looks` on your own footage to judge a skin on
 camera images.
 
 ## Licence

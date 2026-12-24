@@ -12,7 +12,8 @@ CHAPTERS is either the timestamp list a creator already writes for YouTube
 or a Progress Bard project (.json). OUT receives:
 
     with-bar.mp4     the film with the bar burned in, original audio kept
-    overlay.mov      the bar alone: QuickTime Animation with alpha, for any editor
+    overlay.mov      the bar alone: QuickTime Animation with alpha, for an editor (--overlay-all-key for
+                     editors that refuse delta frames, such as Premiere: every frame a key frame, larger)
     receipt.md       what was checked: decoded frames against independent renders, the progress contract
     preview.png      one frame of the film with its bar, halfway through the middle chapter
     scene.json       the bar as an editable scene (open it on the desk: commission/bard.py desk)
@@ -448,6 +449,8 @@ def main(argv=None):
     ap.add_argument("--names", choices=["auto", "inside", "none"], default="auto",
                     help="write chapter names in the bar; auto decides from how much room each segment has")
     ap.add_argument("--place", choices=["top", "bottom"], default="top", help="edge of the picture (default top, clear of subtitles)")
+    ap.add_argument("--overlay-all-key", action="store_true",
+                    help="write overlay.mov with every frame a key frame, for editors that refuse delta frames (about ten times larger)")
     ap.add_argument("--font", type=Path, help="font file for the names (found automatically when omitted)")
     ap.add_argument("--face", type=int, default=0, help="face index inside a .ttc collection")
     ap.add_argument("--no-film", action="store_true", help="make the overlay only, skip with-bar.mp4")
@@ -487,7 +490,15 @@ def main(argv=None):
         video = [] if a.no_film else ["--video", film]
         step("rendering and checking every cut", [PY, "commission/bard.py", "deliver", out / "job", out / "scene.json",
                                                   "-o", out / "delivery", "--font", font, "--face", str(a.face), *video], log)
-        shutil.copyfile(out / "delivery" / "master.mov", out / "overlay.mov")
+        if a.overlay_all_key:   # same pixels (QuickTime Animation is lossless), every frame a key frame
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out / "delivery" / "master.mov"), "-c:v", "qtrle",
+                            "-pix_fmt", "argb", "-g", "1", str(out / "overlay.mov")], check=True)
+            same = [[l for l in subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-f", "framemd5", "-"], capture_output=True,
+                                   text=True, check=True).stdout.splitlines() if not l.startswith("#")] for f in (out / "delivery" / "master.mov", out / "overlay.mov")]
+            if same[0] != same[1]:
+                sys.exit("overlay.mov with every frame a key frame does not decode to the same pixels; not delivered")
+        else:
+            shutil.copyfile(out / "delivery" / "master.mov", out / "overlay.mov")
         shutil.copyfile(out / "delivery" / "receipt.md", out / "receipt.md")
         if not a.no_film:
             proof = out / "delivery" / "proof.mp4"

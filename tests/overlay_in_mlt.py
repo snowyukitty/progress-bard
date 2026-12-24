@@ -64,7 +64,7 @@ def main():
             got = np.abs(rows(seek, j, width) - rows(ref, start + j, width)).mean()
             ok &= got < NOISE
             print(f"  frame {start + j:5d}: {got:5.2f}")
-    print("PASS · melt lays overlay.mov exactly where make.py burns the bar" if ok else "FAIL")
+    print("PASS · melt lays overlay.mov where make.py burns the bar, within encoder noise" if ok else "FAIL")
     sys.exit(0 if ok else 1)
 
 
