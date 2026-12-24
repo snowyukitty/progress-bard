@@ -45,8 +45,9 @@ and names each shortened chapter with the line to write instead.
 
 | Option | Default | Choices |
 |---|---|---|
+| `--looks` | off | instead of the film: every skin on one frame of it, in seconds (`looks.png`, `looks-closeup.png`) |
 | `--skin` | `paper` | `classic`, `paper`, `tape`, `sprocket`, `ink`, `pixel`, `tabs` |
-| `--palette` | `vellum` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln`, `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
+| `--palette` | `vellum` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln` (warm and dark, for dark films), `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
 | `--rider` | `crab` | `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or a rider file |
 | `--place` | `top` | `top` (clear of subtitles) or `bottom` |
 | `--overlay-all-key` | off | write `overlay.mov` with every frame a key frame, for editors that refuse delta frames (Premiere lists "Animation (without delta frames)"); same pixels, about ten times larger |
