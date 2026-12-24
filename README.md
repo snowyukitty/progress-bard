@@ -84,7 +84,7 @@ classic strip) passes; check your own take with `commission/contract.py` (below)
 
 Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprobe on PATH. Check with
 `python --version`, `ffmpeg -version` and `ffprobe -version`; if FFmpeg is missing, install it from
-ffmpeg.org or your package manager (`winget install Gyan.FFmpeg`, `brew install ffmpeg`, `sudo apt install ffmpeg`).
+ffmpeg.org or your package manager (`winget install Gyan.FFmpeg`, `brew install ffmpeg`, `sudo apt install ffmpeg python3-venv`).
 
 ```sh
 git clone https://github.com/snowyukitty/progress-bard
@@ -92,7 +92,7 @@ cd progress-bard
 ```
 
 On macOS and Linux only, work in a virtual environment first (many system Pythons refuse a global
-`pip install`):
+`pip install`; on Debian and Ubuntu, `venv` comes with the `python3-venv` package):
 
 ```sh
 python3 -m venv .venv && source .venv/bin/activate
