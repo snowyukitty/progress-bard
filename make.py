@@ -280,7 +280,7 @@ def clear_moments(project_file, skin, width, font):
     for (a, b), row in zip(zip(starts, starts[1:]), rows):
         segment = (b - a) / duration * width
         text = len(row["text"]) * row["room"] / row["chars"] if row["chars"] and row["text"] else 0
-        off = min(0.42, max(0.2, text / segment / 2 + 0.05)) if segment else 0.2
+        off = min(0.42, max(0.2, text / segment / 2 + 0.1)) if segment else 0.2   # a tenth of the chapter clear of the name
         moments.append((a + (0.5 - off) * (b - a), a + (0.5 + off) * (b - a)))
     return moments
 
