@@ -373,6 +373,7 @@ def free_folder(out):
 
 
 LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
+HEAD = 90   # the label above each close-up: the flag, then what it is for, large enough to read on a phone
 # The other two choices, each shown close up in the chosen skin by --looks.
 PALETTES = {"vellum": "light, for bright footage (the default)", "original": "smoky and dark, for mixed footage",
             "pastel": "soft and light, for gentle films", "risograph": "punchy print colours, for lively films",
@@ -482,12 +483,21 @@ def looks(film, out, project, font, a, width, height):
     sheet.save(out / "looks.png")
     # The same skins close up: the bar around the playhead, drawn large, one under the next.
     CW = max(img.width for _, _, img in rows)
+
+    def head(tile, name, words):   # every close-up sheet's label: the flag, and below it what it is for
+        draw = ImageDraw.Draw(tile)
+        draw.text((16, 8), name, font=ImageFont.truetype(str(font), 34, index=a.face), fill="#221B15")
+        small = ImageFont.truetype(str(font), 26, index=a.face)
+        while small.size > 14 and draw.textlength(words, font=small) > tile.width - 32:
+            small = small.font_variant(size=small.size - 1)
+        if words:
+            draw.text((16, 54), words, font=small, fill="#7A6A58")
     near = []
     for skin, _, img in rows:
         img = img.resize((CW, round(img.height * CW / img.width)), Image.LANCZOS) if img.width != CW else img
-        tile = Image.new("RGB", (CW, img.height + 48), "#FFFCF6")
-        tile.paste(img, (0, 48))
-        label(ImageDraw.Draw(tile), (16, 10), skin, ImageFont.truetype(str(font), 26, index=a.face))
+        tile = Image.new("RGB", (CW, img.height + HEAD), "#FFFCF6")
+        tile.paste(img, (0, HEAD))
+        head(tile, f"--skin {skin}", "" if a.names == "none" else LOOK_WORDS[skin])
         near.append(tile)
     sheet = Image.new("RGB", (CW, sum(t.height + 8 for t in near) - 8), "#D7C9B4")
     y = 0
@@ -508,23 +518,15 @@ def looks(film, out, project, font, a, width, height):
         for v, sc in drawn:
             img = near[v]
             img = img.resize((CW, round(img.height * CW / img.width)), Image.LANCZOS) if img.width != CW else img
-            tile = Image.new("RGB", (CW, img.height + 48), "#FFFCF6")
-            tile.paste(img, (0, 48))
-            draw, face = ImageDraw.Draw(tile), ImageFont.truetype(str(font), 26, index=a.face)
-            name, words = f"--{kind} {v}", "   " + choices[v] + ("   (yours)" if v == pick_of(a, kind) and choices[v] != "the default"
-                                                                   and not choices[v].endswith("the default") else "")
-            while face.size > 13 and draw.textlength(name + words, font=face) > CW - 32:
-                face = face.font_variant(size=face.size - 1)
-            draw.text((16, 10), name, font=face, fill="#221B15")
-            draw.text((16 + draw.textlength(name, font=face), 10), words, font=face, fill="#7A6A58")
+            tile = Image.new("RGB", (CW, img.height + HEAD), "#FFFCF6")
+            tile.paste(img, (0, HEAD))
+            head(tile, f"--{kind} {v}", choices[v])
             tiles.append(tile)
         if kind == "rider":   # riders are small: two to a row, each cropped around the playhead and drawn larger
             cell = (CW - 8) // 2
             cells = []
-            face = ImageFont.truetype(str(font), 26, index=a.face)   # the same size as the other sheets' names
-            small = ImageFont.truetype(str(font), 22, index=a.face)
             for tile, (v, sc) in zip(tiles, drawn):
-                bar = tile.crop((0, 48, CW, tile.height))
+                bar = tile.crop((0, HEAD, CW, tile.height))
                 side = round(bar.height * 1.3)
                 x = min(max(0, round(ph * CW) - side // 2), CW - side)
                 # from the slip's lower edge (its name would only show cut off) down past the rider
@@ -532,12 +534,9 @@ def looks(film, out, project, font, a, width, height):
                 side = round((keep - top) * 2.4)
                 x = min(max(0, round(ph * CW) - side // 2), CW - side)
                 big = bar.crop((x, top, x + side, keep)).resize((cell, round((keep - top) * cell / side)), Image.LANCZOS)
-                c = Image.new("RGB", (cell, big.height + 80), "#FFFCF6")
-                c.paste(big, (0, 80))
-                d = ImageDraw.Draw(c)
-                name, words = f"--rider {v}", "   " + choices[v]
-                d.text((16, 8), name, font=face, fill="#221B15")
-                d.text((16, 44), words.strip(), font=small, fill="#7A6A58")
+                c = Image.new("RGB", (cell, big.height + HEAD), "#FFFCF6")
+                c.paste(big, (0, HEAD))
+                head(c, f"--rider {v}", choices[v])
                 cells.append(c)
             rows_h = [max(c.height for c in cells[i:i + 2]) for i in range(0, len(cells), 2)]
             sheet = Image.new("RGB", (CW, sum(rows_h) + 8 * (len(rows_h) - 1)), "#D7C9B4")
