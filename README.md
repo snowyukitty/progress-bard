@@ -15,12 +15,13 @@ First time? [Set it up and run the bundled example](#try-it). Then, on your own 
 
 ```sh
 # every skin on a frame of your film, in seconds: looks.png and looks-closeup.png in out/my-film-looks
-python make.py --looks --palette vellum my-film.mp4 chapters.txt
-# the film with its bar, in out/my-film (for a dark film, try --palette kiln)
-python make.py --skin paper --palette vellum my-film.mp4 chapters.txt
+python make.py --looks my-film.mp4 chapters.txt
+# the film with its bar, in out/my-film (for a dark film, add --palette kiln)
+python make.py my-film.mp4 chapters.txt
 ```
 
-Choose a skin from the comparison and pass its name to `--skin`; without it you get `classic`.
+Without options you get `paper` slips in the light, see-through `vellum` colours. To change the look, pass a
+name from the comparison to `--skin`, and a colour set to `--palette`.
 
 `chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,
 …; `[12:30] Baking` and `Title (3:10)` work too). A title too long for its segment shows its first real word; choose the words yourself with
@@ -44,8 +45,8 @@ and names each shortened chapter with the line to write instead.
 
 | Option | Default | Choices |
 |---|---|---|
-| `--skin` | `classic` | `classic`, `paper`, `tape`, `sprocket`, `ink`, `pixel`, `tabs` |
-| `--palette` | `original` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln`, `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
+| `--skin` | `paper` | `classic`, `paper`, `tape`, `sprocket`, `ink`, `pixel`, `tabs` |
+| `--palette` | `vellum` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln`, `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
 | `--rider` | `crab` | `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or a rider file |
 | `--place` | `top` | `top` (clear of subtitles) or `bottom` |
 | `--names` | `auto` | `inside` (names in the bar), `none` (a narrow strip without text), `auto` decides from the room each chapter has |
@@ -109,7 +110,7 @@ python -m pip install "Pillow>=10.1" numpy regex
 
 # On the bundled 46-second example film: first every look, then the film with its bar
 python make.py --looks --palette kiln examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt
-python make.py --skin paper --palette kiln examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt
+python make.py --palette kiln examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt
 ```
 
 The first command writes `out/overnight-proof-looks/looks-closeup.png` and `looks.png`, the second

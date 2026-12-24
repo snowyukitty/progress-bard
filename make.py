@@ -344,7 +344,7 @@ def free_folder(out):
 
 LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
 # What sets each skin apart, printed beside its name on the comparison sheets.
-LOOK_WORDS = {"paper": "cut-paper slips laid over each other", "classic": "plain slips, the default",
+LOOK_WORDS = {"paper": "cut-paper slips laid over each other, the default", "classic": "plain slips",
               "tape": "washi tape with stitches", "sprocket": "a film perforation rail",
               "ink": "watercolour with a hand-ruled edge", "pixel": "stepped pixel corners",
               "tabs": "index tabs, the current one steps out"}
@@ -424,10 +424,10 @@ def looks(film, out, project, font, a, width, height):
         sheet.paste(tile, (0, y))
         y += tile.height + 8
     sheet.save(out / "looks-closeup.png")
-    extra = "".join(f" --{k} {v}" for k, v, d in (("palette", a.palette, "original"), ("rider", a.rider, "crab")) if v != d)
+    extra = "".join(f" --{k} {v}" for k, v, d in (("palette", a.palette, "vellum"), ("rider", a.rider, "crab")) if v != d)
     print(f"\n  {out / 'looks.png'}   every skin at {at:.1f}s, palette {a.palette}, rider {a.rider}")
     print(f"  {out / 'looks-closeup.png'}   the same, the bar around the playhead drawn large")
-    print(f"Then: python make.py --skin paper{extra} {a.film} {a.chapters}   (or any skin above)")
+    print(f"Then: python make.py{extra} {a.film} {a.chapters}   (paper; add --skin NAME for any other look above)")
     return 0
 
 
@@ -441,9 +441,9 @@ def main(argv=None):
     ap.add_argument("chapters", type=Path, help="YouTube-style timestamps (.txt) or a project (.json)")
     ap.add_argument("-o", "--out", type=Path,
                     help="a new folder for the results (default out/FILM-NAME, then out/FILM-NAME-2, …)")
-    ap.add_argument("--skin", default="classic", help="classic, paper, tape, sprocket, ink, pixel or tabs")
-    ap.add_argument("--palette", default="original",
-                    help="original, pastel, risograph, neon, vellum, kiln, transit, film (from the frames), or #RRGGBB,…")
+    ap.add_argument("--skin", default="paper", help="paper (default), classic, tape, sprocket, ink, pixel or tabs")
+    ap.add_argument("--palette", default="vellum",
+                    help="vellum (default, light and see-through), original, pastel, risograph, neon, vellum, kiln, transit, film (from the frames), or #RRGGBB,…")
     ap.add_argument("--rider", default="crab", help="crab, loaf, tram, lantern, boat, sprout, bot, runner, none, or a rider file")
     ap.add_argument("--names", choices=["auto", "inside", "none"], default="auto",
                     help="write chapter names in the bar; auto decides from how much room each segment has")

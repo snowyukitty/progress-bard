@@ -5,6 +5,8 @@ what each one added.
 
 ## 0.10 — one command, cut paper, and faster
 
+- **Defaults**: `make.py` draws `--skin paper` in `--palette vellum` (light and see-through) unless told
+  otherwise; `classic` and `original` stay available by name.
 - **`make.py`**: a film and the chapter list a creator already writes for YouTube (`0:00 Intro` …) in;
   `with-bar.mp4` (the film with its bar, original sound kept), `overlay.mov` (the bar alone, with
   alpha), `preview.png` (a colourful, detailed chapter in the body of the film, at a moment when the playhead clears its name) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
