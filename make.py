@@ -353,11 +353,23 @@ def free_folder(out):
 
 
 LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
+# The other two choices, each shown close up in the chosen skin by --looks.
+PALETTES = {"vellum": "light frosted paper and sumi ink, the default", "original": "dark smoked ground",
+            "pastel": "soft morning glaze", "risograph": "punchy soy-ink print colours",
+            "neon": "arcade and night market", "kiln": "earth, bread and glazes, for dark films",
+            "transit": "ten metro-line colours, for many chapters", "film": "each chapter's colour from its own frames"}
+RIDERS = {"crab": "the default", "loaf": "baking, slow craft", "tram": "trains, city journeys",
+          "lantern": "festivals, evening walks", "boat": "sea, rivers, coast", "sprout": "nature, gardens, seasons",
+          "bot": "code, study, tech", "runner": "sport, challenges"}
 # What sets each skin apart, printed beside its name on the comparison sheets.
 LOOK_WORDS = {"paper": "cut-paper slips laid over each other, the default", "classic": "plain slips",
               "tape": "washi tape with stitches", "sprocket": "a film perforation rail",
               "ink": "watercolour with a hand-ruled edge", "pixel": "stepped pixel corners",
               "tabs": "index tabs, the current one steps out"}
+
+
+def pick_of(a, kind):
+    return a.palette if kind == "palette" else a.rider
 
 
 def looks(film, out, project, font, a, width, height):
@@ -437,9 +449,76 @@ def looks(film, out, project, font, a, width, height):
         sheet.paste(tile, (0, y))
         y += tile.height + 8
     sheet.save(out / "looks-closeup.png")
+
+    # Palettes and riders, each close up in the chosen skin: the other two choices, seen before the render.
+    job_project = json.loads((out / "job" / "project.json").read_text(encoding="utf-8"))
+    fw = Image.open(frame_png).size[0]
+    BW = fw * max(1, min(4, -(-2400 // fw)))   # the close-up's drawing width, as in draw_closeup
+    x0, x1 = bar_window(job_project, at, BW)
+    ph = (at / float(job_project["duration"]) * BW - x0) / (x1 - x0)   # the playhead, as a share of a close-up
+    for kind, choices in (("palette", PALETTES), ("rider", RIDERS)):
+        print(f"  drawing {len(choices)} {kind}s …", flush=True)
+        drawn = []
+        for v in choices:
+            pick = {"palette": a.palette, "rider": a.rider, kind: v}
+            scene_file = out / f"scene-{kind}-{v}.json"
+            p = subprocess.run([PY, "scripts/title_strip.py", "--film", out / "job", "--skin", a.skin, "--palette",
+                                pick["palette"], "--rider", pick["rider"], "--place", a.place, "--font", font, *names,
+                                "-o", scene_file], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+            if p.returncode:
+                print(f"  ({kind} {v} skipped: {(p.stderr or p.stdout).strip()[-160:]})")
+                continue
+            drawn.append((v, json.loads(scene_file.read_text(encoding="utf-8"))))
+        common = max(draw_closeup(Image.open(frame_png), job_project, sc, at, font, a.face, a.place, "measure") for _, sc in drawn)
+        tiles = []
+        for v, sc in drawn:
+            img = draw_closeup(Image.open(frame_png), job_project, sc, at, font, a.face, a.place, common)
+            img = img.resize((CW, round(img.height * CW / img.width)), Image.LANCZOS) if img.width != CW else img
+            tile = Image.new("RGB", (CW, img.height + 48), "#FFFCF6")
+            tile.paste(img, (0, 48))
+            draw, face = ImageDraw.Draw(tile), ImageFont.truetype(str(font), 26, index=a.face)
+            name, words = f"--{kind} {v}", "   " + choices[v] + ("   (yours)" if v == pick_of(a, kind) and choices[v] != "the default"
+                                                                   and not choices[v].endswith("the default") else "")
+            while face.size > 13 and draw.textlength(name + words, font=face) > CW - 32:
+                face = face.font_variant(size=face.size - 1)
+            draw.text((16, 10), name, font=face, fill="#221B15")
+            draw.text((16 + draw.textlength(name, font=face), 10), words, font=face, fill="#7A6A58")
+            tiles.append(tile)
+        if kind == "rider":   # riders are small: two to a row, each cropped around the playhead and drawn larger
+            cell = (CW - 8) // 2
+            cells = []
+            face = ImageFont.truetype(str(font), 24, index=a.face)   # one size for every cell
+            probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+            while face.size > 12 and max(probe.textlength(f"--rider {v}   {w}", font=face) for v, w in choices.items()) > cell - 28:
+                face = face.font_variant(size=face.size - 1)
+            for tile, (v, sc) in zip(tiles, drawn):
+                bar = tile.crop((0, 48, CW, tile.height))
+                side = round(bar.height * 1.3)
+                x = min(max(0, round(ph * CW) - side // 2), CW - side)
+                keep = round(bar.height * 0.8)   # the rider sits in the upper part; the rest is picture
+                big = bar.crop((x, 0, x + side, keep)).resize((cell, round(keep * cell / side)), Image.LANCZOS)
+                c = Image.new("RGB", (cell, big.height + 48), "#FFFCF6")
+                c.paste(big, (0, 48))
+                d = ImageDraw.Draw(c)
+                name, words = f"--rider {v}", "   " + choices[v]
+                d.text((14, 11), name, font=face, fill="#221B15")
+                d.text((14 + d.textlength(name, font=face), 11), words, font=face, fill="#7A6A58")
+                cells.append(c)
+            rows_h = [max(c.height for c in cells[i:i + 2]) for i in range(0, len(cells), 2)]
+            sheet = Image.new("RGB", (CW, sum(rows_h) + 8 * (len(rows_h) - 1)), "#D7C9B4")
+            for i, c in enumerate(cells):
+                sheet.paste(c, ((i % 2) * (cell + 8), sum(rows_h[:i // 2]) + 8 * (i // 2)))
+        else:
+            sheet = Image.new("RGB", (CW, sum(t.height + 8 for t in tiles) - 8), "#D7C9B4")
+            y = 0
+            for tile in tiles:
+                sheet.paste(tile, (0, y))
+                y += tile.height + 8
+        sheet.save(out / f"{kind}s-closeup.png")
     extra = "".join(f" --{k} {v}" for k, v, d in (("palette", a.palette, "vellum"), ("rider", a.rider, "crab")) if v != d)
     print(f"\n  {out / 'looks.png'}   every skin at {at:.1f}s, palette {a.palette}, rider {a.rider}")
     print(f"  {out / 'looks-closeup.png'}   the same, the bar around the playhead drawn large")
+    print(f"  {out / 'palettes-closeup.png'}, {out / 'riders-closeup.png'}   every palette and rider in --skin {a.skin}")
     print(f"Then: python make.py{extra} {a.film} {a.chapters}   (paper; add --skin NAME for any other look above)")
     return 0
 

@@ -14,7 +14,7 @@ server or model.
 First time? [Set it up and run the bundled example](#try-it). Then, on your own film:
 
 ```sh
-# every skin on a frame of your film, in seconds: looks.png and looks-closeup.png in out/my-film-looks
+# every skin, palette and rider on a frame of your film, in seconds: sheets in out/my-film-looks
 python make.py --looks my-film.mp4 chapters.txt
 # the film with its bar, in out/my-film (for a dark film, add --palette kiln)
 python make.py my-film.mp4 chapters.txt
@@ -42,10 +42,11 @@ and names each shortened chapter with the line to write instead.
 | `preview.png`, `preview-closeup.png` | one frame to check the look, and the bar in that frame drawn again at a larger size |
 | `receipt.md` | what was checked: decoded frames on both sides of every chapter start against independent renders |
 | `looks.png`, `looks-closeup.png` | with `--looks` only: every skin on the same frame, full width and close up (in `out/FILM-looks`) |
+| `palettes-closeup.png`, `riders-closeup.png` | with `--looks` only: every palette and every rider on that frame, in your skin, close up |
 
 | Option | Default | Choices |
 |---|---|---|
-| `--looks` | off | instead of the film: every skin on one frame of it, in seconds (`looks.png`, `looks-closeup.png`) |
+| `--looks` | off | instead of the film: every skin, palette and rider on one frame of it, in seconds |
 | `--skin` | `paper` | `classic`, `paper`, `tape`, `sprocket`, `ink`, `pixel`, `tabs` |
 | `--palette` | `vellum` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln` (warm and dark, for dark films), `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
 | `--rider` | `crab` | `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or a rider file |

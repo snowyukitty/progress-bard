@@ -24,6 +24,9 @@ what each one added.
   in seconds, before you commit to a full render; `looks-closeup.png` shows each skin's bar close up; each
   skin is labelled with what sets it apart (in the narrow `--names none` strip, which has no room for
   those words, by its name alone).
+- **`--looks` shows palettes and riders too**: `palettes-closeup.png` (all eight palettes) and
+  `riders-closeup.png` (all eight riders, drawn larger around the playhead), each in your skin, labelled
+  with what it suits.
 - **`vellum`'s playhead is terracotta**, so on the light palette it no longer reads as one more ink cut.
 - **A `paper` skin**: each chapter a scissor-cut slip laid over the last with a soft shadow; the current
   slip lifts off the page on its cut, and with names the slips are nearly opaque, like paper. Square-cornered like every skin; it keeps the progress contract
