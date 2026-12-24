@@ -53,8 +53,8 @@ and names each shortened chapter with the line to write instead.
 | `-o` | `out/FILM` | any new folder; `make.py` never writes into a folder that holds results |
 
 Rendering is not instant: the time grows with the film's length and resolution. On the test laptop the
-46-second example at 1920x1080 has taken between about three and five times its own length, so plan on
-roughly an hour for a 15-minute 1080p film. Run `--looks` first: it shows every look without rendering the film.
+46-second example at 1920x1080 has taken between about two and five times its own length (the machine's load
+matters), so plan on up to an hour or more for a 15-minute 1080p film. Run `--looks` first: it shows every look without rendering the film.
 
 **On a phone held upright** the bar, its colours and the playhead stay visible, but the chapter names
 become too small to read; they are for larger screens and full-screen viewing. If your audience
