@@ -238,6 +238,21 @@ def frame_at(film, t):
     return Image.open(io.BytesIO(png)).convert("RGB")
 
 
+def edge_brightness(film, duration, place):
+    """Mean brightness (0-255) of the strip of picture the bar will cover, over five frames."""
+    from PIL import ImageStat
+    values = []
+    for share in (0.1, 0.3, 0.5, 0.7, 0.9):
+        try:
+            img = frame_at(film, duration * share).convert("L")
+        except Exception:
+            continue
+        w, h = img.size
+        band = round(h * 0.12)
+        values.append(ImageStat.Stat(img.crop((0, 0, w, band) if place == "top" else (0, h - band, w, h))).mean[0])
+    return sum(values) / len(values) if values else 255.0
+
+
 def preview_time(project, film=None, moments=None):
     """The moment to show: in a chapter in the body of the film (a fifth to 85% through, so the bar is
     well under way), the one whose picture is the most colourful and detailed. With `moments`, only
@@ -588,6 +603,11 @@ def main(argv=None):
     n = len(project["chapters"])
     print(f"Progress Bard · {film.name}: {n} chapters over {project['duration']:.1f}s · font {font.name}")
     width, height = film_size(film)
+    if a.palette == "vellum":
+        edge = edge_brightness(film, float(project["duration"]), a.place)
+        if edge < 120:
+            print(f"  This film is dark where the bar goes (brightness {edge:.0f} of 255). The default vellum colours are light;"+
+                  f" --palette kiln usually sits better on a dark film{'' if a.looks else ' (try --looks first)'}.")
     if a.looks:
         return looks(film, out, project, font, a, width, height)
     report_names(out / "project.json", a.skin, width, font)

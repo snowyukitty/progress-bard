@@ -27,6 +27,8 @@ what each one added.
 - **`--looks` shows palettes and riders too**: `palettes-closeup.png` (all eight palettes) and
   `riders-closeup.png` (all eight riders, drawn larger around the playhead), each in your skin, labelled
   with what it suits.
+- **A hint for dark films**: with the default light palette, `make.py` measures the strip of picture the
+  bar will cover and, when it is dark, suggests `--palette kiln` before anything is drawn.
 - **`vellum`'s playhead is terracotta**, so on the light palette it no longer reads as one more ink cut.
 - **A `paper` skin**: each chapter a scissor-cut slip laid over the last with a soft shadow; the current
   slip lifts off the page on its cut, and with names the slips are nearly opaque, like paper. Square-cornered like every skin; it keeps the progress contract

@@ -21,7 +21,8 @@ python make.py --looks my-film.mp4 chapters.txt
 python make.py my-film.mp4 chapters.txt
 ```
 
-Without options you get `paper` slips in the light `vellum` colours, nearly opaque under the names. To change the look, pass a
+Without options you get `paper` slips in the light `vellum` colours, nearly opaque under the names;
+when the edge of your picture is dark, `make.py` says so and suggests `--palette kiln`. To change the look, pass a
 name from the comparison to `--skin`, and a colour set to `--palette`.
 
 `chapters.txt` is the timestamp list you already write for YouTube (`0:00 Intro`, `1:05 The kitchen`,
@@ -118,7 +119,8 @@ python make.py --looks --palette kiln examples/films/overnight-proof.mp4 example
 python make.py --palette kiln examples/films/overnight-proof.mp4 examples/films/overnight-proof.txt
 ```
 
-The first command writes `out/overnight-proof-looks/looks-closeup.png` and `looks.png`, the second
+The first command writes `looks.png`, `looks-closeup.png`, `palettes-closeup.png` and `riders-closeup.png`
+to `out/overnight-proof-looks/`, the second
 `out/overnight-proof/with-bar.mp4` and the rest. Run one again and its results go to a new folder (`out/overnight-proof-2`, …) unless you
 name one with `-o`. For your own film, put your film and its timestamp list in place of the example's.
 
