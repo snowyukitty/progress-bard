@@ -9,7 +9,7 @@ show depends on that player and its controls. This bar is part of the picture: i
 with the file into embeds, reposts, downloads and projectors. Everything runs locally: no account,
 server or model.
 
-![Title Strip skins](docs/media/title-strip-0.10-skins.png)
+![Two example films with their chapter bars burned in, one bar drawn at full size, and the chapter list it came from](docs/media/readme-hero.png)
 
 First time? [Set it up and run the bundled example](#try-it). Then, on your own film:
 
@@ -82,7 +82,13 @@ Choose three things when you make one:
 - **Rider**: `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or one you
   draw in a text file ([examples/riders/cat.txt](examples/riders/cat.txt)).
 
-![The rider family](docs/media/title-strip-0.9-riders.png)
+![The seven skins on one frame of the bright example, each named with what sets it apart](docs/media/readme-skins.png)
+
+![The eight palettes on the same frame](docs/media/readme-palettes.png)
+
+![The eight riders under the playhead](docs/media/readme-riders.png)
+
+They are cut from the sheets `--looks` writes, here on the bright example film.
 
 Every design is checked against the **progress contract**, measured on rendered frames rather than
 trusted: a whole-film track, the played part at t/d, chapter boundaries at their true places, the new
