@@ -203,7 +203,7 @@ def pixel(spec, names, tall, thin):
     ]}
     layers = _wash(spec, shape)
     for y, color, alpha in (
-            ('by', spec['halo'], 0.55),
+            ('by', spec['paper'], 0.42),
             ('by+bh-pu', spec['ink'] if spec['light'] else spec['ground'], 0.5)):
         # 8-bit bevel on every cell: a light top row and a dark bottom row, a whole pixel unit each
         layers.append(_box(seg, x='sx+ins', w='sw-2*ins', y=y, h='pu',

@@ -60,7 +60,7 @@ FAMILIES = {
         "note": "Earth, bread and studio-craft glazes that sit well with food, wood and skin.",
         "colours": ["#E5AF67", "#95B89E", "#90A8C3", "#E29B84", "#D8C87A", "#B8A3C7", "#8EC0B8", "#DFAA8B",
                     "#B3C48A"],
-        "ground": "#1C1713", "ground_opacity": 0.36, "dim": 0.18, "played": 0.72, "needle": "#FFF6E6",
+        "ground": "#1C1713", "ground_opacity": 0.36, "dim": 0.3, "played": 0.74, "needle": "#FFF6E6",
         "ink": "#1A1410", "paper": "#F7EFE2", "halo": "#120E0B", "halo_opacity": 0.6,
     },
     "transit": {

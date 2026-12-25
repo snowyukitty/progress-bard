@@ -18,7 +18,9 @@ new is one command for the whole job.
 - **`uv run make.py`**: `make.py` declares its packages (PEP 723), so with uv there is no virtual
   environment or `pip install` step. `--no-film` writes only `overlay.mov` and skips the film's re-encode.
 - **Skins that look different at film size**: `tape` has torn ends and stitches along both edges, `ink`
-  a wavering wash with a ruled ink line, and `pixel` whole-pixel steps and a bevel on every cell.
+  a wavering wash with a ruled ink line, and `pixel` whole-pixel steps and a bevel on every cell (light above, dark below).
+- **`kiln` keeps the whole film visible**: its unplayed chapters are tinted more strongly, so on a dark film
+  the chapters still to come no longer sink into the picture.
 - **`overlay.mov` in an editor's engine**: `tests/overlay_in_mlt.py` lays it over the film with MLT's `melt`
   (Shotcut, Kdenlive), from the start and after a seek, and checks the bar lands where `make.py` burns it.
 - **`--overlay-all-key`**: `overlay.mov` with every frame a key frame, for editors that refuse delta frames;
