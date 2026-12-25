@@ -5,13 +5,20 @@ what each one added.
 
 ## 0.10 — one command, cut paper, and faster
 
-- **Defaults**: `make.py` draws `--skin paper` in the light `--palette vellum` unless told
-  otherwise; `classic` and `original` stay available by name.
+Nothing in 0.9 is removed: `scripts/title_strip.py` and the commission tools take the same arguments. What is
+new is one command for the whole job.
+
 - **`make.py`**: a film and the chapter list a creator already writes for YouTube (`0:00 Intro` …) in;
   `with-bar.mp4` (the film with its bar, original sound kept), `overlay.mov` (the bar alone, with
   alpha), `preview.png` (a colourful, detailed chapter in the body of the film, at a moment when the playhead clears its name) and a receipt out. It finds a font that can write the titles' script (Latin, Chinese,
   Japanese, Korean), accepts a project `.json` too, and never writes into a folder that holds results
   (without `-o` it picks `out/FILM`, then `out/FILM-2`, …).
+- **Defaults**: `make.py` draws `--skin paper` in the light `--palette vellum` unless told
+  otherwise; `classic` and `original` stay available by name.
+- **`uv run make.py`**: `make.py` declares its packages (PEP 723), so with uv there is no virtual
+  environment or `pip install` step. `--no-film` writes only `overlay.mov` and skips the film's re-encode.
+- **Skins that look different at film size**: `tape` has torn ends and stitches along both edges, `ink`
+  a wavering wash with a ruled ink line, and `pixel` whole-pixel steps and a bevel on every cell.
 - **`overlay.mov` in an editor's engine**: `tests/overlay_in_mlt.py` lays it over the film with MLT's `melt`
   (Shotcut, Kdenlive), from the start and after a seek, and checks the bar lands where `make.py` burns it.
 - **`--overlay-all-key`**: `overlay.mov` with every frame a key frame, for editors that refuse delta frames;

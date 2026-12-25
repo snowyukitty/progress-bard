@@ -30,7 +30,7 @@ Names, in either style, are only worth writing when a viewer understands them at
 
 0.9 adds families that compose at generation time (scripts/strip_parts/), one of each per scene:
   skins    classic (the blocks above) and six more characters for the same bar, all square-cornered: tape
-           (washi tape with stitches), sprocket (a film strip), ink (a hand-drawn line and wash),
+           (tape with torn ends and stitches), sprocket (a film strip), ink (a wavering wash and a ruled line),
            pixel (an 8-bit bevelled strip), tabs (index tabs, the current one stepping out),
            paper (0.10: scissor-cut slips laid one over the next, with soft shadows);
   palettes named families with their own ground, needle and label inks (strip_parts/palettes.py);

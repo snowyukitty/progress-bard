@@ -50,9 +50,10 @@ and names each shortened chapter with the line to write instead.
 |---|---|---|
 | `--looks` | off | instead of the film: every skin, palette and rider on one frame of it, in seconds |
 | `--skin` | `paper` | `classic`, `paper`, `tape`, `sprocket`, `ink`, `pixel`, `tabs` |
-| `--palette` | `vellum` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln` (warm and dark, for dark films), `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
+| `--palette` | `vellum` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln` (clay, sage and brown, for dark films), `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
 | `--rider` | `crab` | `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or a rider file |
 | `--place` | `top` | `top` (clear of subtitles) or `bottom` |
+| `--no-film` | off | write only `overlay.mov` (and the receipt), skipping `with-bar.mp4` and its re-encode |
 | `--overlay-all-key` | off | write `overlay.mov` with every frame a key frame, for editors that refuse delta frames (Premiere lists "Animation (without delta frames)"); same pixels, about ten times larger |
 | `--names` | `auto` | `inside` (names in the bar), `none` (a narrow strip without text), `auto` decides from the room each chapter has |
 | `-o` | `out/FILM` | any new folder; `make.py` never writes into a folder that holds results |
@@ -73,8 +74,8 @@ once at each cut. On a film whose names do not fit, it becomes a narrow strip wi
 
 Choose three things when you make one:
 
-- **Skin**: `classic`, `paper` (scissor-cut slips laid one over the next), `tape` (washi tape with stitches), `sprocket` (film stock with a perforation
-  rail), `ink` (watercolour and a hand-ruled edge), `pixel` (an 8-bit strip), `tabs` (index tabs; the
+- **Skin**: `classic`, `paper` (scissor-cut slips laid one over the next), `tape` (tape with torn ends and two stitched edges), `sprocket` (film stock with a perforation
+  rail), `ink` (a wash with a wavering top and a ruled ink line), `pixel` (8-bit cells with stepped corners and a bevel), `tabs` (index tabs; the
   current one steps out).
 - **Colours**: `original`, `pastel`, `risograph`, `neon`, `vellum` (light paper for bright footage),
   `kiln`, `transit` (ten colours for dense films), or `film` (measured from the frames).
@@ -91,16 +92,32 @@ classic strip) passes; check your own take with `commission/contract.py` (below)
 
 ### Try it
 
-Git, Python 3.10+, the packages Pillow 10.1+, numpy and regex, and FFmpeg with ffprobe on PATH. Check with
-`python --version` (`python3 --version` on macOS and Linux), `ffmpeg -version` and `ffprobe -version`; if
-FFmpeg is missing, install it from ffmpeg.org or your package manager (`winget install Gyan.FFmpeg`, then open
-a new terminal; `brew install ffmpeg`; `sudo apt install ffmpeg python3-venv`). Without Git, use Code >
-Download ZIP on the GitHub page, unpack it and open a terminal in that folder.
+You need Python 3.10+ and FFmpeg with ffprobe on PATH; Git is handy but optional. The packages (Pillow 10.1+,
+numpy and regex) are installed below. Check with `python --version` (`python3 --version` on macOS and Linux),
+`ffmpeg -version` and `ffprobe -version`. To install what is missing, one command per line, then open a new
+terminal:
+
+```sh
+# Windows
+winget install Python.Python.3.12
+winget install Gyan.FFmpeg
+winget install Git.Git
+# macOS, with Homebrew (brew.sh)
+brew install python ffmpeg git
+# Debian and Ubuntu
+sudo apt install ffmpeg python3-venv git
+```
+
+Without Git, use Code > Download ZIP on the GitHub page, unpack it, open a terminal in that folder and skip the
+`git clone` and `cd` lines below.
 
 ```sh
 git clone https://github.com/snowyukitty/progress-bard
 cd progress-bard
 ```
+
+If you use [uv](https://docs.astral.sh/uv/), skip the virtual environment and the `pip install` line below:
+`make.py` declares its packages, so `uv run make.py …` takes the place of `python make.py …`.
 
 On macOS and Linux only, work in a virtual environment first (many system Pythons refuse a global
 `pip install`; on Debian and Ubuntu, `venv` comes with the `python3-venv` package):

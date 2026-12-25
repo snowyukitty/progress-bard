@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["Pillow>=10.1", "numpy", "regex"]
+# ///
 """One command: a film and its chapter list in, the film with a chapter progress bar out.
 
     python make.py FILM.mp4 CHAPTERS -o OUT [--skin tape] [--palette kiln] [--rider loaf]
@@ -377,15 +381,15 @@ HEAD_SHARE = 0.13   # the label above each close-up, as a share of the sheet wid
 # The other two choices, each shown close up in the chosen skin by --looks.
 PALETTES = {"vellum": "light, for bright footage (the default)", "original": "smoky and dark, for mixed footage",
             "pastel": "soft colours on a dark ground, for daylight films", "risograph": "punchy print colours, for lively films",
-            "neon": "hot colours on midnight, for night scenes", "kiln": "earthy and warm, for dark films",
+            "neon": "hot colours on midnight, for night scenes", "kiln": "clay, sage and brown, for dark films",
             "transit": "ten far-apart colours, for many chapters", "film": "each chapter coloured from its own frames"}
 RIDERS = {"crab": "the default", "loaf": "baking, slow craft", "tram": "trains, city journeys",
           "lantern": "festivals, evening walks", "boat": "sea, rivers, coast", "sprout": "nature, gardens, seasons",
           "bot": "code, study, tech", "runner": "sport, challenges"}
 # What sets each skin apart, printed beside its name on the comparison sheets.
 LOOK_WORDS = {"paper": "cut-paper slips laid over each other, the default", "classic": "plain slips",
-              "tape": "washi tape with stitches", "sprocket": "a film perforation rail",
-              "ink": "watercolour with a hand-ruled edge", "pixel": "stepped pixel corners",
+              "tape": "tape with torn ends and two stitched edges", "sprocket": "a film perforation rail",
+              "ink": "a wash with a wavering top and a ruled ink line", "pixel": "8-bit cells with stepped corners and a bevel",
               "tabs": "index tabs, the current one steps out"}
 
 

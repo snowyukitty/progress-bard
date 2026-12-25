@@ -80,24 +80,24 @@ def tape(spec, names, tall, thin):
     """Washi strips with alternating corner cuts, double seams and stitches."""
     base = c.lets(c.frame(), outer='by+up*bh', inward='1-2*up',
                   pin='min(2.6*scale,0.2*bh)')
-    seg = _segment(base, notch='min(0.9*scale,0.16*sw)',
-                   cutA='notch*(i%2)', cutB='notch*(1-i%2)',
-                   seamX='sx+min(0.95*scale,0.2*sw)')
-    shape = {'draw': 'polygon', 'each': 'chapter', 'let': seg, 'points': [
-        ['sx+cutA', 'by'], ['sx+sw-cutB', 'by'],
-        ['sx+sw', 'by+notch'], ['sx+sw', 'by+bh-notch'],
-        ['sx+sw-cutA', 'by+bh'], ['sx+cutB', 'by+bh'],
-        ['sx', 'by+bh-notch'], ['sx', 'by+notch'],
-    ]}
+    seg = _segment(base, notch='min(0.9*scale,0.16*sw)', tooth='min(2.4*scale,0.2*sw)',
+                   seamX='sx+min(0.95*scale,0.2*sw)+tooth')
+    # Torn tape ends: each end is a zigzag of TEETH points, like tape pulled off a roll.
+    TEETH = 3
+    ys = [f'by+bh*{k / (2 * TEETH):.3f}' for k in range(2 * TEETH + 1)]
+    right = [['sx+sw-tooth' if k % 2 else 'sx+sw', ys[k]] for k in range(2 * TEETH + 1)]
+    left = [['sx' if k % 2 else 'sx+tooth', ys[k]] for k in range(2 * TEETH, -1, -1)]
+    shape = {'draw': 'polygon', 'each': 'chapter', 'let': seg, 'points': right + left}
     layers = _wash(spec, shape)
     layers += [
-        _accent(spec, seg, x='sx+notch', w='sw-2*notch'),
-        {'draw': 'box', 'each': 120,
-         'let': c.lets(base, dx='1000/count', stitch='0.85*scale'),
-         'x': '(i+0.24)*dx', 'w': '0.52*dx',
-         'y': 'mix(by+bh-stitch,by,up)', 'h': 'stitch',
-         'color': spec['needle'], 'when': '(names==0)*(bh>=10)',
-         'opacity': 'mix(0.3,0.78,(i+0.5)*dx<1000*p)'},
+        _accent(spec, seg, x='sx+tooth', w='sw-2*tooth'),
+        *[{'draw': 'box', 'each': 80,
+           'let': c.lets(base, dx='1000/count', stitch='1.15*scale'),
+           'x': '(i+0.22)*dx', 'w': '0.56*dx',
+           'y': y, 'h': 'stitch',
+           'color': spec['needle'], 'when': '(names==0)*(bh>=10)',
+           'opacity': 'mix(0.42,0.9,(i+0.5)*dx<1000*p)'}
+          for y in ('by+1.3*scale', 'by+bh-1.3*scale-stitch')],
         _seam(spec, seg, [['sx', 'by'], ['sx', 'by+bh']], opacity=0.65),
         _seam(spec, seg, [['seamX', 'by'], ['seamX', 'by+bh']],
               weight='0.8*scale', opacity=0.42,
@@ -151,8 +151,19 @@ def ink(spec, names, tall, thin):
     base = c.lets(c.frame(), edgeY='mix(by+bh,by,up)', inward='2*up-1',
                   pen='mix(1.3,0.9,names==1)*scale',
                   amplitude='mix(1,0.5,names==1)*scale')
-    seg = _segment(base, lean='min(0.4*scale,0.15*sw)')
-    layers = _wash(spec, _box(seg))
+    seg = _segment(base, lean='min(0.4*scale,0.15*sw)', wt='mix(1.7,0.3,names==1)*scale',
+                   wa='by+1.05*wt')
+    # A wash never stops on a ruled line: its free edge wanders, differently per chapter.
+    N = 3
+    top = [[f'sx+sw*{k / N:.3f}', f'wa+wt*sin({1.9 * k:.2f}+2.3*i)'] for k in range(N + 1)]
+    bot = [['sx+sw', 'by+bh'], ['sx', 'by+bh']]   # the picture-side edge is the ruled line below
+    wash = {'draw': 'polygon', 'each': 'chapter', 'let': seg, 'points': top + bot}
+    layers = _wash(spec, wash)
+    layers += [
+        # pigment pools where the wash dried: a darker tide line along the wandering top edge
+        {'draw': 'line', 'each': 'chapter', 'let': seg, 'points': top, 'weight': '1.2*scale',
+         'color': spec['ink'], 'opacity': '0.45*(names==0)'},
+    ]
     layers += [
         _box(seg, y='by+1.4*scale', h='bh-2.8*scale',
              color=spec['colours'], opacity='played*0.22',
@@ -180,7 +191,7 @@ def ink(spec, names, tall, thin):
 
 def pixel(spec, names, tall, thin):
     """Stepped corners and played bevels without snapping the time front."""
-    base = c.lets(c.frame(), pu='min(1.5*scale,bh/5)')
+    base = c.lets(c.frame(), pu='min(2.6*scale,bh/4.5)')
     seg = _segment(base, ins='pu*(sw>=4*pu)', endX='sx+sw')
     shape = {'draw': 'polygon', 'each': 'chapter', 'let': seg, 'points': [
         ['sx+ins', 'by'], ['endX-ins', 'by'],
@@ -192,11 +203,11 @@ def pixel(spec, names, tall, thin):
     ]}
     layers = _wash(spec, shape)
     for y, color, alpha in (
-            ('by', spec['ink'] if spec['light'] else spec['needle'], 0.32),
-            ('by+bh-pu', spec['halo'], 0.28)):
+            ('by', spec['halo'], 0.55),
+            ('by+bh-pu', spec['ink'] if spec['light'] else spec['ground'], 0.5)):
+        # 8-bit bevel on every cell: a light top row and a dark bottom row, a whole pixel unit each
         layers.append(_box(seg, x='sx+ins', w='sw-2*ins', y=y, h='pu',
-                           color=color, opacity=alpha, clipLeft='sx',
-                           clipRight='min(1000*right,px)', when='(names==0)*(px>sx)'))
+                           color=color, opacity=alpha, when='names==0'))
     layers += [
         _accent(spec, seg, x='sx+ins', w='sw-2*ins'),
         _seam(spec, seg, [['sx', 'by+ins'], ['sx', 'by+bh-ins']],
