@@ -11,7 +11,7 @@ server or model.
 
 ![Two example films with their chapter bars burned in, one bar drawn at full size, and the chapter list it came from](docs/media/readme-hero.png)
 
-First time? [Set it up and run the bundled example](#try-it). Then, on your own film:
+A 36-second film and every look are on [progress-bard.pages.dev](https://progress-bard.pages.dev/). First time? [Set it up and run the bundled example](#try-it). Then, on your own film:
 
 ```sh
 # every skin, palette and rider on a frame of your film, in seconds: looks.png, looks-closeup.png,
