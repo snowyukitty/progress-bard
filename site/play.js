@@ -111,7 +111,8 @@
   function setFilm(id) {
     S.film = id;
     const f = D.films[id];
-    video.src = f.src;
+    // open on a moment with something to see (a media fragment: honoured before the first frame plays)
+    video.src = f.start ? `${f.src}#t=${f.start}` : f.src;
     video.poster = f.poster;
     frame.classList.toggle("portrait", f.size[1] > f.size[0]);
     video.play().catch(() => setPaused(true));
@@ -451,9 +452,6 @@
 
   // --------------------------------------------------------------- go
   setFilm(S.film);
-  // Open on a moment with something to see (the night kitchen in the first film), not the first frame.
-  const opening = () => { if (video.currentTime < 0.1) video.currentTime = D.films[S.film].start || 0; };
-  if (video.readyState >= 1) opening(); else video.addEventListener("loadedmetadata", opening, { once: true });
   if (still) { video.pause(); video.currentTime = 0.42 * D.films[S.film].project.duration; }
   video.addEventListener("loadeddata", () => { drawStage(); drawPicks(true); drawPeel(); }, { once: false });
   requestAnimationFrame(loop);
