@@ -373,7 +373,7 @@ def tide(spec, names, tall, thin):
     woodblock, and at the playhead one wave breaks forward with a curl of foam and a buoy on the
     exact moment. Ahead lies calm, flat water and the chapter names; posts mark each harbour."""
     base = c.lets(c.frame(), inward='1-2*up', show='names==0',
-                  sea='mix(mix(by+0.6*bh,by+0.4*bh,up),by+0.4*bh,names==1)',
+                  sea='mix(mix(by+0.74*bh,by+0.26*bh,up),by+0.4*bh,names==1)',
                   deep='mix(by+bh,by,up)', amp='mix(2.0,0.9,names==1)*scale',
                   ny='mix(by+0.3*bh,by+0.72*bh,up)')
     foam = spec['halo'] if spec['light'] else spec['paper']
@@ -405,7 +405,10 @@ def tide(spec, names, tall, thin):
              when='i>0', color=spec['paper'], opacity=0.85),
     ]
     # the breaking wave at the playhead: a curl leaning forward, foam on its lip, the buoy on the moment
-    w = c.lets(base, px='1000*p', hw='mix(11,6,names==1)*scale', top='mix(sea,mix(by,by+bh,up),0.75)')
+    # with names shown the crest stops at the band's midline, under the text line, so the wave breaks
+    # below the name being read and never through it
+    w = c.lets(base, px='1000*p', hw='mix(11,6,names==1)*scale',
+               top='mix(mix(sea,mix(by,by+bh,up),0.75),by+0.5*bh,show)')
     # a breaking wave: back slope, crest, a lip curling forward and down, and the hollow barrel under it
     curl = [['px-1.00*hw', 'mix(sea,top,0.00)'],
             ['px-0.72*hw', 'mix(sea,top,0.22)'],
@@ -429,9 +432,11 @@ def tide(spec, names, tall, thin):
         {'draw': 'polygon', 'let': w, 'color': spec['ink'] if spec['light'] else spec['halo'], 'opacity': 0.22,
          'points': [['px-0.62*hw', 'mix(sea,top,0.30)'], ['px-0.36*hw', 'mix(sea,top,0.68)'], ['px-0.12*hw', 'mix(sea,top,0.90)'], ['px+0.00*hw', 'mix(sea,top,0.84)'], ['px-0.20*hw', 'mix(sea,top,0.60)'], ['px-0.42*hw', 'mix(sea,top,0.32)']]},
         {'draw': 'box', 'each': 5, 'let': w, 'x': 'px-hw*(0.25+0.17*i)', 'w': '0.9*scale',
-         'y': 'top-inward*(0.4+0.3*sin(i*2.1))*scale', 'h': '0.9*scale', 'color': foam,
+         'y': 'mix(sea,top,0.62)-inward*(0.4+0.3*sin(i*2.1))*scale', 'h': '0.9*scale', 'color': foam,
          'opacity': 0.9, 'when': 'show'},
-        {'draw': 'box', 'let': w, 'x': 'px-0.6*scale', 'w': '1.2*scale', 'y': 'by', 'h': 'bh',
+        # the needle: the full band without names; with names, from the crest into the water only
+        {'draw': 'box', 'let': w, 'x': 'px-0.6*scale', 'w': '1.2*scale',
+         'y': 'mix(by,mix(top,deep,up),show)', 'h': 'mix(bh,mix(deep-top,top-deep,up),show)',
          'color': spec['needle'], 'opacity': 0.95},
     ]
     # Names last, over a soft halo: the wave breaks behind the name being read, never through it.
@@ -472,9 +477,13 @@ def press(spec, names, tall, thin):
              'align': 'left', 'x': 'lx', 'y': 'mid', 'size': 'text*bh', 'maxWidth': 'max(0,sx+sw-lx-2*scale)',
              'when': 'show'}
     # the composing rule (playhead) with its two register marks, under the type so letters stay whole
-    rule = c.lets(base, px='1000*p', mk='mix(2.4,1.4,names==1)*scale')
+    # with names shown the rule stops short of the type line (the two inks of the name mark the moment
+    # there), so it never runs between letters
+    rule = c.lets(base, px='1000*p', mk='mix(2.4,1.4,names==1)*scale', gap='0.27*bh*show')
     layers += [
-        {'draw': 'box', 'let': rule, 'x': 'px-0.9*scale', 'w': '1.8*scale', 'y': 'by', 'h': 'bh',
+        {'draw': 'box', 'let': rule, 'x': 'px-0.9*scale', 'w': '1.8*scale', 'y': 'by', 'h': 'mid-gap-by',
+         'color': '#D2321E', 'opacity': 1},
+        {'draw': 'box', 'let': rule, 'x': 'px-0.9*scale', 'w': '1.8*scale', 'y': 'mid+gap', 'h': 'by+bh-mid-gap',
          'color': '#D2321E', 'opacity': 1},
         {'draw': 'polygon', 'let': rule, 'color': '#D2321E',
          'points': [['px-mk', 'by'], ['px+mk', 'by'], ['px', 'by+mk']]},

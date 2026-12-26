@@ -12,8 +12,9 @@ The page (site/) is static: HTML, CSS and one script, served with a strict Conte
   examples/films/        the three synthetic example films and their chapter projects
   scripts/strip_parts    every scene offered, generated here as title_strip.py makes it
 
---fonts names a folder holding OFL fonts (bricolage-grotesque, atkinson-hyperlegible-next, newsreader,
-each a folder with its .woff2 and OFL.txt); without it the page falls back to system fonts.
+The page's own faces (Barlow Condensed; Bard Sans and Bard Mono, renamed subsets of IBM Plex) are in site/fonts, made by
+scripts/site_fonts.py. --fonts names a folder holding atkinson-hyperlegible-next (its .woff2 and
+OFL.txt), the face of the bar labels; without it the bar falls back to a system font.
 --proof copies a built evidence page (the 0.10 field test) to /proof/.
 """
 import argparse
@@ -29,18 +30,18 @@ import title_strip as ts  # noqa: E402
 from strip_parts import palettes, riders, skins  # noqa: E402
 
 LOOKS = [
-    # id, name, one line, what sets it apart
-    ("paper", "Paper", "Cut paper slips, one per chapter, laid over the last.",
+    # id, name, one line, a shorter line for phones, what sets it apart
+    ("paper", "Paper", "Cut-paper slips, each laid over the last.", "Paper slips, one over another.",
      "Each chapter is a coloured slip cut by hand; the played part takes the full colour."),
-    ("train", "Last Train", "The film is one railway line, every chapter a station.",
+    ("train", "Last Train", "A route map. The train is the playhead.", "The train marks time.",
      "A route map: the train carries the playhead, stations fill in as it passes, its door opens at each one."),
-    ("tide", "Undertow", "Played time is water that has come in.",
+    ("tide", "Undertow", "A tide that breaks where you are.", "It breaks where you are.",
      "A woodcut tide: at the playhead one wave breaks forward over the calm water still ahead."),
-    ("press", "Extra!", "The chapters set as one line of newspaper type.",
+    ("press", "Extra!", "One line of type, inked as it plays.", "Type, inked as it plays.",
      "What has played is inked in reverse; a red composing rule marks the moment. Good for talks and documentaries."),
-    ("city", "Night Shift", "A pixel street at night that lights up as it plays.",
+    ("city", "Night Shift", "A street whose windows light up in turn.", "Windows light in turn.",
      "Every chapter is a block of houses; their windows light up, block by block, up to a searchlight."),
-    ("classic", "Classic", "Flat chapter blocks with the names inside.",
+    ("classic", "Classic", "Plain blocks.", "Plain blocks.",
      "The quiet one: Title Strip as it was in 0.8, for when the bar should say as little as possible."),
 ]
 FILMS = {
@@ -56,7 +57,7 @@ SHOWCASE = {"paper": ("overnight-proof", "kiln", "loaf"), "train": ("night-marke
             "tide": ("overnight-proof", "pastel", "boat"), "press": ("overnight-proof", "vellum", "none"),
             "city": ("night-market", "neon", "lantern"), "classic": ("overnight-proof", "original", "crab")}
 RIDERS = ["none"] + riders.NAMES
-FONTS = ["bricolage-grotesque", "atkinson-hyperlegible-next", "newsreader"]
+FONTS = ["atkinson-hyperlegible-next"]  # the bar labels; the page faces are in site/fonts
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; "
        "media-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; "
        "frame-ancestors 'none'")
@@ -109,7 +110,7 @@ def main():
         films[film] = dict(about, project=project, size=[360, 640] if portrait else [640, 360],
                            src=f"films/{film}.mp4", poster=f"films/{film}.jpg")
     data = {
-        "looks": [dict(zip(("id", "name", "line", "why"), x)) for x in LOOKS],
+        "looks": [dict(zip(("id", "name", "line", "short", "why"), x)) for x in LOOKS],
         "films": films,
         "showcase": {k: dict(zip(("film", "palette", "rider"), v)) for k, v in SHOWCASE.items()},
         "palettes": [{"id": n, "note": palettes.resolve(n)["note"], "colours": palettes.resolve(n)["colours"]}

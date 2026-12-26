@@ -388,8 +388,11 @@
   }
 
   // -------------------------------------------------------------- render --
+  // Scratch surfaces are kept per size, so callers drawing at several sizes do not reallocate them.
   const scratch = new Map();
   function surface(key, w, h) {
+    key = `${key}:${w}x${h}`;
+    if (!scratch.has(key) && scratch.size > 16) scratch.clear();
     let c = scratch.get(key);
     if (!c) {
       c = typeof document !== "undefined" ? document.createElement("canvas") : new OffscreenCanvas(w, h);
@@ -402,8 +405,11 @@
     return c;
   }
 
-  /** Draw the overlay for one time into ctx, sized width x height. Returns {k, warnings}. */
-  function render(S, ctx, time, width, height) {
+  /** Draw the overlay for one time into ctx, sized width x height. Returns {k, warnings}.
+      `view` ({x, w}, in the same pixels, optional) draws only the columns x..x+w of that overlay, at
+      their place in ctx: the result in those columns is the same as a full render, at a fraction of
+      the cost when the window is narrow (a close-up of a large overlay). */
+  function render(S, ctx, time, width, height, view) {
     num(time, 0, S.duration, "frame time");
     const { starts, duration: d } = S;
     let k = 0;
@@ -416,14 +422,18 @@
       pi: Math.PI, tau: 2 * Math.PI, elapsed: time - starts[k],
       q: unit((time - starts[k]) / (starts[k + 1] - starts[k])),
     });
-    const bandCanvas = surface("band", width, band);
+    const vx = view ? Math.max(0, Math.floor(view.x)) : 0;
+    const vw = view ? Math.max(1, Math.min(width - vx, Math.ceil(view.w))) : width;
+    const bandCanvas = surface("band", vw, band);
     const bctx = bandCanvas.getContext("2d");
-    bctx.clearRect(0, 0, width, band);
-    const layerCanvas = surface("layer", width, band);
+    bctx.clearRect(0, 0, vw, band);
+    const layerCanvas = surface("layer", vw, band);
     const lctx = layerCanvas.getContext("2d");
     const warnings = new Set();
     S.layers.forEach((L, j) => {
-      lctx.clearRect(0, 0, width, band);
+      lctx.setTransform(1, 0, 0, 1, 0, 0);
+      lctx.clearRect(0, 0, vw, band);
+      lctx.setTransform(1, 0, 0, 1, -vx, 0);
       try {
         for (let i = 0; i < L.count; i++) {
           const ci = L.each === "chapter" ? i : k;
@@ -452,7 +462,7 @@
     });
     ctx.save();
     ctx.globalAlpha = S.opacity;
-    ctx.drawImage(bandCanvas, 0, S.edge === "bottom" ? height - band : 0);
+    ctx.drawImage(bandCanvas, vx, S.edge === "bottom" ? height - band : 0);
     ctx.restore();
     for (const r of S.reserve) {
       const x0 = Math.floor(r.x * width), y0 = Math.floor(r.y * height);

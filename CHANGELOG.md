@@ -17,6 +17,15 @@ what each one added.
 - **The website is a chapter theatre**: paste your own chapter list and see it drawn over a film, in
   every look, colour and rider, by the same renderer as the gallery. Your list stays in the page.
   Built by `scripts/site_build.py` from `site/`; the 0.10 field test and its receipts are under `/proof/`.
+- **The site, redesigned: five worlds, one second.** The five looks are drawn side by side, enlarged
+  until chapter names read, all at the same second and on the same playhead; the film keeps its real
+  size beside them. Drag any roll to move through the film, choose one to put it on the film and in
+  your command, use the arrow keys between chapters. New type (Barlow Condensed, and IBM Plex Sans and
+  Mono as renamed subsets, all OFL) and a colour per look.
+- **Names stay whole where the playhead crosses them**: with names shown, Undertow's wave breaks
+  under the text line and Extra!'s composing rule stops short of the type.
+- `scene.js` `render()` takes an optional view window and composites only those columns, so a close-up
+  of a long bar costs what it shows (`tests/scene_view.py`: 120 windows match a full render).
 - `tests/test_strip_skins.py` checks the new skins by behaviour (the narrow strip plays to the exact
   column; a cut between two chapters of the same colour still shows), and `tests/desk_parity.py`
   covers them.
