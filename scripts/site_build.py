@@ -58,7 +58,7 @@ SHOWCASE = {"paper": ("overnight-proof", "kiln", "loaf"), "train": ("night-marke
 RIDERS = ["none"] + riders.NAMES
 FONTS = ["bricolage-grotesque", "atkinson-hyperlegible-next", "newsreader"]
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; "
-       "media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; "
+       "media-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; "
        "frame-ancestors 'none'")
 
 

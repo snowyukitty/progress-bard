@@ -108,14 +108,30 @@
     drawPeel();
     command();
   }
+  const films = {};
+  let filmToken = 0, opened = false;
   function setFilm(id) {
     S.film = id;
     const f = D.films[id];
-    // open on a moment with something to see (a media fragment: honoured before the first frame plays)
-    video.src = f.start ? `${f.src}#t=${f.start}` : f.src;
+    // The host answers Range requests with the whole file, which leaves a streamed video unseekable
+    // (seekable [0,0]): load each film once as a Blob and play it from memory, where every frame
+    // can be reached. A failed fetch falls back to the plain URL (playable, not seekable).
+    const token = ++filmToken, first = !opened;
+    opened = true;
+    (films[id] ||= fetch(f.src).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((b) => URL.createObjectURL(b)))
+      .catch(() => f.src)
+      .then((url) => {
+        if (token !== filmToken) return;
+        video.src = url;
+        // the first film opens on a moment with something to see, unless the visitor moved already
+        // with reduced motion the first film stands still, at a moment partway through
+        const at = first && still ? 0.42 * f.project.duration : first ? f.start : 0;
+        if (at) video.addEventListener("loadedmetadata", () => { if (video.currentTime < 0.5) video.currentTime = at; }, { once: true });
+        if (first && still) setPaused(true);
+        else video.play().catch(() => setPaused(true));
+      });
     video.poster = f.poster;
     frame.classList.toggle("portrait", f.size[1] > f.size[0]);
-    video.play().catch(() => setPaused(true));
     recompile();
   }
   function contentBox() {
@@ -452,7 +468,6 @@
 
   // --------------------------------------------------------------- go
   setFilm(S.film);
-  if (still) { video.pause(); video.currentTime = 0.42 * D.films[S.film].project.duration; }
   video.addEventListener("loadeddata", () => { drawStage(); drawPicks(true); drawPeel(); }, { once: false });
   requestAnimationFrame(loop);
   new ResizeObserver(() => { drawPicks(true); drawLooks(); drawPeel(); }).observe(document.body);
