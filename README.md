@@ -93,13 +93,13 @@ Choose three things when you make one:
 - **Rider**: `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or one you
   draw in a text file ([examples/riders/cat.txt](examples/riders/cat.txt)).
 
-![The six skins on one frame of the bright example, each named with what sets it apart](docs/media/readme-skins.png)
+![The six looks at the same second of the bright example, each named with what sets it apart](docs/media/readme-skins.png)
 
 ![The eight palettes on the same frame](docs/media/readme-palettes.png)
 
 ![The eight riders under the playhead](docs/media/readme-riders.png)
 
-They are cut from the sheets `--looks` writes, here on the bright example film.
+They are drawn from the scenes `--looks` writes, here on the bright example film, by `scripts/readme_pictures.py`.
 
 Every design is checked against the **progress contract**, measured on rendered frames rather than
 trusted: a whole-film track, the played part at t/d, chapter boundaries at their true places, the new
@@ -215,7 +215,7 @@ gesture: spring
 | [Commission workbench](commission/README.md) | A small data-only scene language (boxes, ellipses, polygons, curves, text, with arithmetic over time and chapters), a Python renderer, a matching browser renderer, the progress contract, an offline review desk and a delivery step that checks decoded frames against independent renders. Bars are written as scenes; a person or a coding agent can write a new one for a particular film. [FILM-COMMISSION.md](FILM-COMMISSION.md) is the brief for that. |
 | [Other scene generators](scripts/) | `edge_rail.py` (a rail with a lens on the current chapter) and `phase_ribbon.py` (a quiet ribbon that stays out of the subtitles). |
 | [CLI](cli/README.md) | Batch PNG, MOV and MP4 renders of Studio projects through Chromium. |
-| [Website](site/) | The chapter theatre at progress-bard.pages.dev: a static page where a visitor's own chapter list is drawn over an example film by the browser renderer, and enlarged in all five looks at the same second (drag to scrub, choose one to put it on the film). `python scripts/site_build.py -o out/site --fonts FONTS` builds it (`FONTS` holds the Atkinson Hyperlegible Next files the bar is drawn in); the page's own OFL faces, Barlow Condensed and Bard Sans and Mono (IBM Plex Sans and Mono, renamed because "Plex" is a Reserved Font Name), are Latin subsets in `site/fonts/`, made by `scripts/site_fonts.py`. `scripts/site_card.py` renders the social card. |
+| [Website](site/) | The chapter theatre at progress-bard.pages.dev: a static page where a visitor's own chapter list is drawn over an example film by the browser renderer, and enlarged in all five looks at the same second (drag to scrub, choose one to put it on the film). `python scripts/site_build.py -o out/site --fonts FONTS` builds it (`FONTS` holds the Atkinson Hyperlegible Next files the bar is drawn in); the page's own OFL faces, Barlow Condensed and Bard Sans and Mono (IBM Plex Sans and Mono, renamed because "Plex" is a Reserved Font Name), are Latin subsets in `site/fonts/`, made by `scripts/site_fonts.py`. `scripts/site_card.py` renders the social card, `scripts/readme_pictures.py` the pictures in this README. |
 
 The three example films in `examples/films/` and their jobs in `trials/` are synthetic, drawn by
 `scripts/fixture_films.py`.
@@ -249,7 +249,7 @@ private footage. In a pull request, say which of the tests above you ran.
 
 ## Status
 
-Version 0.10. Tested on Windows 11 with Python 3.12 and FFmpeg 5.0 and 9.1; other platforms are expected to
+Version 0.11. Tested on Windows 11 with Python 3.12 and FFmpeg 5.0 and 9.1; other platforms are expected to
 work but are less tested. A first-time-viewer study of chapter labels has not been run. `overlay.mov` has been
 laid over its film by MLT 7.43, the engine of Shotcut 26.11 and Kdenlive (`tests/overlay_in_mlt.py`, with the
 `melt` that Shotcut ships): from the start and after a seek into the middle, the bar lands where `make.py`

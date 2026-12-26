@@ -3,7 +3,7 @@
 The first public release was 0.9. Earlier versions were developed privately; this is a summary of
 what each one added.
 
-## 0.11 (unreleased) — five ways to tell time
+## 0.11.0 (27 December 2026) — five ways to tell time
 
 - **Four new skins, each its own picture of time** rather than another edge on the same slips:
   `train` (*Last Train*, a route map: chapters are stations, a train carries the playhead), `tide`
@@ -26,11 +26,13 @@ what each one added.
   under the text line and Extra!'s composing rule stops short of the type.
 - `scene.js` `render()` takes an optional view window and composites only those columns, so a close-up
   of a long bar costs what it shows (`tests/scene_view.py`: 120 windows match a full render).
+- The README pictures are drawn by `scripts/readme_pictures.py` from the bundled example films, in
+  the site's look, with the current renderer.
 - `tests/test_strip_skins.py` checks the new skins by behaviour (the narrow strip plays to the exact
   column; a cut between two chapters of the same colour still shows), and `tests/desk_parity.py`
   covers them.
 
-## 0.10.1 (unreleased) — the desk and the master agree on polygons
+## 0.10.1 (27 December 2026) — the desk and the master agree on polygons
 
 - **Polygons** in version 2 scenes are filled by exact area coverage, as the browser desk fills them.
   Pillow also filled the pixels on a polygon's right and bottom edges, so polygon skins (`ink`, `tape`,
