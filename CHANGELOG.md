@@ -3,11 +3,16 @@
 The first public release was 0.9. Earlier versions were developed privately; this is a summary of
 what each one added.
 
-## Known issue in 0.10
+## 0.10.1 (unreleased) — the desk and the master agree on polygons
 
-- **desk_parity** fails on one case: the redrawn `ink` skin at t=0.4 scores 0.880 (threshold 0.9).
-  The wash is a polygon, and Pillow fills a polygon's far edge pixels where the browser does not.
-  Delivered frames are not affected; the desk and gallery preview of `ink` can differ slightly (#2).
+- **Polygons** in version 2 scenes are filled by exact area coverage, as the browser desk fills them.
+  Pillow also filled the pixels on a polygon's right and bottom edges, so polygon skins (`ink`, `tape`,
+  `pixel`, …) came out about half an output pixel larger than in the desk and the gallery. Now each
+  edge pixel blends by the share of it the shape covers, a shape on whole pixels covers exactly what a
+  box covers, and thin or slightly slanted shapes keep their area in every pixel instead of vanishing
+  or breaking into gaps. `tests/desk_parity.py` passes again: the `ink` skin went from 0.880 to 0.926
+  (threshold 0.9), and no case scores lower than in 0.10.0 (#2). Version 1 scenes are unchanged.
+  New: `tests/test_polygon_fill.py`. Polygon skins cost about 10–20% more CPU per frame.
 
 ## 0.10 — one command, cut paper, and faster
 

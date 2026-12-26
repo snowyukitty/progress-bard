@@ -385,7 +385,22 @@ class BlendDraw:
         self._blend("ellipse", xy, (xy,), kw)
 
     def polygon(self, points, **kw):
-        self._blend("polygon", _bounds(points), (points,), kw)
+        """Fill a polygon by area coverage (nonzero rule), like the browser desk's canvas fill().
+
+        ImageDraw.polygon also filled the pixels on the far edges, so a shape ending at y=h covered
+        h+1 rows where a box of height h and the desk cover h (issue #2). Fully covered pixels of an
+        opaque fill are replaced, as before; edge pixels blend by their coverage."""
+        fill = kw.get("fill")
+        if fill is None:
+            return
+        import numpy as np
+        r, g, b, *alpha = fill
+        alpha = alpha[0] if alpha else 255
+        for x0, y0, cover in _polygon_coverage(points, self.image.width, self.image.height):
+            tile = np.empty(cover.shape + (4,), dtype=np.uint8)
+            tile[..., 0], tile[..., 1], tile[..., 2] = r, g, b
+            tile[..., 3] = np.rint(cover*alpha).astype(np.uint8)
+            self.image.alpha_composite(Image.fromarray(tile, "RGBA"), (x0, y0))
 
     def line(self, points, **kw):
         self._blend("line", _bounds(points), (points,), kw)
@@ -396,6 +411,120 @@ class BlendDraw:
     def text(self, xy, text, **kw):
         box = self.direct.textbbox(xy, text, font=kw.get("font"), anchor=kw.get("anchor"))
         self._blend("text", box, (xy, text), kw)
+
+
+def _polygon_coverage(points, width, height, block=128):
+    """Exact area coverage of a polygon on the pixel grid, like an antialiased canvas fill().
+
+    Yields (x0, y0, coverage) blocks of at most `block` rows, coverage a float array in [0, 1]; yields
+    nothing when the polygon covers nothing on the image. Signed-area accumulation, as font
+    rasterizers do it: every edge adds, to each pixel it passes through, the exact area between itself
+    and that pixel's right side; a running sum along the row then gives each pixel's covered area.
+    Overlaps of the same direction add up and are capped at 1, reverse loops cancel (nonzero rule).
+    A shape on whole pixels covers exactly what a box covers, and a thin or slanted shape keeps the
+    area it has in every pixel (issue #2)."""
+    import numpy as np
+    pts = np.asarray(points, dtype=float).reshape(-1, 2)
+    if len(pts) < 3:
+        return
+    r0, r1 = max(0, math.floor(pts[:, 1].min())), min(height, math.ceil(pts[:, 1].max()))
+    c0, c1 = max(0, math.floor(pts[:, 0].min())), min(width, math.ceil(pts[:, 0].max()))
+    if r1 <= r0 or c1 <= c0:
+        return
+    rows, n = r1 - r0, c1 - c0
+    nxt = np.r_[1:len(pts), 0]
+    xa, ya, xb, yb = pts[:, 0] - c0, pts[:, 1] - r0, pts[nxt, 0] - c0, pts[nxt, 1] - r0
+    keep = ya != yb
+    xa, ya, xb, yb = xa[keep], ya[keep], xb[keep], yb[keep]
+    if not len(xa):
+        return
+    sign = np.where(yb > ya, 1.0, -1.0)
+    flip = yb < ya
+    x0, y0 = np.where(flip, xb, xa), np.where(flip, yb, ya)
+    x1, y1 = np.where(flip, xa, xb), np.where(flip, ya, yb)
+    slope = (x1 - x0)/(y1 - y0)
+    # One piece per edge and pixel row it crosses.
+    first = np.clip(np.floor(y0), 0, rows).astype(np.int64)
+    stop = np.clip(np.ceil(y1), 0, rows).astype(np.int64)
+    counts = np.maximum(stop - first, 0)
+    if not counts.sum():
+        return
+    e = np.repeat(np.arange(len(x0)), counts)
+    row = first[e] + np.arange(counts.sum()) - np.repeat(np.cumsum(counts) - counts, counts)
+    ys, ye = np.maximum(row, y0[e]), np.minimum(row + 1, y1[e])
+    keep = ye > ys
+    e, row, ys, ye = e[keep], row[keep], ys[keep], ye[keep]
+    xs, xe = x0[e] + (ys - y0[e])*slope[e], x0[e] + (ye - y0[e])*slope[e]
+    d = (ye - ys)*sign[e]
+    # Cut pieces where they leave the image sideways; a part outside lies on the image edge, where
+    # it still covers the pixels to its right (left edge) or nothing (right edge).
+    cuts = [np.zeros_like(xs), np.ones_like(xs)]
+    for wall in (0.0, float(n)):
+        t = np.where((xs - wall)*(xe - wall) < 0, (wall - xs)/np.where(xe != xs, xe - xs, 1), 0.0)
+        cuts.append(t)
+    cuts = np.sort(np.stack(cuts, axis=1), axis=1)
+    ta, tb = cuts[:, :-1], cuts[:, 1:]
+    piece = tb > ta
+    k = np.nonzero(piece)
+    src = k[0]
+    pa, pb = ta[k], tb[k]
+    px0 = np.clip(xs[src] + (xe[src] - xs[src])*pa, 0, n)
+    px1 = np.clip(xs[src] + (xe[src] - xs[src])*pb, 0, n)
+    pd = d[src]*(pb - pa)
+    prow = row[src]
+    lo, hi = np.minimum(px0, px1), np.maximum(px0, px1)
+    lf = np.floor(lo)
+    li = lf.astype(np.int64)
+    hc = np.maximum(np.ceil(hi), lf + 1)
+    hi_i = hc.astype(np.int64)
+    narrow = hi_i <= li + 1
+    stride = n + 3
+    for top in range(0, rows, block):
+        h = min(block, rows - top)
+        sel = (prow >= top) & (prow < top + h)
+        if not sel.any():
+            continue
+        acc = np.zeros(h*stride)
+        run = np.zeros(h*stride)
+        base = (prow - top)*stride
+        def add(where, col, value):
+            nonlocal acc
+            acc += np.bincount(base[where] + col, value, h*stride)
+        m = sel & narrow
+        if m.any():
+            mid = 0.5*(px0[m] + px1[m]) - lf[m]
+            add(m, li[m], pd[m]*(1 - mid))
+            add(m, li[m] + 1, pd[m]*mid)
+        m = sel & ~narrow
+        if m.any():
+            dd, l0, h1 = pd[m], li[m], hi_i[m]
+            span = 1/(hi[m] - lo[m])
+            f0 = lo[m] - lf[m]
+            a0 = 0.5*span*(1 - f0)**2
+            f1 = hi[m] - hc[m] + 1
+            am = 0.5*span*f1**2
+            add(m, l0, dd*a0)
+            add(m, h1, dd*am)
+            two = h1 == l0 + 2
+            a1 = span*(1.5 - f0)
+            # pieces over exactly three pixels
+            mm = np.nonzero(m)[0]
+            add(mm[two], l0[two] + 1, dd[two]*(1 - a0[two] - am[two]))
+            more = ~two
+            if more.any():
+                q = mm[more]
+                add(q, l0[more] + 1, dd[more]*(a1[more] - a0[more]))
+                a2 = a1[more] + (h1[more] - l0[more] - 3)*span[more]
+                add(q, h1[more] - 1, dd[more]*(1 - a2 - am[more]))
+                # whole pixels in between each take dd*span: a run from l0+2 up to h1-1
+                run += np.bincount(base[q] + l0[more] + 2, dd[more]*span[more], h*stride)
+                run -= np.bincount(base[q] + h1[more] - 1, dd[more]*span[more], h*stride)
+        acc = acc.reshape(h, stride) + np.cumsum(run.reshape(h, stride), axis=1)
+        cover = np.abs(np.cumsum(acc, axis=1)[:, :n])
+        np.round(cover, 9, out=cover)    # whole pixels exactly 1, not 0.9999999999999999
+        np.minimum(cover, 1.0, out=cover)
+        if cover.any():
+            yield c0, r0 + top, cover
 
 
 def _bounds(points):
@@ -594,6 +723,10 @@ class Score:
                 for j in range(layer.samples):
                     env["s"] = j/(layer.samples-1)
                     points.append(xy())
+            elif kind == "polygon" and isinstance(draw, BlendDraw):
+                # version 2: unrounded corners, so a polygon thinner than a pixel keeps its coverage
+                exact = lambda n: num(n, -3000, 3000, "coordinate")*factor
+                points = [(exact(x(env)), exact(y(env))) for x, y in layer.points]
             else:
                 points = [(px(x(env)), px(y(env))) for x, y in layer.points]
             if kind == "polygon":

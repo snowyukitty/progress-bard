@@ -218,14 +218,13 @@ python -B tests/test_strip_parts.py
 python -B tests/test_strip_skins.py
 python -B tests/test_film_palette.py
 python -B tests/test_make.py
+python -B tests/test_polygon_fill.py
 python tests/formula_parity.py
 python tests/overlay_in_mlt.py --melt MELT FILM OUT   # overlay.mov in Shotcut's engine, see Status
 python tests/desk_parity.py --font FONT     # needs Playwright and Chromium (setup in cli/README.md)
 ```
 
-All of these pass on Windows 11 with Python 3.12, except one `desk_parity.py` case: the `ink` skin at
-t=0.4 scores 0.880 against a 0.9 threshold ([#2](https://github.com/snowyukitty/progress-bard/issues/2)).
-`desk_parity.py` compares the browser renderer
+All of these pass on Windows 11 with Python 3.12. `desk_parity.py` compares the browser renderer
 (desk and gallery) with the Python one by alpha coverage; text-only cases are held to a looser bound,
 since the two draw strokes of slightly different weight. [CHANGELOG.md](CHANGELOG.md) summarises each
 version.
