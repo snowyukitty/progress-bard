@@ -5,7 +5,7 @@
 # ///
 """One command: a film and its chapter list in, the film with a chapter progress bar out.
 
-    python make.py FILM.mp4 CHAPTERS -o OUT [--skin tape] [--palette kiln] [--rider loaf]
+    python make.py FILM.mp4 CHAPTERS -o OUT [--skin tide] [--palette kiln] [--rider loaf]
 
 CHAPTERS is either the timestamp list a creator already writes for YouTube
 
@@ -376,7 +376,9 @@ def free_folder(out):
     return out.parent / f"{out.name}-{k}"
 
 
-LOOKS = ["paper", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
+# The looks shown by --looks: the five pictures and the quiet one. tape, sprocket, ink, pixel and tabs (trims of
+# paper, from 0.9) still work with --skin.
+LOOKS = ["paper", "train", "tide", "press", "city", "classic"]
 HEAD_SHARE = 0.13   # the label above each close-up, as a share of the sheet width: readable on a phone at any width
 # The other two choices, each shown close up in the chosen skin by --looks.
 PALETTES = {"vellum": "light, for bright footage (the default)", "original": "smoky and dark, for mixed footage",
@@ -390,7 +392,9 @@ RIDERS = {"crab": "the default", "loaf": "baking, slow craft", "tram": "trains, 
 LOOK_WORDS = {"paper": "cut-paper slips laid over each other, the default", "classic": "plain slips",
               "tape": "tape with torn ends and two stitched edges", "sprocket": "a film perforation rail",
               "ink": "a wash with a wavering top and a ruled ink line", "pixel": "8-bit cells with stepped corners and a bevel",
-              "tabs": "index tabs, the current one steps out"}
+              "tabs": "index tabs, the current one steps out",
+              "train": "a route map, a train for the playhead", "tide": "a woodcut tide that breaks at the playhead",
+              "press": "a line of newspaper type, inked in reverse", "city": "a night street that lights up as it plays"}
 
 
 def pick_of(a, kind):
@@ -574,7 +578,7 @@ def main(argv=None):
     ap.add_argument("chapters", type=Path, help="YouTube-style timestamps (.txt) or a project (.json)")
     ap.add_argument("-o", "--out", type=Path,
                     help="a new folder for the results (default out/FILM-NAME, then out/FILM-NAME-2, …)")
-    ap.add_argument("--skin", default="paper", help="paper (default), classic, tape, sprocket, ink, pixel or tabs")
+    ap.add_argument("--skin", default="paper", help="paper (default), train, tide, press, city or classic; also the paper trims tape, sprocket, ink, pixel and tabs")
     ap.add_argument("--palette", default="vellum",
                     help="vellum (default, light and see-through), original, pastel, risograph, neon, vellum, kiln, transit, film (from the frames), or #RRGGBB,…")
     ap.add_argument("--rider", default="crab", help="crab, loaf, tram, lantern, boat, sprout, bot, runner, none, or a rider file")

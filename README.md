@@ -11,7 +11,7 @@ server or model.
 
 ![Two example films with their chapter bars burned in, one bar drawn at full size, and the chapter list it came from](docs/media/readme-hero.png)
 
-A 36-second film and every look are on [progress-bard.pages.dev](https://progress-bard.pages.dev/). First time? [Set it up and run the bundled example](#try-it). Then, on your own film:
+Try it on your own chapter list, in the browser, at [progress-bard.pages.dev](https://progress-bard.pages.dev/): paste it, pick a look, watch it drawn over a film. First time here? [Set it up and run the bundled example](#try-it). Then, on your own film:
 
 ```sh
 # every skin, palette and rider on a frame of your film, in seconds: looks.png, looks-closeup.png,
@@ -49,7 +49,7 @@ and names each shortened chapter with the line to write instead.
 | Option | Default | Choices |
 |---|---|---|
 | `--looks` | off | instead of the film: every skin, palette and rider on one frame of it, in seconds |
-| `--skin` | `paper` | `classic`, `paper`, `tape`, `sprocket`, `ink`, `pixel`, `tabs` |
+| `--skin` | `paper` | `paper`, `train`, `tide`, `press`, `city`, `classic`; also `tape`, `sprocket`, `ink`, `pixel`, `tabs` |
 | `--palette` | `vellum` | `original`, `pastel`, `risograph`, `neon`, `vellum`, `kiln` (clay, sage and brown, for dark films), `transit`, `film` (taken from your frames), or `#RRGGBB,…` |
 | `--rider` | `crab` | `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or a rider file |
 | `--place` | `top` | `top` (clear of subtitles) or `bottom` |
@@ -74,15 +74,26 @@ once at each cut. On a film whose names do not fit, it becomes a narrow strip wi
 
 Choose three things when you make one:
 
-- **Skin**: `classic`, `paper` (scissor-cut slips laid one over the next), `tape` (tape with torn ends and two stitched edges), `sprocket` (film stock with a perforation
-  rail), `ink` (a wash with a wavering top and a ruled ink line), `pixel` (8-bit cells with stepped corners and a bevel), `tabs` (index tabs; the
-  current one steps out).
+- **Skin**: five pictures of time, and a quiet one.
+  - `paper`: scissor-cut slips, one per chapter, laid one over the next (the default).
+  - `train`, *Last Train*: a route map. Chapters are stations on one line; the played track takes each
+    line's colour, and a small train carries the playhead, its door opening at each station.
+  - `tide`, *Undertow*: played time is water that has come in, and at the playhead one woodcut wave
+    breaks forward over the calm water ahead.
+  - `press`, *Extra!*: the chapters set as one line of newspaper type, numbered in red, inked in
+    reverse as they play, with a red composing rule for the playhead. For talks, interviews and documentaries.
+  - `city`, *Night Shift*: a pixel street at night. Each chapter is a block of houses whose windows
+    light up as the film reaches them, up to a searchlight at the playhead.
+  - `classic`: flat blocks, names inside, as in 0.8.
+
+  `tape`, `sprocket`, `ink`, `pixel` and `tabs` are the 0.9 trims of `paper` (the same slips with other
+  edges). They still work, so earlier commands reproduce, but `--looks` no longer shows them.
 - **Colours**: `original`, `pastel`, `risograph`, `neon`, `vellum` (light paper for bright footage),
   `kiln`, `transit` (ten colours for dense films), or `film` (measured from the frames).
 - **Rider**: `crab`, `loaf`, `tram`, `lantern`, `boat`, `sprout`, `bot`, `runner`, `none`, or one you
   draw in a text file ([examples/riders/cat.txt](examples/riders/cat.txt)).
 
-![The seven skins on one frame of the bright example, each named with what sets it apart](docs/media/readme-skins.png)
+![The six skins on one frame of the bright example, each named with what sets it apart](docs/media/readme-skins.png)
 
 ![The eight palettes on the same frame](docs/media/readme-palettes.png)
 
@@ -93,7 +104,7 @@ They are cut from the sheets `--looks` writes, here on the bright example film.
 Every design is checked against the **progress contract**, measured on rendered frames rather than
 trusted: a whole-film track, the played part at t/d, chapter boundaries at their true places, the new
 chapter shown within two frames of the cut, and a bar at least 2 px thick on a 390 px wide phone. The
-gallery's default set (268 combinations: the picks, every skin with every palette, every rider on the
+gallery's default set (405 combinations: the picks, every skin with every palette, every rider on the
 classic strip) passes; check your own take with `commission/contract.py` (below).
 
 ### Try it
@@ -204,6 +215,7 @@ gesture: spring
 | [Commission workbench](commission/README.md) | A small data-only scene language (boxes, ellipses, polygons, curves, text, with arithmetic over time and chapters), a Python renderer, a matching browser renderer, the progress contract, an offline review desk and a delivery step that checks decoded frames against independent renders. Bars are written as scenes; a person or a coding agent can write a new one for a particular film. [FILM-COMMISSION.md](FILM-COMMISSION.md) is the brief for that. |
 | [Other scene generators](scripts/) | `edge_rail.py` (a rail with a lens on the current chapter) and `phase_ribbon.py` (a quiet ribbon that stays out of the subtitles). |
 | [CLI](cli/README.md) | Batch PNG, MOV and MP4 renders of Studio projects through Chromium. |
+| [Website](site/) | The chapter theatre at progress-bard.pages.dev: a static page where a visitor's own chapter list is drawn over an example film by the browser renderer, in every look, colour and rider. `python scripts/site_build.py -o out/site --fonts FONTS` builds it (OFL web fonts optional); `scripts/site_card.py` renders its social card. |
 
 The three example films in `examples/films/` and their jobs in `trials/` are synthetic, drawn by
 `scripts/fixture_films.py`.

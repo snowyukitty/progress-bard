@@ -49,10 +49,24 @@ class StripSkins(unittest.TestCase):
         cls.train = json.loads(LAST_TRAIN.read_text(encoding='utf8'))
 
     def test_registry_and_controls(self):
-        expected = {'tape', 'sprocket', 'ink', 'pixel', 'tabs', 'paper'}
+        expected = {'tape', 'sprocket', 'ink', 'pixel', 'tabs', 'paper', 'train', 'tide', 'press', 'city'}
         self.assertEqual(set(skins.SKINS), expected)
         self.assertEqual(set(skins.DEFAULT_TALL), expected)
-        for key in skins.SKINS:
+        self.assertEqual(set(skins.TRIMS) | set(skins.SCENES), expected)
+        self.assertFalse(set(skins.TRIMS) & set(skins.SCENES))
+        for key in skins.SCENES:
+            with self.subTest(skin=key):
+                skin = make_skin(key)
+                self.assertTrue(skin.note.strip())
+                self.assertLessEqual(skins.DEFAULT_TALL[key], 24)
+                self.assertTrue({'names', 'tall', 'thin', 'text', 'played', 'ground', 'dim'}
+                                <= skin.controls.keys())
+                self.assertEqual(skin.controls['names']['options'], ['inside', 'none'])
+                for label in (layer for layer in skin.layers if layer['draw'] == 'text'):
+                    self.assertEqual(label['field'], 'fit')
+                    self.assertEqual(label['each'], 'chapter')
+                    self.assertIn(label['order'], (['bar', 'title', 'short'], ['number']))
+        for key in skins.TRIMS:
             with self.subTest(skin=key):
                 skin = make_skin(key)
                 self.assertIsInstance(skin, common.Skin)
@@ -124,7 +138,7 @@ class StripSkins(unittest.TestCase):
         # One chapter keeps the active tint constant. At interior columns the
         # alpha at t=0 and t=d gives an independent unplayed/played reference.
         film = project(1, duration=1)
-        for key in skins.SKINS:
+        for key in skins.TRIMS:
             with self.subTest(skin=key):
                 scene = wrap(key, make_skin(key, names='none'))
                 score = Score(film, scene)
@@ -161,7 +175,7 @@ class StripSkins(unittest.TestCase):
         # to carry information even when the palette itself cannot do so.
         film = project(2, duration=10)
         spec = palettes.resolve(custom=['#E0A458'])
-        for key, build in skins.SKINS.items():
+        for key, build in ((k, skins.SKINS[k]) for k in skins.TRIMS):
             skin = build(spec, 'none', skins.DEFAULT_TALL[key], 7)
             for place in ('top', 'bottom'):
                 with self.subTest(skin=key, place=place):
@@ -180,6 +194,60 @@ class StripSkins(unittest.TestCase):
                     start = score.frame(0, 390, 220)[0].getchannel('A')
                     played = score.frame(4, 390, 220)[0].getchannel('A')
                     rows = sum(played.getpixel((80, j))-start.getpixel((80, j)) > 10
+                               for j in range(220))
+                    self.assertGreaterEqual(rows, 2)
+
+    def test_scenes_play_to_the_exact_column(self):
+        # A scene draws progress its own way (a line, water, reversed type, lit windows), so compare
+        # whole colours, not alpha: on the narrow strip some row must change at exactly the playhead,
+        # in every column, on either edge and over light and dark palettes.
+        film = project(1, duration=1)
+        for key in skins.SCENES:
+            for family in ('original', 'vellum'):
+                for place in ('top', 'bottom'):
+                    with self.subTest(skin=key, palette=family, place=place):
+                        score = Score(film, wrap(key, make_skin(key, family, names='none'), place))
+
+                        def frame(t):
+                            image, _, warnings = score.frame(t, 1000, 100)
+                            self.assertEqual(warnings, [])
+                            return image
+
+                        start, end = frame(0), frame(1)
+                        rows = range(0, 8) if place == 'top' else range(92, 100)
+
+                        def gap(a, b, x, y):
+                            return sum(abs(p-q) for p, q in zip(a.getpixel((x, y)), b.getpixel((x, y))))
+
+                        # the row where played and unplayed differ most, across the interior
+                        y = max(rows, key=lambda j: min(gap(start, end, x, j) for x in range(20, 980, 7)))
+                        self.assertGreater(min(gap(start, end, x, y) for x in range(20, 980)), 40, y)
+                        for t in (0.233, 0.547, 0.801):
+                            current, front = frame(t), round(1000*t)
+                            for x in range(20, 980):
+                                if abs(x-front) <= 6:
+                                    continue
+                                played = gap(current, end, x, y) < gap(current, start, x, y)
+                                self.assertEqual(played, x < front, (t, x, y))
+
+    def test_scenes_show_a_cut_between_equal_colours(self):
+        # With one hue for both chapters, the cut itself must still be drawn, and progress must
+        # change at least two rows of the narrow strip.
+        film = project(2, duration=10)
+        spec = palettes.resolve(custom=['#E0A458'])
+        for key in skins.SCENES:
+            skin = skins.SKINS[key](spec, 'none', skins.DEFAULT_TALL[key], 7)
+            for place in ('top', 'bottom'):
+                with self.subTest(skin=key, place=place):
+                    score = Score(film, wrap(key, skin, place))
+                    for t in (2, 10):
+                        image = score.frame(t, 1000, 100)[0]
+                        rows = range(0, 8) if place == 'top' else range(92, 100)
+                        mark = max(max(sum(abs(a-b) for a, b in zip(image.getpixel((x, j)), image.getpixel((470, j))))
+                                       for x in range(497, 504)) for j in rows)
+                        self.assertGreater(mark, 40, t)
+                    start, played = score.frame(0, 390, 220)[0], score.frame(4, 390, 220)[0]
+                    rows = sum(sum(abs(a-b) for a, b in zip(played.getpixel((80, j)), start.getpixel((80, j)))) > 30
                                for j in range(220))
                     self.assertGreaterEqual(rows, 2)
 

@@ -47,7 +47,7 @@ FILMS = {
     "low-tide-survey": {"title": "Low Tide Survey", "rider": "boat", "about": "a coast at low tide, upright"},
     "night-market": {"title": "Night Market", "rider": "lantern", "about": "forty chapters of a night market"},
 }
-SKINS = ["classic", "tape", "sprocket", "ink", "pixel", "tabs", "paper"]
+SKINS = ["paper", "train", "tide", "press", "city", "classic", "tape", "sprocket", "ink", "pixel", "tabs"]
 SKIN_NOTES = {
     "classic": "Title Strip 0.8.1: flat chapter blocks, names inside.",
     "tape": "Washi tape strips with stitched seams and a sewing-pin playhead.",
@@ -56,10 +56,19 @@ SKIN_NOTES = {
     "pixel": "An 8-bit strip: stepped corners and bevelled played cells.",
     "tabs": "Index tabs; the current chapter's tab steps out toward the picture.",
     "paper": "Cut paper: scissor-cut slips laid one over the next, each with a soft shadow.",
+    "train": "Last Train: a route map, chapters as stations, a train carrying the playhead.",
+    "tide": "Undertow: played time is water come in; a woodcut wave breaks at the playhead.",
+    "press": "Extra!: one line of newspaper type, inked in reverse as it plays, a red composing rule.",
+    "city": "Night Shift: a pixel street at night whose windows light up block by block.",
 }
 PICKS = [
     # film, skin, palette, rider, names ("auto" = what the film's labels allow, or "none"), why
     ("overnight-proof", "paper", "kiln", "loaf", "auto", "Cut paper in kiln colours, and a loaf that springs at every cut."),
+    ("night-market", "train", "transit", "tram", "auto", "Forty stations on one line, and a tram that stops at each."),
+    ("overnight-proof", "tide", "pastel", "boat", "auto", "A woodcut tide coming in over a night of baking."),
+    ("overnight-proof", "press", "vellum", "none", "auto", "The recipe set as one line of type, inked as it plays."),
+    ("night-market", "city", "neon", "lantern", "auto", "The market street lights up, window by window."),
+    ("low-tide-survey", "tide", "original", "boat", "auto", "Upright, for a phone: the tide on a coastal survey."),
     ("night-market", "paper", "transit", "tram", "none", "Forty paper slips like confetti, a tram riding the cuts."),
     ("overnight-proof", "tape", "kiln", "loaf", "auto", "Warm washi tape and a loaf that springs at every cut."),
     ("low-tide-survey", "pixel", "pastel", "crab", "auto", "The crab walks on a strip drawn in its own pixels."),
@@ -344,7 +353,7 @@ const CROP = 38;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const S = { film: "overnight-proof", skin: "tape", palette: "kiln", rider: "loaf", names: "auto",
+const S = { film: "overnight-proof", skin: "tide", palette: "kiln", rider: "loaf", names: "auto",
             t: 0, playing: true, cmp: "skin" };
 const images = {};
 for (const [id, f] of Object.entries(D.films)) images[id] = f.frames.map((fr) => { const im = new Image(); im.src = fr.src; return im; });

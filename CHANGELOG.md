@@ -3,6 +3,24 @@
 The first public release was 0.9. Earlier versions were developed privately; this is a summary of
 what each one added.
 
+## 0.11 (unreleased) — five ways to tell time
+
+- **Four new skins, each its own picture of time** rather than another edge on the same slips:
+  `train` (*Last Train*, a route map: chapters are stations, a train carries the playhead), `tide`
+  (*Undertow*, played time is water that has come in and a woodcut wave breaks at the playhead),
+  `press` (*Extra!*, one line of newspaper type, inked in reverse as it plays) and `city` (*Night
+  Shift*, a pixel street whose windows light up block by block). Each keeps every chapter at its true
+  length and passes the progress contract with names and as a narrow strip, on both edges.
+- **`--looks` shows six**: `paper`, `train`, `tide`, `press`, `city` and `classic`. The 0.9 trims of
+  paper (`tape`, `sprocket`, `ink`, `pixel`, `tabs`) still work with `--skin`, so earlier commands
+  reproduce, but are no longer shown.
+- **The website is a chapter theatre**: paste your own chapter list and see it drawn over a film, in
+  every look, colour and rider, by the same renderer as the gallery. Your list stays in the page.
+  Built by `scripts/site_build.py` from `site/`; the 0.10 field test and its receipts are under `/proof/`.
+- `tests/test_strip_skins.py` checks the new skins by behaviour (the narrow strip plays to the exact
+  column; a cut between two chapters of the same colour still shows), and `tests/desk_parity.py`
+  covers them.
+
 ## 0.10.1 (unreleased) — the desk and the master agree on polygons
 
 - **Polygons** in version 2 scenes are filled by exact area coverage, as the browser desk fills them.

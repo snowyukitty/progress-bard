@@ -84,12 +84,13 @@ CASES.append(("fit-order-words", {"version": 2, "edge": "top", "band": 60, "laye
     [0.4, 7.7, 15.05], 0.6))
 CASES.append(("title-strip-current-lamp", title_strip(["#F0C779", "#EFA08D"], "bottom", "plate", "current",
                                                       gesture="lamp", at=[13]), [18.6, 18.71, 20.0]))
-# 0.9: every skin with its own palette and rider (polygons, curves, clipped shapes, riders
+# 0.9 and 0.11: every skin with its own palette and rider (polygons, curves, clipped shapes, riders
 # that repeat per palette colour), with names and narrow, across a cut and a rider's gesture.
 from strip_parts import palettes as _palettes  # noqa: E402
 for _skin, _pal, _rider in (("tape", "kiln", "loaf"), ("sprocket", "neon", "lantern"),
                             ("ink", "vellum", "sprout"), ("pixel", "pastel", "crab"), ("tabs", "transit", "tram"), ("paper", "kiln", "loaf"),
-                            ("classic", "vellum", "runner")):
+                            ("classic", "vellum", "runner"), ("train", "transit", "tram"), ("tide", "pastel", "boat"),
+                            ("press", "vellum", "none"), ("city", "neon", "lantern")):
     for _names, _times in (("inside", [0.4, 11.5, 11.61, 23.6]), ("none", [7.3, 16.25])):
         CASES.append((f"strip-{_skin}-{_names}", title_strip(None, "top", "blocks", _names, _rider, skin=_skin,
                                                              spec=_palettes.resolve(_pal)), _times))
