@@ -3,6 +3,12 @@
 The first public release was 0.9. Earlier versions were developed privately; this is a summary of
 what each one added.
 
+## Known issue in 0.10
+
+- **desk_parity** fails on one case: the redrawn `ink` skin at t=0.4 scores 0.880 (threshold 0.9).
+  The wash is a polygon, and Pillow fills a polygon's far edge pixels where the browser does not.
+  Delivered frames are not affected; the desk and gallery preview of `ink` can differ slightly (#2).
+
 ## 0.10 — one command, cut paper, and faster
 
 Nothing in 0.9 is removed: `scripts/title_strip.py` and the commission tools take the same arguments. What is
